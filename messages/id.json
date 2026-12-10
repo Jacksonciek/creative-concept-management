@@ -1,0 +1,271 @@
+{
+  "Metadata": {
+    "siteName": "Creative Concept Management",
+    "description": "Event organizer di Medan, Batam, Jakarta dan kota lain: konsep, desain booth, produksi dan manajemen acara.",
+    "home": "Event Organizer di Medan, Batam dan Jakarta",
+    "events": "Acara",
+    "portfolio": "Portofolio",
+    "partners": "Partner",
+    "services": "Layanan",
+    "about": "Tentang Kami",
+    "contact": "Kontak",
+    "register": "Daftar",
+    "privacy": "Kebijakan Privasi",
+    "notFound": "Halaman tidak ditemukan"
+  },
+  "Nav": {
+    "home": "Beranda",
+    "events": "Acara",
+    "portfolio": "Portofolio",
+    "services": "Layanan",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "consult": "Konsultasi Acara",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "skipToContent": "Langsung ke konten",
+    "primary": "Navigasi utama"
+  },
+  "Language": {
+    "label": "Bahasa",
+    "id": "Indonesia",
+    "en": "English",
+    "zh-CN": "简体中文"
+  },
+  "Footer": {
+    "tagline": "Konsep, desain booth, produksi dan manajemen acara.",
+    "contact": "Kontak",
+    "follow": "Ikuti kami",
+    "privacy": "Kebijakan Privasi",
+    "rights": "© {year} Creative Concept Management",
+    "emailNote": "Di luar Indonesia? Hubungi kami lewat email."
+  },
+  "WhatsApp": {
+    "chat": "Chat WhatsApp",
+    "floating": "Chat dengan kami di WhatsApp"
+  },
+  "Splash": {
+    "loading": "Memuat",
+    "skip": "Lewati"
+  },
+  "Intro": {
+    "skip": "Lewati",
+    "tagline": {
+      "home": "Creative Concept Management",
+      "events": "Acara",
+      "portfolio": "Portofolio",
+      "partners": "Partner",
+      "services": "Layanan",
+      "about": "Tentang Kami",
+      "contact": "Kontak",
+      "register": "Daftar",
+      "privacy": "Kebijakan Privasi"
+    }
+  },
+  "Phase": {
+    "upcoming": "Akan datang",
+    "ongoing": "Sedang berlangsung",
+    "past": "Selesai"
+  },
+  "Hero": {
+    "eyebrowUpcoming": "Acara berikutnya",
+    "eyebrowOngoing": "Sedang berlangsung",
+    "register": "Daftar",
+    "rentBooth": "Sewa Booth",
+    "details": "Lihat detail",
+    "consult": "Konsultasi Acara",
+    "fallbackTitle": "Kami merancang dan memproduksi acara Anda",
+    "fallbackBody": "Pameran, booth mal, roadshow dan aktivasi brand di Medan, Batam, Jakarta dan kota lain."
+  },
+  "Showcase": {
+    "eyebrow": "Acara kami",
+    "title": "Acara yang sudah dan akan kami jalankan",
+    "upcoming": "Akan datang",
+    "past": "Sudah berjalan",
+    "viewEvents": "Semua acara",
+    "viewPortfolio": "Lihat portofolio",
+    "boothsTitle": "Booth di mal se-Indonesia",
+    "boothsBody": "Selain acara besar, kami menyediakan dan menata booth di mal di berbagai kota di Indonesia.",
+    "empty": "Belum ada acara yang dipublikasikan."
+  },
+  "Stats": {
+    "title": "Dalam angka",
+    "events": "Acara",
+    "cities": "Kota",
+    "visitors": "Pengunjung",
+    "exhibitors": "Exhibitor",
+    "placeholder": "Angka contoh, belum data asli."
+  },
+  "HowItWorks": {
+    "eyebrow": "Cara kerja",
+    "title": "Dari obrolan pertama sampai hari H",
+    "steps": {
+      "1": { "title": "Konsep", "body": "Kami pelajari tujuan acara Anda dan menyusun konsepnya." },
+      "2": { "title": "Desain booth", "body": "Tata letak dan desain booth dibuat sesuai brand dan venue." },
+      "3": { "title": "Produksi", "body": "Kami produksi dan pasang semua elemen acara." },
+      "4": { "title": "Manajemen", "body": "Tim kami menjalankan acara dari pembukaan sampai selesai." }
+    }
+  },
+  "Services": {
+    "eyebrow": "Layanan kami",
+    "title": "Ini keahlian kami",
+    "items": {
+      "concept": { "title": "Konsep acara", "body": "Ide, tema dan alur acara yang sesuai tujuan Anda." },
+      "booth": { "title": "Desain booth", "body": "Booth pameran dan booth mal yang menarik perhatian." },
+      "production": { "title": "Produksi", "body": "Fabrikasi, instalasi dan perlengkapan acara." },
+      "management": { "title": "Manajemen acara", "body": "Koordinasi exhibitor, vendor dan pengunjung di lokasi." },
+      "mall": { "title": "Penyediaan booth mal", "body": "Kami menyediakan dan menata booth di mal di berbagai kota." }
+    },
+    "pageIntro": "Kami merancang, memproduksi dan menjalankan acara dari awal sampai akhir."
+  },
+  "Partners": {
+    "title": "Partner kami",
+    "viewMore": "Lihat semua partner",
+    "cities": "Kota yang kami layani",
+    "pageIntro": "Brand dan institusi yang pernah bekerja sama dengan kami.",
+    "empty": "Logo partner akan ditampilkan setelah izin penggunaan dikonfirmasi."
+  },
+  "ContactCta": {
+    "title": "Punya rencana acara?",
+    "body": "Ceritakan kebutuhan Anda. Kami bantu dari konsep sampai hari H.",
+    "whatsapp": "Chat WhatsApp",
+    "email": "Kirim email"
+  },
+  "Events": {
+    "title": "Acara",
+    "intro": "Acara yang akan datang dan yang sedang berlangsung.",
+    "empty": "Belum ada acara yang akan datang. Lihat portofolio kami.",
+    "date": "Tanggal",
+    "venue": "Lokasi",
+    "openMap": "Buka di peta",
+    "about": "Tentang acara",
+    "exhibitTitle": "Info exhibitor",
+    "whyTitle": "Kenapa ikut pameran ini",
+    "whyBody": "Bertemu langsung dengan calon pelanggan di lokasi yang ramai pengunjung.",
+    "howToBookTitle": "Cara pesan booth",
+    "howToBook": {
+      "1": { "title": "Isi formulir", "body": "Daftar sebagai exhibitor lewat formulir singkat." },
+      "2": { "title": "Kami hubungi", "body": "Tim kami menghubungi Anda lewat WhatsApp." },
+      "3": { "title": "Pilih booth", "body": "Pilih posisi booth yang masih tersedia." },
+      "4": { "title": "Konfirmasi", "body": "Booth Anda dikonfirmasi dan siap untuk acara." }
+    },
+    "faqTitle": "Pertanyaan umum",
+    "faq": {
+      "1": { "q": "Apakah ada biaya masuk untuk pengunjung?", "a": "Informasi ini akan diumumkan per acara." },
+      "2": { "q": "Bagaimana cara memesan booth?", "a": "Isi formulir exhibitor, lalu tim kami akan menghubungi Anda." }
+    },
+    "exhibitors": "Exhibitor",
+    "booths": {
+      "available": "Tersedia",
+      "reserved": "Dipesan",
+      "sold": "Terjual",
+      "code": "Kode booth",
+      "size": "Ukuran",
+      "status": "Status",
+      "brand": "Brand",
+      "bookThis": "Daftar booth ini"
+    },
+    "caseStudy": "Studi kasus",
+    "client": "Klien",
+    "city": "Kota",
+    "scope": "Lingkup kerja",
+    "visitors": "Pengunjung",
+    "exhibitorsCount": "Exhibitor",
+    "boothCount": "Booth",
+    "gallery": "Galeri",
+    "video": "Video",
+    "noMedia": "Foto dan video segera hadir.",
+    "registerVisitor": "Daftar sebagai pengunjung",
+    "registerExhibitor": "Sewa booth",
+    "back": "Kembali ke daftar acara"
+  },
+  "Portfolio": {
+    "title": "Portofolio",
+    "intro": "Acara yang sudah kami jalankan.",
+    "city": "Kota",
+    "year": "Tahun",
+    "type": "Jenis acara",
+    "all": "Semua",
+    "apply": "Terapkan",
+    "reset": "Atur ulang",
+    "empty": "Tidak ada acara yang cocok dengan filter ini."
+  },
+  "About": {
+    "title": "Tentang kami",
+    "intro": "Creative Concept Management adalah event organizer yang merancang dan memproduksi acara, booth dan aktivasi brand.",
+    "storyTitle": "Cerita kami",
+    "storyBody": "[PLACEHOLDER] Cerita perusahaan akan diisi setelah materi dari tim tersedia.",
+    "teamTitle": "Tim",
+    "teamPlaceholder": "[PLACEHOLDER] Profil tim akan ditambahkan."
+  },
+  "Contact": {
+    "title": "Kontak",
+    "intro": "Cara tercepat menghubungi kami adalah lewat WhatsApp.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "emailNote": "Untuk kontak dari luar Indonesia, silakan gunakan email.",
+    "address": "Alamat kantor",
+    "socials": "Media sosial"
+  },
+  "Register": {
+    "title": "Saya ingin...",
+    "intro": "Pilih yang paling sesuai dengan kebutuhan Anda.",
+    "visitor": { "title": "Datang ke event", "body": "Daftar sebagai pengunjung." },
+    "exhibitor": { "title": "Sewa booth", "body": "Daftar sebagai exhibitor di acara kami." },
+    "client": { "title": "Pakai jasa EO", "body": "Konsultasikan acara Anda dengan kami." },
+    "visitorTitle": "Daftar sebagai pengunjung",
+    "exhibitorTitle": "Daftar sebagai exhibitor",
+    "clientTitle": "Konsultasi acara"
+  },
+  "Form": {
+    "fullName": "Nama lengkap",
+    "whatsapp": "Nomor WhatsApp",
+    "whatsappHint": "Contoh: 0812 3456 7890",
+    "email": "Email",
+    "city": "Kota",
+    "company": "Perusahaan / brand",
+    "category": "Kategori produk",
+    "event": "Acara",
+    "eventPlaceholder": "Pilih acara",
+    "choose": "Pilih",
+    "boothCode": "Booth yang diinginkan",
+    "eventType": "Jenis acara",
+    "approximateDate": "Perkiraan tanggal",
+    "message": "Pesan",
+    "optional": "opsional",
+    "consent": "Saya setuju data saya digunakan untuk menindaklanjuti pendaftaran ini sesuai Kebijakan Privasi.",
+    "privacyLink": "Baca Kebijakan Privasi",
+    "submit": "Kirim",
+    "submitting": "Mengirim...",
+    "errors": {
+      "required": "Wajib diisi.",
+      "whatsapp": "Nomor WhatsApp tidak valid.",
+      "email": "Alamat email tidak valid.",
+      "tooLong": "Terlalu panjang.",
+      "consent": "Persetujuan wajib dicentang.",
+      "captcha": "Verifikasi keamanan gagal. Coba lagi.",
+      "server": "Terjadi kesalahan. Coba lagi atau hubungi kami lewat WhatsApp.",
+      "noEvent": "Acara tidak ditemukan atau pendaftaran sudah ditutup."
+    },
+    "success": {
+      "title": "Terima kasih!",
+      "body": "Pendaftaran Anda sudah kami terima. Tim kami akan segera menghubungi Anda.",
+      "whatsapp": "Lanjut chat di WhatsApp",
+      "back": "Kembali ke beranda"
+    }
+  },
+  "Privacy": {
+    "title": "Kebijakan Privasi",
+    "draftNotice": "[DRAF] Teks ini belum ditinjau oleh pihak yang berwenang dan bukan nasihat hukum.",
+    "body": "Kami mengumpulkan nama, nomor WhatsApp, email dan informasi yang Anda isi di formulir hanya untuk menindaklanjuti pendaftaran Anda. Data diproses sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Masa simpan data dan cara meminta penghapusan akan ditetapkan sebelum situs diluncurkan."
+  },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
+    "home": "Kembali ke beranda"
+  },
+  "Common": {
+    "placeholder": "Data contoh",
+    "viewMore": "Lihat selengkapnya"
+  }
+}

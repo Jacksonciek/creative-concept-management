@@ -1,0 +1,271 @@
+{
+  "Metadata": {
+    "siteName": "Creative Concept Management",
+    "description": "Event organizer in Medan, Batam, Jakarta and other cities: concept, booth design, production and event management.",
+    "home": "Event Organizer in Medan, Batam and Jakarta",
+    "events": "Events",
+    "portfolio": "Portfolio",
+    "partners": "Partners",
+    "services": "Services",
+    "about": "About Us",
+    "contact": "Contact",
+    "register": "Register",
+    "privacy": "Privacy Policy",
+    "notFound": "Page not found"
+  },
+  "Nav": {
+    "home": "Home",
+    "events": "Events",
+    "portfolio": "Portfolio",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "consult": "Plan an Event",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "primary": "Main navigation"
+  },
+  "Language": {
+    "label": "Language",
+    "id": "Indonesia",
+    "en": "English",
+    "zh-CN": "简体中文"
+  },
+  "Footer": {
+    "tagline": "Concept, booth design, production and event management.",
+    "contact": "Contact",
+    "follow": "Follow us",
+    "privacy": "Privacy Policy",
+    "rights": "© {year} Creative Concept Management",
+    "emailNote": "Outside Indonesia? Reach us by email."
+  },
+  "WhatsApp": {
+    "chat": "Chat on WhatsApp",
+    "floating": "Chat with us on WhatsApp"
+  },
+  "Splash": {
+    "loading": "Loading",
+    "skip": "Skip"
+  },
+  "Intro": {
+    "skip": "Skip",
+    "tagline": {
+      "home": "Creative Concept Management",
+      "events": "Events",
+      "portfolio": "Portfolio",
+      "partners": "Partners",
+      "services": "Services",
+      "about": "About Us",
+      "contact": "Contact",
+      "register": "Register",
+      "privacy": "Privacy Policy"
+    }
+  },
+  "Phase": {
+    "upcoming": "Upcoming",
+    "ongoing": "Happening now",
+    "past": "Completed"
+  },
+  "Hero": {
+    "eyebrowUpcoming": "Next event",
+    "eyebrowOngoing": "Happening now",
+    "register": "Register",
+    "rentBooth": "Rent a Booth",
+    "details": "View details",
+    "consult": "Plan an Event",
+    "fallbackTitle": "We design and produce your event",
+    "fallbackBody": "Expos, mall booths, roadshows and brand activations in Medan, Batam, Jakarta and beyond."
+  },
+  "Showcase": {
+    "eyebrow": "Our events",
+    "title": "Events we have run and will run",
+    "upcoming": "Upcoming",
+    "past": "Delivered",
+    "viewEvents": "All events",
+    "viewPortfolio": "View portfolio",
+    "boothsTitle": "Mall booths across Indonesia",
+    "boothsBody": "Beyond large events, we provide and set up booths in malls in cities across Indonesia.",
+    "empty": "No published events yet."
+  },
+  "Stats": {
+    "title": "By the numbers",
+    "events": "Events",
+    "cities": "Cities",
+    "visitors": "Visitors",
+    "exhibitors": "Exhibitors",
+    "placeholder": "Sample figures, not real data yet."
+  },
+  "HowItWorks": {
+    "eyebrow": "How it works",
+    "title": "From the first call to the big day",
+    "steps": {
+      "1": { "title": "Concept", "body": "We learn your goals and shape the event concept." },
+      "2": { "title": "Booth design", "body": "Layouts and booths designed for your brand and venue." },
+      "3": { "title": "Production", "body": "We produce and install every element of the event." },
+      "4": { "title": "Management", "body": "Our team runs the event from opening to close." }
+    }
+  },
+  "Services": {
+    "eyebrow": "Our services",
+    "title": "This is our thing",
+    "items": {
+      "concept": { "title": "Event concept", "body": "Ideas, themes and flows that match your goals." },
+      "booth": { "title": "Booth design", "body": "Expo and mall booths that draw attention." },
+      "production": { "title": "Production", "body": "Fabrication, installation and event equipment." },
+      "management": { "title": "Event management", "body": "On-site coordination of exhibitors, vendors and visitors." },
+      "mall": { "title": "Mall booth provision", "body": "We provide and set up booths in malls across many cities." }
+    },
+    "pageIntro": "We design, produce and run events from start to finish."
+  },
+  "Partners": {
+    "title": "Our partners",
+    "viewMore": "View all partners",
+    "cities": "Cities we cover",
+    "pageIntro": "Brands and institutions we have worked with.",
+    "empty": "Partner logos will appear once permission to use them is confirmed."
+  },
+  "ContactCta": {
+    "title": "Planning an event?",
+    "body": "Tell us what you need. We help from concept to the big day.",
+    "whatsapp": "Chat on WhatsApp",
+    "email": "Send an email"
+  },
+  "Events": {
+    "title": "Events",
+    "intro": "Upcoming events and events happening now.",
+    "empty": "No upcoming events right now. Take a look at our portfolio.",
+    "date": "Date",
+    "venue": "Venue",
+    "openMap": "Open in maps",
+    "about": "About the event",
+    "exhibitTitle": "Exhibitor info",
+    "whyTitle": "Why exhibit",
+    "whyBody": "Meet potential customers face to face at a busy venue.",
+    "howToBookTitle": "How to book a booth",
+    "howToBook": {
+      "1": { "title": "Fill in the form", "body": "Register as an exhibitor with a short form." },
+      "2": { "title": "We contact you", "body": "Our team reaches out on WhatsApp." },
+      "3": { "title": "Choose a booth", "body": "Pick a booth position that is still available." },
+      "4": { "title": "Confirmation", "body": "Your booth is confirmed and ready for the event." }
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "1": { "q": "Is there an entry fee for visitors?", "a": "This is announced for each event." },
+      "2": { "q": "How do I book a booth?", "a": "Fill in the exhibitor form and our team will contact you." }
+    },
+    "exhibitors": "Exhibitors",
+    "booths": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "code": "Booth code",
+      "size": "Size",
+      "status": "Status",
+      "brand": "Brand",
+      "bookThis": "Register for this booth"
+    },
+    "caseStudy": "Case study",
+    "client": "Client",
+    "city": "City",
+    "scope": "Scope of work",
+    "visitors": "Visitors",
+    "exhibitorsCount": "Exhibitors",
+    "boothCount": "Booths",
+    "gallery": "Gallery",
+    "video": "Video",
+    "noMedia": "Photos and videos coming soon.",
+    "registerVisitor": "Register as a visitor",
+    "registerExhibitor": "Rent a booth",
+    "back": "Back to events"
+  },
+  "Portfolio": {
+    "title": "Portfolio",
+    "intro": "Events we have delivered.",
+    "city": "City",
+    "year": "Year",
+    "type": "Event type",
+    "all": "All",
+    "apply": "Apply",
+    "reset": "Reset",
+    "empty": "No events match these filters."
+  },
+  "About": {
+    "title": "About us",
+    "intro": "Creative Concept Management is an event organizer that designs and produces events, booths and brand activations.",
+    "storyTitle": "Our story",
+    "storyBody": "[PLACEHOLDER] The company story will be added once the team provides it.",
+    "teamTitle": "Team",
+    "teamPlaceholder": "[PLACEHOLDER] Team profiles will be added."
+  },
+  "Contact": {
+    "title": "Contact",
+    "intro": "The fastest way to reach us is WhatsApp.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "emailNote": "If you are outside Indonesia, please use email.",
+    "address": "Office address",
+    "socials": "Social media"
+  },
+  "Register": {
+    "title": "I want to...",
+    "intro": "Choose the option that fits you best.",
+    "visitor": { "title": "Attend an event", "body": "Register as a visitor." },
+    "exhibitor": { "title": "Rent a booth", "body": "Register as an exhibitor at our events." },
+    "client": { "title": "Hire an event organizer", "body": "Talk to us about your event." },
+    "visitorTitle": "Register as a visitor",
+    "exhibitorTitle": "Register as an exhibitor",
+    "clientTitle": "Plan an event with us"
+  },
+  "Form": {
+    "fullName": "Full name",
+    "whatsapp": "WhatsApp number",
+    "whatsappHint": "Example: +62 812 3456 7890",
+    "email": "Email",
+    "city": "City",
+    "company": "Company / brand",
+    "category": "Product category",
+    "event": "Event",
+    "eventPlaceholder": "Choose an event",
+    "choose": "Choose",
+    "boothCode": "Preferred booth",
+    "eventType": "Event type",
+    "approximateDate": "Approximate date",
+    "message": "Message",
+    "optional": "optional",
+    "consent": "I agree that my data is used to follow up on this registration as described in the Privacy Policy.",
+    "privacyLink": "Read the Privacy Policy",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "errors": {
+      "required": "This field is required.",
+      "whatsapp": "Invalid WhatsApp number.",
+      "email": "Invalid email address.",
+      "tooLong": "Too long.",
+      "consent": "Please give your consent.",
+      "captcha": "Security check failed. Please try again.",
+      "server": "Something went wrong. Please try again or contact us on WhatsApp.",
+      "noEvent": "Event not found or registration is closed."
+    },
+    "success": {
+      "title": "Thank you!",
+      "body": "We have received your registration. Our team will contact you soon.",
+      "whatsapp": "Continue on WhatsApp",
+      "back": "Back to home"
+    }
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "draftNotice": "[DRAFT] This text has not been reviewed by a qualified person and is not legal advice.",
+    "body": "We collect your name, WhatsApp number, email and the details you enter in our forms only to follow up on your registration. Data is processed under Indonesia's Personal Data Protection Law (UU No. 27 Tahun 2022). The retention period and how to request deletion will be set before launch."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "home": "Back to home"
+  },
+  "Common": {
+    "placeholder": "Sample data",
+    "viewMore": "View more"
+  }
+}

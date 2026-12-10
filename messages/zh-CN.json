@@ -1,0 +1,271 @@
+{
+  "Metadata": {
+    "siteName": "Creative Concept Management",
+    "description": "活动策划公司，服务棉兰、巴淡、雅加达等城市：创意构思、展位设计、制作与活动管理。",
+    "home": "棉兰、巴淡、雅加达活动策划公司",
+    "events": "活动",
+    "portfolio": "案例",
+    "partners": "合作伙伴",
+    "services": "服务",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "register": "报名",
+    "privacy": "隐私政策",
+    "notFound": "页面不存在"
+  },
+  "Nav": {
+    "home": "首页",
+    "events": "活动",
+    "portfolio": "案例",
+    "services": "服务",
+    "about": "关于",
+    "contact": "联系",
+    "consult": "活动咨询",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "skipToContent": "跳至内容",
+    "primary": "主导航"
+  },
+  "Language": {
+    "label": "语言",
+    "id": "Indonesia",
+    "en": "English",
+    "zh-CN": "简体中文"
+  },
+  "Footer": {
+    "tagline": "创意构思、展位设计、制作与活动管理。",
+    "contact": "联系方式",
+    "follow": "关注我们",
+    "privacy": "隐私政策",
+    "rights": "© {year} Creative Concept Management",
+    "emailNote": "身在印尼境外？请通过电子邮件联系我们。"
+  },
+  "WhatsApp": {
+    "chat": "WhatsApp 聊天",
+    "floating": "通过 WhatsApp 与我们聊天"
+  },
+  "Splash": {
+    "loading": "加载中",
+    "skip": "跳过"
+  },
+  "Intro": {
+    "skip": "跳过",
+    "tagline": {
+      "home": "Creative Concept Management",
+      "events": "活动",
+      "portfolio": "案例",
+      "partners": "合作伙伴",
+      "services": "服务",
+      "about": "关于我们",
+      "contact": "联系我们",
+      "register": "报名",
+      "privacy": "隐私政策"
+    }
+  },
+  "Phase": {
+    "upcoming": "即将举行",
+    "ongoing": "正在进行",
+    "past": "已结束"
+  },
+  "Hero": {
+    "eyebrowUpcoming": "下一场活动",
+    "eyebrowOngoing": "正在进行",
+    "register": "报名",
+    "rentBooth": "租用展位",
+    "details": "查看详情",
+    "consult": "活动咨询",
+    "fallbackTitle": "我们为您策划并制作活动",
+    "fallbackBody": "在棉兰、巴淡、雅加达等城市举办展会、商场展位、巡展和品牌活动。"
+  },
+  "Showcase": {
+    "eyebrow": "我们的活动",
+    "title": "已举办和即将举办的活动",
+    "upcoming": "即将举行",
+    "past": "已举办",
+    "viewEvents": "全部活动",
+    "viewPortfolio": "查看案例",
+    "boothsTitle": "遍布印尼的商场展位",
+    "boothsBody": "除大型活动外，我们还在印尼多个城市的商场提供并布置展位。",
+    "empty": "暂无已发布的活动。"
+  },
+  "Stats": {
+    "title": "数据一览",
+    "events": "活动",
+    "cities": "城市",
+    "visitors": "访客",
+    "exhibitors": "参展商",
+    "placeholder": "示例数据，并非真实数据。"
+  },
+  "HowItWorks": {
+    "eyebrow": "合作流程",
+    "title": "从第一次沟通到活动当天",
+    "steps": {
+      "1": { "title": "创意构思", "body": "了解您的目标并构思活动方案。" },
+      "2": { "title": "展位设计", "body": "根据品牌与场地设计布局和展位。" },
+      "3": { "title": "制作", "body": "制作并安装活动的所有元素。" },
+      "4": { "title": "活动管理", "body": "我们的团队全程执行活动。" }
+    }
+  },
+  "Services": {
+    "eyebrow": "我们的服务",
+    "title": "这就是我们的专长",
+    "items": {
+      "concept": { "title": "活动创意", "body": "符合您目标的创意、主题和流程。" },
+      "booth": { "title": "展位设计", "body": "吸引目光的展会展位和商场展位。" },
+      "production": { "title": "制作", "body": "搭建、安装及活动设备。" },
+      "management": { "title": "活动管理", "body": "现场协调参展商、供应商和访客。" },
+      "mall": { "title": "商场展位提供", "body": "我们在多个城市的商场提供并布置展位。" }
+    },
+    "pageIntro": "我们从头到尾策划、制作并执行活动。"
+  },
+  "Partners": {
+    "title": "合作伙伴",
+    "viewMore": "查看全部合作伙伴",
+    "cities": "服务城市",
+    "pageIntro": "与我们合作过的品牌和机构。",
+    "empty": "确认使用许可后将展示合作伙伴标志。"
+  },
+  "ContactCta": {
+    "title": "正在策划活动？",
+    "body": "告诉我们您的需求，我们从创意到活动当天全程协助。",
+    "whatsapp": "WhatsApp 聊天",
+    "email": "发送邮件"
+  },
+  "Events": {
+    "title": "活动",
+    "intro": "即将举行和正在进行的活动。",
+    "empty": "目前没有即将举行的活动。欢迎查看我们的案例。",
+    "date": "日期",
+    "venue": "地点",
+    "openMap": "在地图中打开",
+    "about": "活动介绍",
+    "exhibitTitle": "参展信息",
+    "whyTitle": "为什么参展",
+    "whyBody": "在人流密集的场地与潜在客户面对面交流。",
+    "howToBookTitle": "如何预订展位",
+    "howToBook": {
+      "1": { "title": "填写表格", "body": "通过简短表格报名参展。" },
+      "2": { "title": "我们联系您", "body": "我们的团队会通过 WhatsApp 与您联系。" },
+      "3": { "title": "选择展位", "body": "选择仍可预订的展位位置。" },
+      "4": { "title": "确认", "body": "您的展位确认完成，准备参展。" }
+    },
+    "faqTitle": "常见问题",
+    "faq": {
+      "1": { "q": "访客需要支付入场费吗？", "a": "具体信息将按活动公布。" },
+      "2": { "q": "如何预订展位？", "a": "填写参展商表格，我们的团队会与您联系。" }
+    },
+    "exhibitors": "参展商",
+    "booths": {
+      "available": "可预订",
+      "reserved": "已预留",
+      "sold": "已售出",
+      "code": "展位编号",
+      "size": "面积",
+      "status": "状态",
+      "brand": "品牌",
+      "bookThis": "预订此展位"
+    },
+    "caseStudy": "案例研究",
+    "client": "客户",
+    "city": "城市",
+    "scope": "工作范围",
+    "visitors": "访客",
+    "exhibitorsCount": "参展商",
+    "boothCount": "展位",
+    "gallery": "图库",
+    "video": "视频",
+    "noMedia": "照片和视频即将上线。",
+    "registerVisitor": "访客报名",
+    "registerExhibitor": "租用展位",
+    "back": "返回活动列表"
+  },
+  "Portfolio": {
+    "title": "案例",
+    "intro": "我们已举办的活动。",
+    "city": "城市",
+    "year": "年份",
+    "type": "活动类型",
+    "all": "全部",
+    "apply": "应用",
+    "reset": "重置",
+    "empty": "没有符合筛选条件的活动。"
+  },
+  "About": {
+    "title": "关于我们",
+    "intro": "Creative Concept Management 是一家策划并制作活动、展位和品牌活动的活动策划公司。",
+    "storyTitle": "我们的故事",
+    "storyBody": "[PLACEHOLDER] 公司故事将在团队提供资料后补充。",
+    "teamTitle": "团队",
+    "teamPlaceholder": "[PLACEHOLDER] 团队介绍即将添加。"
+  },
+  "Contact": {
+    "title": "联系我们",
+    "intro": "最快的联系方式是 WhatsApp。",
+    "whatsapp": "WhatsApp",
+    "email": "电子邮件",
+    "emailNote": "印尼境外的联系人请使用电子邮件。",
+    "address": "办公地址",
+    "socials": "社交媒体"
+  },
+  "Register": {
+    "title": "我想要……",
+    "intro": "请选择最符合您需求的选项。",
+    "visitor": { "title": "参加活动", "body": "以访客身份报名。" },
+    "exhibitor": { "title": "租用展位", "body": "报名成为我们活动的参展商。" },
+    "client": { "title": "聘请活动策划", "body": "与我们咨询您的活动。" },
+    "visitorTitle": "访客报名",
+    "exhibitorTitle": "参展商报名",
+    "clientTitle": "活动咨询"
+  },
+  "Form": {
+    "fullName": "姓名",
+    "whatsapp": "WhatsApp 号码",
+    "whatsappHint": "例如：+62 812 3456 7890",
+    "email": "电子邮件",
+    "city": "城市",
+    "company": "公司 / 品牌",
+    "category": "产品类别",
+    "event": "活动",
+    "eventPlaceholder": "选择活动",
+    "choose": "请选择",
+    "boothCode": "意向展位",
+    "eventType": "活动类型",
+    "approximateDate": "大致日期",
+    "message": "留言",
+    "optional": "选填",
+    "consent": "我同意根据隐私政策使用我的数据以跟进本次报名。",
+    "privacyLink": "阅读隐私政策",
+    "submit": "提交",
+    "submitting": "提交中……",
+    "errors": {
+      "required": "此项为必填项。",
+      "whatsapp": "WhatsApp 号码无效。",
+      "email": "电子邮件地址无效。",
+      "tooLong": "内容过长。",
+      "consent": "请勾选同意。",
+      "captcha": "安全验证失败，请重试。",
+      "server": "出现错误，请重试或通过 WhatsApp 联系我们。",
+      "noEvent": "未找到该活动或报名已截止。"
+    },
+    "success": {
+      "title": "谢谢！",
+      "body": "我们已收到您的报名，团队会尽快与您联系。",
+      "whatsapp": "在 WhatsApp 继续沟通",
+      "back": "返回首页"
+    }
+  },
+  "Privacy": {
+    "title": "隐私政策",
+    "draftNotice": "[草稿] 本文尚未经合格人士审核，不构成法律意见。",
+    "body": "我们收集您的姓名、WhatsApp 号码、电子邮件以及您在表格中填写的信息，仅用于跟进您的报名。数据处理遵循印尼《个人数据保护法》（2022 年第 27 号法律）。数据保存期限及删除申请方式将在网站上线前确定。"
+  },
+  "NotFound": {
+    "title": "页面不存在",
+    "body": "您访问的页面不存在或已被移动。",
+    "home": "返回首页"
+  },
+  "Common": {
+    "placeholder": "示例数据",
+    "viewMore": "查看更多"
+  }
+}
