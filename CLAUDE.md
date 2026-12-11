@@ -6,6 +6,21 @@ The EO's name is **Creative Concept Management**. Colors are defined by referenc
 
 ---
 
+## 0. Rework of 2026-12-11 (overrides anything below that conflicts)
+
+The owner reworked the site. Where the sections below still describe the admin, the database model, the worker or the three registration forms, this section wins.
+
+- **No admin, no login.** Events, booth plans, contact details and static copy are content in code (`src/content/events.ts`, `booths.ts`, `site.ts`, `messages/*.json`).
+- **Supabase stores only event photos/videos**: public bucket `event-media`, files under `<event-slug>/`, uploaded and watermarked by the owner. No tables, no worker, no watermark code. Migration `20261211000100_photo_storage_only.sql`. Galleries are Pinterest-style masonry with rounded placeholder tiles until photos exist.
+- **Booth registration only** (upcoming event with a floor plan): pick a booth, submit, email to the EO via **Resend**, then a plain `wa.me` chat opens. Nothing is stored. Visitor/client forms were dropped; collaboration goes through `/contact` (WhatsApp, email, embedded office map).
+- Routes: `/`, `/events`, `/events/[slug]`, `/services`, `/about`, `/contact`, `/privacy`. Removed: `/portfolio`, `/partners`, `/register`, `/admin`.
+- Landing hero = Centre Point Education Expo 2027 (featured). Its 3D atrium tour comes last; until then the hero shows the 2D plan.
+- Visual direction: light theme (white base, navy text, blue gradients on hero, cards, buttons and soft section washes; a full bright-blue gradient band (`.theme-blue band-blue`, home mall-booth section) plus navy/blue footer, splash and page intro via `.theme-dark`), blue palette, liquid glass, awmedia-style floating pill navbar, propagande-style flowing gradient hero, ad.boutique/freeagency-style scroll reveals, page intro from `intro_every_pages/` in blue.
+- Package manager is **npm**; Docker, pnpm and the media worker were removed.
+- Brand: logos in `public/brand/`, favicon/icons in `src/app/`. CCM was established in 2022 (first event: CPEE 2023).
+
+---
+
 ## 1. What we are building
 
 A website for an event organizer (EO) that designs and produces entire events, booths and related work. The EO has delivered events in Medan, Batam, Jakarta and other cities.

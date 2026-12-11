@@ -1,30 +1,36 @@
 {
   "Metadata": {
     "siteName": "Creative Concept Management",
-    "description": "Event organizer di Medan, Batam, Jakarta dan kota lain: konsep, desain booth, produksi dan manajemen acara.",
-    "home": "Event Organizer di Medan, Batam dan Jakarta",
-    "events": "Acara",
-    "portfolio": "Portofolio",
-    "partners": "Partner",
-    "services": "Layanan",
-    "about": "Tentang Kami",
-    "contact": "Kontak",
-    "register": "Daftar",
+    "titleDefault": "Creative Concept Management | Event Organizer Medan & Jakarta",
+    "description": "Creative Concept Management (CCM) adalah event organizer asal Medan sejak 2022: pameran pendidikan, travel fair, property expo, booth mal di Medan, Batam dan Jakarta, serta acara privat dan B2B.",
+    "events": "Acara & Portofolio",
+    "eventsDescription": "Semua acara Creative Concept Management: Centre Point Education Expo, Astindo Travel Fair, Malaysia Property Expo, booth di puluhan mal, dan acara privat.",
+    "services": "Layanan Event Organizer",
+    "servicesDescription": "Penyelenggaraan pameran, desain dan pembangunan booth mal, kerja sama venue, rundown dan show management, acara privat dan B2B.",
+    "about": "Tentang CCM",
+    "aboutDescription": "Event organizer dari Medan yang berdiri sejak 2022 dan kini menangani acara di Medan, Batam, Jakarta dan Tangerang.",
+    "contact": "Kontak & Kolaborasi",
+    "contactDescription": "Hubungi Creative Concept Management lewat WhatsApp, email, atau datang ke kantor kami di Medan.",
     "privacy": "Kebijakan Privasi",
     "notFound": "Halaman tidak ditemukan"
   },
   "Nav": {
     "home": "Beranda",
     "events": "Acara",
-    "portfolio": "Portofolio",
     "services": "Layanan",
     "about": "Tentang",
     "contact": "Kontak",
-    "consult": "Konsultasi Acara",
+    "cta": "Sewa Booth",
+    "collab": "Ajak Kolaborasi",
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
     "skipToContent": "Langsung ke konten",
-    "primary": "Navigasi utama"
+    "primary": "Navigasi utama",
+    "upcomingLabel": "Acara berikutnya",
+    "allEvents": "Semua acara",
+    "flagship": "Pameran unggulan",
+    "boothsLink": "Booth di mal",
+    "privateLink": "Acara privat & B2B"
   },
   "Language": {
     "label": "Bahasa",
@@ -33,11 +39,14 @@
     "zh-CN": "简体中文"
   },
   "Footer": {
-    "tagline": "Konsep, desain booth, produksi dan manajemen acara.",
+    "tagline": "Event organizer dari Medan. Pameran, booth mal, dan acara yang dikerjakan dari konsep sampai hari H.",
+    "explore": "Jelajahi",
     "contact": "Kontak",
-    "follow": "Ikuti kami",
+    "office": "Kantor",
+    "openMaps": "Buka di Google Maps",
     "privacy": "Kebijakan Privasi",
-    "rights": "© {year} Creative Concept Management",
+    "rights": "© {year} Creative Concept Management. Semua hak dilindungi.",
+    "est": "Est. {year} · Medan, Indonesia",
     "emailNote": "Di luar Indonesia? Hubungi kami lewat email."
   },
   "WhatsApp": {
@@ -51,15 +60,12 @@
   "Intro": {
     "skip": "Lewati",
     "tagline": {
-      "home": "Creative Concept Management",
-      "events": "Acara",
-      "portfolio": "Portofolio",
-      "partners": "Partner",
-      "services": "Layanan",
-      "about": "Tentang Kami",
-      "contact": "Kontak",
-      "register": "Daftar",
-      "privacy": "Kebijakan Privasi"
+      "home": "Konsep. Booth. Hari H.",
+      "events": "Tiap acara, satu cerita.",
+      "services": "Dari ide sampai panggung.",
+      "about": "Medan dulu, sekarang lebih jauh.",
+      "contact": "Mari buat yang berikutnya.",
+      "privacy": "Data Anda, aturan yang jelas."
     }
   },
   "Phase": {
@@ -67,205 +73,333 @@
     "ongoing": "Sedang berlangsung",
     "past": "Selesai"
   },
+  "Kind": {
+    "expo": "Pameran",
+    "booth": "Booth",
+    "managed": "Rundown & venue"
+  },
+  "Category": {
+    "education": "Pameran pendidikan",
+    "property": "Pameran properti",
+    "travel": "Travel fair",
+    "mallBooth": "Booth mal",
+    "boothBuild": "Pembangunan booth",
+    "privateDinner": "Private dinner",
+    "grandOpening": "Grand opening",
+    "openHouse": "Open house"
+  },
+  "City": {
+    "medan": "Medan",
+    "batam": "Batam",
+    "jakarta": "Jakarta",
+    "tangerang": "Tangerang"
+  },
+  "Common": {
+    "datesTbc": "Tanggal segera diumumkan",
+    "detailsTbc": "Detail menyusul",
+    "viewDetails": "Lihat detail",
+    "placeholderNote": "Contoh tampilan: data asli menyusul."
+  },
   "Hero": {
-    "eyebrowUpcoming": "Acara berikutnya",
-    "eyebrowOngoing": "Sedang berlangsung",
-    "register": "Daftar",
-    "rentBooth": "Sewa Booth",
-    "details": "Lihat detail",
-    "consult": "Konsultasi Acara",
-    "fallbackTitle": "Kami merancang dan memproduksi acara Anda",
-    "fallbackBody": "Pameran, booth mal, roadshow dan aktivasi brand di Medan, Batam, Jakarta dan kota lain."
-  },
-  "Showcase": {
-    "eyebrow": "Acara kami",
-    "title": "Acara yang sudah dan akan kami jalankan",
-    "upcoming": "Akan datang",
-    "past": "Sudah berjalan",
-    "viewEvents": "Semua acara",
-    "viewPortfolio": "Lihat portofolio",
-    "boothsTitle": "Booth di mal se-Indonesia",
-    "boothsBody": "Selain acara besar, kami menyediakan dan menata booth di mal di berbagai kota di Indonesia.",
-    "empty": "Belum ada acara yang dipublikasikan."
-  },
-  "Stats": {
-    "title": "Dalam angka",
-    "events": "Acara",
-    "cities": "Kota",
-    "visitors": "Pengunjung",
-    "exhibitors": "Exhibitor",
-    "placeholder": "Angka contoh, belum data asli."
-  },
-  "HowItWorks": {
-    "eyebrow": "Cara kerja",
-    "title": "Dari obrolan pertama sampai hari H",
-    "steps": {
-      "1": { "title": "Konsep", "body": "Kami pelajari tujuan acara Anda dan menyusun konsepnya." },
-      "2": { "title": "Desain booth", "body": "Tata letak dan desain booth dibuat sesuai brand dan venue." },
-      "3": { "title": "Produksi", "body": "Kami produksi dan pasang semua elemen acara." },
-      "4": { "title": "Manajemen", "body": "Tim kami menjalankan acara dari pembukaan sampai selesai." }
+    "eyebrow": "Acara berikutnya",
+    "lead": "Pameran pendidikan tahunan kami di atrium Centre Point Mall Medan kembali. Universitas, sekolah, dan lembaga kursus dalam satu tempat, dan booth Anda bisa dipilih langsung dari denah.",
+    "ctaBooth": "Pilih & Daftar Booth",
+    "ctaPlan": "Lihat denah atrium",
+    "tour": "Tur 3D atrium segera hadir",
+    "scroll": "Gulir",
+    "countdown": {
+      "label": "Menuju hari pembukaan",
+      "days": "hari",
+      "hours": "jam",
+      "minutes": "menit"
     }
   },
+  "Statement": {
+    "text": "Sejak 2022 kami merancang, membangun dan menjalankan acara. Dari Centre Point Education Expo pertama di Medan, sampai booth di mal-mal besar Jakarta, Batam dan Tangerang. Satu tim yang mengurus konsep, venue, booth, dan rundown, supaya Anda cukup datang dan bersinar."
+  },
+  "Numbers": {
+    "title": "Rekam jejak",
+    "accent": "yang bisa dicek.",
+    "since": "Berdiri sejak",
+    "events": "acara, pameran & aktivasi",
+    "venues": "mal & venue",
+    "cities": "kota di Indonesia",
+    "editions": "edisi Centre Point Education Expo"
+  },
+  "Flagship": {
+    "eyebrow": "Pameran unggulan",
+    "title": "Acara yang membangun",
+    "accent": "nama kami.",
+    "body": "Pameran yang kami gelar dari nol: konsep, sponsor dan exhibitor, tata letak, produksi, sampai pengunjung pulang.",
+    "viewAll": "Lihat semua acara"
+  },
+  "Activations": {
+    "eyebrow": "Booth di mal",
+    "title": "Hari ini di Medan,",
+    "accent": "minggu depan di Jakarta.",
+    "body": "Kami bernegosiasi dengan pengelola mal, mendesain dan membangun booth, lalu menjaganya selama acara. Ini sebagian jadwal kami.",
+    "viewAll": "Lihat semua booth",
+    "more": "+{count} acara lainnya"
+  },
   "Services": {
-    "eyebrow": "Layanan kami",
-    "title": "Ini keahlian kami",
+    "eyebrow": "Yang kami kerjakan",
+    "title": "Satu tim,",
+    "accent": "semua urusan acara.",
     "items": {
-      "concept": { "title": "Konsep acara", "body": "Ide, tema dan alur acara yang sesuai tujuan Anda." },
-      "booth": { "title": "Desain booth", "body": "Booth pameran dan booth mal yang menarik perhatian." },
-      "production": { "title": "Produksi", "body": "Fabrikasi, instalasi dan perlengkapan acara." },
-      "management": { "title": "Manajemen acara", "body": "Koordinasi exhibitor, vendor dan pengunjung di lokasi." },
-      "mall": { "title": "Penyediaan booth mal", "body": "Kami menyediakan dan menata booth di mal di berbagai kota." }
+      "expo": {
+        "title": "Penyelenggaraan pameran",
+        "body": "Pameran pendidikan, travel fair, property expo. Kami pegang konsep, exhibitor, sponsor, promosi, dan operasional hari H."
+      },
+      "booth": {
+        "title": "Desain & pembangunan booth",
+        "body": "Booth yang menarik perhatian di lorong mal yang ramai: desain, produksi, pemasangan, dan bongkar."
+      },
+      "venue": {
+        "title": "Kerja sama mal & venue",
+        "body": "Kami yang menghubungi pengelola mal, mengurus izin, slot atrium, dan jadwal, di Medan, Batam, Jakarta dan Tangerang."
+      },
+      "rundown": {
+        "title": "Rundown & show management",
+        "body": "Susunan acara menit demi menit, MC, talent, dan kru panggung, supaya acara berjalan tepat waktu."
+      },
+      "private": {
+        "title": "Acara privat",
+        "body": "Private dinner, grand opening, open house: tempat, suasana, dan alur acara kami siapkan."
+      },
+      "b2b": {
+        "title": "Acara B2B & korporat",
+        "body": "Gathering, talk, dan pertemuan bisnis yang rapi, dengan rundown yang jelas untuk tamu penting Anda."
+      }
+    }
+  },
+  "Process": {
+    "eyebrow": "Cara kami bekerja",
+    "title": "Dari obrolan pertama",
+    "accent": "sampai lampu dimatikan.",
+    "steps": {
+      "1": { "title": "Ngobrol & brief", "body": "Kami dengar tujuan, target pengunjung, dan anggaran Anda, lalu memberi arah yang jujur." },
+      "2": { "title": "Konsep & venue", "body": "Konsep acara, pilihan mal atau venue, dan jadwal kami susun dan amankan." },
+      "3": { "title": "Desain & produksi", "body": "Denah, booth, materi visual, dan vendor kami siapkan sampai siap pasang." },
+      "4": { "title": "Hari H & laporan", "body": "Tim kami di lapangan dari loading sampai bongkar, lalu Anda menerima foto dan rangkuman acara." }
+    }
+  },
+  "Why": {
+    "eyebrow": "Untuk klien & mitra",
+    "title": "Kenapa brand",
+    "accent": "kembali lagi.",
+    "items": {
+      "1": { "title": "Kami kenal mal-nya", "body": "Hubungan langsung dengan pengelola mal di empat kota mempercepat izin dan slot terbaik." },
+      "2": { "title": "Satu tim dari awal sampai akhir", "body": "Tidak ada lempar tanggung jawab antar vendor: konsep, booth, dan rundown di satu tangan." },
+      "3": { "title": "Teruji berulang kali", "body": "Centre Point Education Expo kami gelar tiap tahun sejak 2023, dan klien booth kembali dari kota ke kota." },
+      "4": { "title": "Siap untuk acara besar", "body": "Dari Medan kami bergerak ke Jakarta untuk pameran dan aktivasi berskala lebih besar." }
+    }
+  },
+  "Cities": {
+    "title": "Kota yang sudah kami datangi",
+    "body": "Medan adalah rumah kami. Jakarta, Batam dan Tangerang adalah langkah berikutnya."
+  },
+  "Paths": {
+    "title": "Anda datang sebagai",
+    "accent": "siapa hari ini?",
+    "exhibitor": {
+      "title": "Exhibitor",
+      "body": "Pilih booth di acara berikutnya. Setelah mendaftar, tim kami lanjutkan lewat WhatsApp.",
+      "cta": "Pilih booth"
     },
-    "pageIntro": "Kami merancang, memproduksi dan menjalankan acara dari awal sampai akhir."
+    "visitor": {
+      "title": "Pengunjung",
+      "body": "Lihat siapa saja yang ikut dan di mana booth-nya berada di denah atrium.",
+      "cta": "Lihat denah"
+    },
+    "collab": {
+      "title": "Klien & mitra",
+      "body": "Punya acara, mal, atau brand yang ingin diajak kerja sama? Ngobrol langsung dengan kami.",
+      "cta": "Ajak kolaborasi"
+    }
   },
-  "Partners": {
-    "title": "Partner kami",
-    "viewMore": "Lihat semua partner",
-    "cities": "Kota yang kami layani",
-    "pageIntro": "Brand dan institusi yang pernah bekerja sama dengan kami.",
-    "empty": "Logo partner akan ditampilkan setelah izin penggunaan dikonfirmasi."
+  "EventsPage": {
+    "eyebrow": "Acara & portofolio",
+    "title": "Setiap acara yang",
+    "accent": "pernah kami jalankan.",
+    "lead": "Pameran unggulan, booth di mal, sampai acara privat dan B2B. Pilih filter untuk melihat per jenis, kota, atau tahun.",
+    "upcoming": "Akan datang",
+    "filterKind": "Jenis",
+    "filterCity": "Kota",
+    "filterYear": "Tahun",
+    "all": "Semua",
+    "count": "{count, plural, other {# acara}}",
+    "empty": "Belum ada acara untuk filter ini."
   },
-  "ContactCta": {
-    "title": "Punya rencana acara?",
-    "body": "Ceritakan kebutuhan Anda. Kami bantu dari konsep sampai hari H.",
-    "whatsapp": "Chat WhatsApp",
-    "email": "Kirim email"
-  },
-  "Events": {
-    "title": "Acara",
-    "intro": "Acara yang akan datang dan yang sedang berlangsung.",
-    "empty": "Belum ada acara yang akan datang. Lihat portofolio kami.",
+  "Event": {
+    "back": "Semua acara",
+    "venue": "Tempat",
+    "city": "Kota",
     "date": "Tanggal",
-    "venue": "Lokasi",
-    "openMap": "Buka di peta",
-    "about": "Tentang acara",
-    "exhibitTitle": "Info exhibitor",
-    "whyTitle": "Kenapa ikut pameran ini",
-    "whyBody": "Bertemu langsung dengan calon pelanggan di lokasi yang ramai pengunjung.",
-    "howToBookTitle": "Cara pesan booth",
-    "howToBook": {
-      "1": { "title": "Isi formulir", "body": "Daftar sebagai exhibitor lewat formulir singkat." },
-      "2": { "title": "Kami hubungi", "body": "Tim kami menghubungi Anda lewat WhatsApp." },
-      "3": { "title": "Pilih booth", "body": "Pilih posisi booth yang masih tersedia." },
-      "4": { "title": "Konfirmasi", "body": "Booth Anda dikonfirmasi dan siap untuk acara." }
+    "type": "Jenis",
+    "about": "Tentang acara ini",
+    "related": "Acara lain",
+    "description": {
+      "booth": "Booth {subtitle} di {venue}{city, select, none {} other {, {city}}}. Creative Concept Management mengurus kerja sama dengan pengelola venue, desain dan pembangunan booth, sampai operasional selama acara berlangsung.",
+      "boothBuild": "Proyek pembangunan booth untuk {title}. Kami menangani desain, produksi, dan pemasangan booth. Detail lokasi dan tanggal menyusul.",
+      "managed": "{title}{subtitle, select, none {} other { ({subtitle})}}. Creative Concept Management menyiapkan tempat, menyusun rundown, dan menjalankan acara dari kedatangan tamu sampai penutupan."
     },
-    "faqTitle": "Pertanyaan umum",
-    "faq": {
-      "1": { "q": "Apakah ada biaya masuk untuk pengunjung?", "a": "Informasi ini akan diumumkan per acara." },
-      "2": { "q": "Bagaimana cara memesan booth?", "a": "Isi formulir exhibitor, lalu tim kami akan menghubungi Anda." }
+    "gallery": {
+      "title": "Galeri",
+      "accent": "foto & video",
+      "count": "{count, plural, other {# foto & video}}",
+      "placeholder": "Foto acara ini sedang kami kurasi. Bingkai di bawah menunjukkan tempatnya.",
+      "video": "Video"
     },
-    "exhibitors": "Exhibitor",
-    "booths": {
+    "booking": {
+      "eyebrow": "Booth",
+      "title": "Pilih tempat Anda",
+      "accent": "di atrium.",
+      "lead": "Klik booth yang masih tersedia untuk mendaftar. Pengunjung juga bisa memakai denah ini untuk mencari booth yang ingin didatangi.",
+      "legend": "Keterangan",
       "available": "Tersedia",
       "reserved": "Dipesan",
       "sold": "Terjual",
-      "code": "Kode booth",
-      "size": "Ukuran",
-      "status": "Status",
-      "brand": "Brand",
-      "bookThis": "Daftar booth ini"
+      "selected": "Booth dipilih",
+      "noneSelected": "Belum ada booth dipilih. Klik booth di denah, atau isi form tanpa memilih dan tim kami bantu carikan.",
+      "size": "{size} m²",
+      "brand": "Exhibitor",
+      "unavailable": "Booth ini sudah {status, select, sold {terjual} other {dipesan}}.",
+      "choose": "Daftar booth ini",
+      "stage": "Panggung",
+      "entrance": "Pintu masuk",
+      "escalator": "Eskalator",
+      "planLabel": "Denah booth {event}",
+      "formTitle": "Form pendaftaran booth",
+      "tour": "Nanti denah ini bisa dijelajahi dalam 3D."
     },
-    "caseStudy": "Studi kasus",
-    "client": "Klien",
-    "city": "Kota",
-    "scope": "Lingkup kerja",
-    "visitors": "Pengunjung",
-    "exhibitorsCount": "Exhibitor",
-    "boothCount": "Booth",
-    "gallery": "Galeri",
-    "video": "Video",
-    "noMedia": "Foto dan video segera hadir.",
-    "registerVisitor": "Daftar sebagai pengunjung",
-    "registerExhibitor": "Sewa booth",
-    "back": "Kembali ke daftar acara"
+    "mapCta": "Petunjuk arah"
   },
-  "Portfolio": {
-    "title": "Portofolio",
-    "intro": "Acara yang sudah kami jalankan.",
-    "city": "Kota",
-    "year": "Tahun",
-    "type": "Jenis acara",
-    "all": "Semua",
-    "apply": "Terapkan",
-    "reset": "Atur ulang",
-    "empty": "Tidak ada acara yang cocok dengan filter ini."
+  "EventCopy": {
+    "centre-point-education-expo-2027": {
+      "summary": "Edisi terbaru pameran pendidikan tahunan kami di atrium Centre Point Mall Medan.",
+      "body": "Centre Point Education Expo mempertemukan siswa dan orang tua dengan universitas, sekolah, dan lembaga kursus dari dalam dan luar negeri. Untuk 2027 kami menyiapkan denah atrium yang bisa dipilih langsung dari situs ini, dan tur 3D yang menyusul. Tanggal resmi segera kami umumkan."
+    },
+    "astindo-wander-fair-2026": {
+      "summary": "Travel fair bersama Astindo untuk para pencinta perjalanan.",
+      "body": "Astindo Wander Fair 2026 menghadirkan agen perjalanan, maskapai, dan destinasi dalam satu pameran. Kami terlibat dalam penyelenggaraan dan produksi acara. Detail lokasi dan tanggal menyusul."
+    },
+    "astindo-travel-fair-2025": {
+      "summary": "Pameran perjalanan bersama Astindo, asosiasi agen perjalanan Indonesia.",
+      "body": "Astindo Travel Fair 2025 mempertemukan pengunjung dengan paket wisata dan promo perjalanan dari berbagai agen. Kami menangani penyelenggaraan dan produksi pameran. Detail lokasi dan tanggal menyusul."
+    },
+    "centre-point-education-expo-2025": {
+      "summary": "Edisi ketiga Centre Point Education Expo, 19 sampai 23 Februari 2025.",
+      "body": "Lima hari pameran pendidikan di atrium Centre Point Mall Medan. Exhibitor dari kampus dan lembaga pendidikan bertemu langsung dengan calon siswa dan orang tua."
+    },
+    "malaysia-property-expo-2024": {
+      "summary": "Pameran properti Malaysia untuk pembeli dan investor Indonesia.",
+      "body": "Malaysia Property Expo 2024 memperkenalkan proyek-proyek properti Malaysia kepada calon pembeli di Indonesia. Kami menyiapkan konsep, booth, dan operasional acara. Detail lokasi dan tanggal menyusul."
+    },
+    "centre-point-education-expo-2024": {
+      "summary": "Edisi kedua Centre Point Education Expo di Medan.",
+      "body": "Setelah sukses di tahun pertama, Centre Point Education Expo 2024 kembali ke atrium Centre Point Mall Medan untuk tahun kedua. Detail tanggal menyusul."
+    },
+    "mini-education-expo-2023": {
+      "summary": "Pameran pendidikan dalam format yang lebih ringkas.",
+      "body": "Mini Education Expo 2023 membawa konsep pameran pendidikan ke skala yang lebih intim, mendekatkan lembaga pendidikan dengan calon siswa. Detail lokasi dan tanggal menyusul."
+    },
+    "centre-point-education-expo-2023": {
+      "summary": "Acara pertama Creative Concept Management, awal dari semuanya.",
+      "body": "Centre Point Education Expo 2023 adalah pameran pertama yang kami selenggarakan, disiapkan sejak 2022. Di atrium Centre Point Mall Medan kami mempertemukan lembaga pendidikan dengan siswa dan orang tua, dan sejak itu pameran ini menjadi agenda tahunan kami. Detail tanggal menyusul."
+    }
   },
-  "About": {
-    "title": "Tentang kami",
-    "intro": "Creative Concept Management adalah event organizer yang merancang dan memproduksi acara, booth dan aktivasi brand.",
-    "storyTitle": "Cerita kami",
-    "storyBody": "[PLACEHOLDER] Cerita perusahaan akan diisi setelah materi dari tim tersedia.",
-    "teamTitle": "Tim",
-    "teamPlaceholder": "[PLACEHOLDER] Profil tim akan ditambahkan."
+  "ServicesPage": {
+    "eyebrow": "Layanan",
+    "title": "Apa pun acaranya,",
+    "accent": "kami siapkan.",
+    "lead": "Dari pameran berskala atrium sampai makan malam privat. Pilih satu layanan atau serahkan semuanya kepada kami.",
+    "cta": "Diskusikan acara Anda"
   },
-  "Contact": {
-    "title": "Kontak",
-    "intro": "Cara tercepat menghubungi kami adalah lewat WhatsApp.",
+  "AboutPage": {
+    "eyebrow": "Tentang kami",
+    "title": "Lahir di Medan,",
+    "accent": "tumbuh lewat setiap acara.",
+    "lead": "Creative Concept Management (CCM) adalah event organizer yang berdiri pada 2022 untuk menyiapkan acara pertama kami, Centre Point Education Expo 2023.",
+    "story": {
+      "1": "Kami memulai dengan satu pameran pendidikan di atrium Centre Point Mall Medan. Pameran itu kemudian menjadi agenda tahunan, dan dari sana klien mulai meminta lebih: travel fair, property expo, booth di mal, sampai acara privat.",
+      "2": "Hari ini tim kami bekerja di Medan, Batam, Jakarta, dan Tangerang. Kami mengenal pengelola mal, kami tahu cara membangun booth yang menarik pengunjung, dan kami tahu bahwa acara yang baik ditentukan oleh rundown yang rapi.",
+      "3": "Langkah berikutnya adalah Jakarta dan acara yang lebih besar. Kami mencari klien, venue, dan mitra yang ingin tumbuh bersama."
+    },
+    "valuesTitle": "Yang kami pegang",
+    "values": {
+      "1": { "title": "Rapi", "body": "Setiap acara punya rundown, PIC, dan rencana cadangan." },
+      "2": { "title": "Berani", "body": "Konsep yang membuat orang berhenti berjalan dan melihat." },
+      "3": { "title": "Jujur", "body": "Anggaran dan jadwal yang realistis sejak awal." }
+    },
+    "timelineTitle": "Perjalanan kami",
+    "timeline": {
+      "2022": "CCM berdiri dan menyiapkan pameran pertama.",
+      "2023": "Centre Point Education Expo dan Mini Education Expo pertama.",
+      "2024": "Malaysia Property Expo, acara privat, dan mulai membangun booth di mal.",
+      "2025": "Ekspansi booth ke Jakarta, Batam, dan Tangerang, plus Astindo Travel Fair.",
+      "2026": "Astindo Wander Fair.",
+      "2027": "Centre Point Education Expo 2027 dan langkah ke acara skala besar."
+    }
+  },
+  "ContactPage": {
+    "eyebrow": "Kontak & kolaborasi",
+    "title": "Punya ide acara?",
+    "accent": "Ayo ngobrol.",
+    "lead": "Untuk kerja sama acara, booth, venue, atau kemitraan, hubungi kami lewat WhatsApp atau email, atau mampir ke kantor kami di Medan.",
     "whatsapp": "WhatsApp",
+    "whatsappBody": "Cara tercepat untuk menghubungi tim kami.",
     "email": "Email",
-    "emailNote": "Untuk kontak dari luar Indonesia, silakan gunakan email.",
-    "address": "Alamat kantor",
-    "socials": "Media sosial"
-  },
-  "Register": {
-    "title": "Saya ingin...",
-    "intro": "Pilih yang paling sesuai dengan kebutuhan Anda.",
-    "visitor": { "title": "Datang ke event", "body": "Daftar sebagai pengunjung." },
-    "exhibitor": { "title": "Sewa booth", "body": "Daftar sebagai exhibitor di acara kami." },
-    "client": { "title": "Pakai jasa EO", "body": "Konsultasikan acara Anda dengan kami." },
-    "visitorTitle": "Daftar sebagai pengunjung",
-    "exhibitorTitle": "Daftar sebagai exhibitor",
-    "clientTitle": "Konsultasi acara"
+    "emailBody": "Untuk proposal, dokumen, dan kontak dari luar Indonesia.",
+    "office": "Kantor",
+    "officeBody": "Medan, Sumatera Utara. Kabari dulu sebelum datang ya.",
+    "directions": "Petunjuk arah",
+    "mapTitle": "Peta lokasi kantor Creative Concept Management"
   },
   "Form": {
     "fullName": "Nama lengkap",
+    "company": "Brand / perusahaan",
     "whatsapp": "Nomor WhatsApp",
-    "whatsappHint": "Contoh: 0812 3456 7890",
+    "whatsappHint": "Contoh: 0812 3456 7890 atau +62 812 3456 7890. Tim kami akan menghubungi lewat nomor ini.",
     "email": "Email",
-    "city": "Kota",
-    "company": "Perusahaan / brand",
-    "category": "Kategori produk",
-    "event": "Acara",
-    "eventPlaceholder": "Pilih acara",
-    "choose": "Pilih",
-    "boothCode": "Booth yang diinginkan",
-    "eventType": "Jenis acara",
-    "approximateDate": "Perkiraan tanggal",
+    "category": "Kategori usaha",
+    "boothCode": "Kode booth",
     "message": "Pesan",
     "optional": "opsional",
-    "consent": "Saya setuju data saya digunakan untuk menindaklanjuti pendaftaran ini sesuai Kebijakan Privasi.",
-    "privacyLink": "Baca Kebijakan Privasi",
-    "submit": "Kirim",
+    "consent": "Saya setuju data ini dipakai Creative Concept Management untuk menindaklanjuti pendaftaran booth saya.",
+    "privacyLink": "Kebijakan Privasi",
+    "submit": "Kirim & lanjut ke WhatsApp",
     "submitting": "Mengirim...",
     "errors": {
       "required": "Wajib diisi.",
-      "whatsapp": "Nomor WhatsApp tidak valid.",
-      "email": "Alamat email tidak valid.",
       "tooLong": "Terlalu panjang.",
-      "consent": "Persetujuan wajib dicentang.",
+      "whatsapp": "Nomor WhatsApp tidak valid.",
+      "email": "Email tidak valid.",
+      "consent": "Centang persetujuan untuk melanjutkan.",
       "captcha": "Verifikasi keamanan gagal. Coba lagi.",
-      "server": "Terjadi kesalahan. Coba lagi atau hubungi kami lewat WhatsApp.",
-      "noEvent": "Acara tidak ditemukan atau pendaftaran sudah ditutup."
+      "server": "Pendaftaran belum terkirim. Coba lagi atau chat kami di WhatsApp.",
+      "noEvent": "Pendaftaran untuk acara ini sudah ditutup.",
+      "boothTaken": "Booth ini sudah tidak tersedia. Pilih booth lain."
     },
     "success": {
-      "title": "Terima kasih!",
-      "body": "Pendaftaran Anda sudah kami terima. Tim kami akan segera menghubungi Anda.",
-      "whatsapp": "Lanjut chat di WhatsApp",
+      "title": "Pendaftaran terkirim!",
+      "body": "Tim kami sudah menerima data Anda. Sebentar lagi WhatsApp terbuka supaya kita bisa lanjut ngobrol.",
+      "whatsapp": "Buka WhatsApp",
       "back": "Kembali ke beranda"
     }
   },
   "Privacy": {
     "title": "Kebijakan Privasi",
-    "draftNotice": "[DRAF] Teks ini belum ditinjau oleh pihak yang berwenang dan bukan nasihat hukum.",
-    "body": "Kami mengumpulkan nama, nomor WhatsApp, email dan informasi yang Anda isi di formulir hanya untuk menindaklanjuti pendaftaran Anda. Data diproses sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Masa simpan data dan cara meminta penghapusan akan ditetapkan sebelum situs diluncurkan."
+    "draft": "Draf. Teks ini harus ditinjau oleh pihak yang berkompeten sebelum situs diluncurkan.",
+    "sections": {
+      "1": { "title": "Data yang kami kumpulkan", "body": "Saat Anda mendaftar booth, kami menerima nama, brand atau perusahaan, nomor WhatsApp, dan jika diisi: email, kategori usaha, kode booth, dan pesan." },
+      "2": { "title": "Cara kami memakainya", "body": "Data dikirim ke email tim kami dan hanya dipakai untuk menindaklanjuti pendaftaran Anda. Kami tidak menyimpannya di database situs dan tidak menjualnya." },
+      "3": { "title": "Hak Anda", "body": "Sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda dapat meminta akses, koreksi, atau penghapusan data Anda dengan menghubungi kami." },
+      "4": { "title": "Kontak", "body": "Pertanyaan tentang privasi dapat dikirim ke email kami yang tercantum di halaman Kontak." }
+    }
   },
   "NotFound": {
-    "title": "Halaman tidak ditemukan",
-    "body": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
-    "home": "Kembali ke beranda"
-  },
-  "Common": {
-    "placeholder": "Data contoh",
-    "viewMore": "Lihat selengkapnya"
+    "title": "Halaman ini tidak ada di rundown.",
+    "body": "Mungkin tautannya sudah berubah. Kembali ke beranda atau lihat acara kami.",
+    "home": "Ke beranda"
   }
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { eventPhase, selectHeroEvent, todayInJakarta } from "@/lib/events/phase";
-import { isMissingTranslation, localize } from "@/lib/i18n-text";
+import { events } from "@/content/events";
+import { floorPlans } from "@/content/booths";
+import { compareNewestFirst, eventPhase, todayInJakarta } from "@/lib/events/phase";
 import { normalizeWhatsApp, whatsAppLink } from "@/lib/whatsapp";
 
 describe("todayInJakarta", () => {
@@ -13,55 +14,53 @@ describe("todayInJakarta", () => {
 
 describe("eventPhase", () => {
   it("derives the phase from dates", () => {
-    expect(eventPhase("2026-12-11", "2026-12-12", "2026-12-10")).toBe("upcoming");
-    expect(eventPhase("2026-12-10", "2026-12-10", "2026-12-10")).toBe("ongoing");
-    expect(eventPhase("2026-12-08", "2026-12-12", "2026-12-10")).toBe("ongoing");
-    expect(eventPhase("2026-12-01", "2026-12-09", "2026-12-10")).toBe("past");
+    const e = (startDate: string, endDate: string) => ({ startDate, endDate, year: 2026 });
+    expect(eventPhase(e("2026-12-11", "2026-12-12"), "2026-12-10")).toBe("upcoming");
+    expect(eventPhase(e("2026-12-10", "2026-12-10"), "2026-12-10")).toBe("ongoing");
+    expect(eventPhase(e("2026-12-08", "2026-12-12"), "2026-12-10")).toBe("ongoing");
+    expect(eventPhase(e("2026-12-01", "2026-12-09"), "2026-12-10")).toBe("past");
+  });
+
+  it("falls back to the year when dates are not confirmed", () => {
+    expect(eventPhase({ year: 2027 }, "2026-12-10")).toBe("upcoming");
+    expect(eventPhase({ year: 2026 }, "2026-12-10")).toBe("past");
+    expect(eventPhase({ year: 2023 }, "2026-12-10")).toBe("past");
   });
 });
 
-describe("selectHeroEvent", () => {
-  const base = { is_published: true, is_featured: false };
-  const today = "2026-12-10";
-
-  it("prefers the earliest featured upcoming/ongoing event", () => {
-    const events = [
-      { ...base, id: "a", start_date: "2027-01-01", end_date: "2027-01-02" },
-      { ...base, id: "b", start_date: "2027-03-01", end_date: "2027-03-02", is_featured: true },
-      { ...base, id: "c", start_date: "2027-02-01", end_date: "2027-02-02", is_featured: true },
-    ];
-    expect(selectHeroEvent(events, today)?.id).toBe("c");
+describe("event content", () => {
+  it("has unique slugs", () => {
+    const slugs = events.map((e) => e.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("falls back to the nearest upcoming/ongoing event, keeping ongoing ones", () => {
-    const events = [
-      { ...base, id: "future", start_date: "2027-01-01", end_date: "2027-01-02" },
-      { ...base, id: "ongoing", start_date: "2026-12-09", end_date: "2026-12-11" },
-      { ...base, id: "past", start_date: "2026-11-01", end_date: "2026-11-02", is_featured: true },
-    ];
-    expect(selectHeroEvent(events, today)?.id).toBe("ongoing");
+  it("has exactly one featured event, and it is upcoming", () => {
+    const featured = events.filter((e) => e.featured);
+    expect(featured).toHaveLength(1);
+    expect(eventPhase(featured[0], "2026-12-11")).toBe("upcoming");
   });
 
-  it("ignores unpublished events and returns null when nothing qualifies", () => {
-    const events = [
-      { ...base, id: "draft", start_date: "2027-01-01", end_date: "2027-01-01", is_published: false },
-    ];
-    expect(selectHeroEvent(events, today)).toBeNull();
+  it("keeps end dates on or after start dates", () => {
+    for (const e of events) if (e.startDate && e.endDate) expect(e.endDate >= e.startDate).toBe(true);
   });
-});
 
-describe("localize", () => {
-  const text = { id: "Halo", en: "Hello" };
-  it("falls back requested -> en -> id", () => {
-    expect(localize(text, "zh-CN")).toBe("Hello");
-    expect(localize({ id: "Halo" }, "zh-CN")).toBe("Halo");
-    expect(localize({ id: "Halo", en: "  " }, "en")).toBe("Halo");
-    expect(localize(text, "id")).toBe("Halo");
-    expect(localize(null, "en")).toBe("");
+  it("sorts newest first", () => {
+    const sorted = [...events].sort(compareNewestFirst);
+    expect(sorted[0].slug).toBe("centre-point-education-expo-2027");
   });
-  it("flags missing translations", () => {
-    expect(isMissingTranslation(text, "zh-CN")).toBe(true);
-    expect(isMissingTranslation(text, "en")).toBe(false);
+
+  it("only opens registration where a floor plan exists", () => {
+    for (const e of events.filter((x) => x.registrationOpen)) {
+      expect(floorPlans.some((p) => p.eventSlug === e.slug)).toBe(true);
+    }
+  });
+
+  it("has unique booth codes per plan and a brand only on sold booths", () => {
+    for (const plan of floorPlans) {
+      const codes = plan.booths.map((b) => b.code);
+      expect(new Set(codes).size).toBe(codes.length);
+      for (const b of plan.booths) expect(Boolean(b.brand)).toBe(b.status === "sold");
+    }
   });
 });
 

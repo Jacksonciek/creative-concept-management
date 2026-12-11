@@ -1,6 +1,7 @@
-import type { EventPhase } from "@/lib/supabase/database.types";
+import type { CcmEvent } from "@/content/events";
 
 export const EVENT_TIME_ZONE = "Asia/Jakarta";
+export type EventPhase = "upcoming" | "ongoing" | "past";
 
 /** Today's date (YYYY-MM-DD) in Asia/Jakarta. */
 export function todayInJakarta(now: Date = new Date()): string {
@@ -13,28 +14,21 @@ export function todayInJakarta(now: Date = new Date()): string {
   }).format(now);
 }
 
-/** Phase is derived from dates, never stored (CLAUDE.md 6.2). Dates are YYYY-MM-DD strings. */
-export function eventPhase(startDate: string, endDate: string, today: string): EventPhase {
-  if (today < startDate) return "upcoming";
-  if (today > endDate) return "past";
+/**
+ * Phase is derived from dates, never stored (CLAUDE.md 6.2). Events without confirmed dates
+ * fall back to their year: a later year is upcoming, the current or an earlier year is past.
+ */
+export function eventPhase(event: Pick<CcmEvent, "startDate" | "endDate" | "year">, today: string): EventPhase {
+  if (!event.startDate) return event.year > Number(today.slice(0, 4)) ? "upcoming" : "past";
+  const end = event.endDate ?? event.startDate;
+  if (today < event.startDate) return "upcoming";
+  if (today > end) return "past";
   return "ongoing";
 }
 
-type HeroCandidate = {
-  start_date: string;
-  end_date: string;
-  is_featured: boolean;
-  is_published: boolean;
-};
-
-/**
- * Hero selection (CLAUDE.md 6.2): featured upcoming/ongoing event with the earliest start,
- * otherwise the nearest upcoming/ongoing event; null means "show the fallback hero".
- * Ongoing events stay eligible until end_date (assumption 9.9).
- */
-export function selectHeroEvent<T extends HeroCandidate>(events: T[], today: string): T | null {
-  const eligible = events
-    .filter((e) => e.is_published && eventPhase(e.start_date, e.end_date, today) !== "past")
-    .sort((a, b) => a.start_date.localeCompare(b.start_date));
-  return eligible.find((e) => e.is_featured) ?? eligible[0] ?? null;
+/** Newest first: by start date, then by year for events without dates. */
+export function compareNewestFirst(a: CcmEvent, b: CcmEvent) {
+  const ka = a.startDate ?? `${a.year}-12-31`;
+  const kb = b.startDate ?? `${b.year}-12-31`;
+  return kb.localeCompare(ka);
 }

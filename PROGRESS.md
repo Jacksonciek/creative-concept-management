@@ -1,64 +1,25 @@
 # Progress and handoff
 
-Read this together with `CLAUDE.md` (the source of truth for scope and decisions). Last updated: 2026-12-11.
+Read with `CLAUDE.md`. Last updated: 2026-12-11 (site rework).
 
-## Owner instructions still in force
+## The 2026-12-11 rework (owner decisions)
 
-- Build every phase autonomously, without asking for confirmation per phase. Ask only when blocked.
-- **Do not use Docker.** Use a **Supabase cloud project** instead of a local Supabase (owner decision, 2026-12-11; recorded in CLAUDE.md section 2).
-- The owner wants **Phases 1, 2 and 3 all finished** (owner decision, 2026-12-11; recorded in CLAUDE.md section 8).
-- Use **Claude in Chrome** (the owner's own Chrome, already signed in to supabase.com) for dashboard work. It was off when the previous session started, so its tools were missing there.
-- Nothing has been committed to git (the folder is not a git repository yet). Commit only when the owner asks.
+- Events, booth plans and contact details are **content in code** (`src/content/`). The admin, login, media worker, watermark pipeline, registrations table and Docker/pnpm setup were removed. npm is the package manager.
+- Supabase only stores event photos/videos: public bucket `event-media`, files in `<event-slug>/`, uploaded by the owner (already watermarked). Migration: `supabase/migrations/20261211000100_photo_storage_only.sql`.
+- Booth registration (upcoming event only): pick a booth on the plan, submit, an email goes to the EO via **Resend**, then the browser opens a plain WhatsApp chat. Visitor and client forms are gone; collaboration goes through the contact page (WhatsApp, email, office map).
+- Public routes: `/`, `/events`, `/events/[slug]`, `/services`, `/about`, `/contact`, `/privacy`. `/portfolio`, `/partners`, `/register` and `/admin` were removed.
 
-## Where things stand
+## Verified
 
-### Phase 1 (MVP, no 3D): about 90%
+Lint, typecheck, 18 unit tests and `npm run build` pass. Checked in the browser (desktop and 375 px): home, events dropdown, page intro, event page, booth selection (available fills the code, sold shows the brand and blocks), gallery placeholders, contact, mobile menu.
 
-Done and verified (lint, typecheck, 27 unit tests and `pnpm build` all pass):
+## Open items
 
-- Next.js 16 app, three locales (`id`, `en`, `zh-CN`), language switcher, all message files (EN/ZH copy flagged in `messages/REVIEW.md`).
-- Public pages: home (splash, gradient hero, events showcase, stats, how it works, services, partners, contact CTA), events list, event page template, portfolio with filters, partners, services, about, contact, privacy, register (three intents), floating WhatsApp button.
-- Admin (`/admin`): login, events CRUD, media manager with TUS upload, retry, captions, reorder, cover, delete.
-- Media worker (`worker/`): sharp images and FFmpeg video with watermark. Smoke-tested locally on sample files.
-- Visual system and motion polish pass (CLAUDE.md 6.12): color tokens, glass, page intro, hero canvas, photo/scroll reveals, steps highlight, services flow line, events dial, partners depth entrance, venue address pointer, fireworks with rockets.
-- Supabase migrations written: `supabase/migrations/20261210000100_schema.sql`, `..._200_rls.sql`, `..._300_storage.sql`, `..._400_media_queue.sql`, plus `supabase/seed.sql` (placeholder data).
-- Playwright specs: `e2e/registration.spec.ts`, `e2e/admin-upload.spec.ts`.
-
-Not done yet:
-
-1. **No database has ever been connected.** Everything that needs Supabase is untested: admin CRUD, uploads and the worker against real storage, storing registrations, RLS checks (CLAUDE.md section 10 item 5), the full Playwright registration and admin-upload runs.
-2. **SEO and performance pass** (CLAUDE.md 6.9): check metadata, hreflang, sitemap, JSON-LD, OG images, and measure on a throttled mid-range phone. Report measured numbers.
-3. Reduced-motion fallback was not checked in a browser (CSS only hides content under `html[data-motion="on"]`, so it should be fine).
-
-### Phase 2 (3D): not started
-
-- Hero 3D scene and booth explorer need a GLB from Blender. No real event model exists.
-- Plan: if Blender is open with the Blender MCP add-on, build a **placeholder** reusable hall with modular booths named `booth_<CODE>` (CLAUDE.md 6.3/6.4). Otherwise build the **2D SVG floor plan** first (allowed by 6.4), reading `booths_public`.
-- Also: model upload field in the admin event form, `next/dynamic` `ssr: false` canvas with fallbacks (WebGL missing, reduced motion, Save-Data, low-end).
-
-### Phase 3 (optional, owner now wants it): not started
-
-Admin screens beyond events and media (settings, team, clients, registrations), downloadable exhibitor prospectus as gated lead capture, analytics (suggested: Vercel Analytics), city landing pages (Medan, Batam, Jakarta).
-
-## Next steps, in order
-
-1. ~~Create the Supabase cloud project~~ Done 2026-12-11: `creative-concept-management`, project ref `iltmbvtsqeyzkdivzlpj`, Singapore, free plan, DB password generated by the dashboard (not stored anywhere; reset it in the dashboard if ever needed). Created with "Grant API access to new tables automatically" off, so `..._500_grants.sql` grants table privileges explicitly.
-2. ~~Run the migrations~~ Done: `..._100` to `..._500` plus `seed.sql` via the SQL editor. Verified: all 11 tables have RLS on, 3 seed events, 5 settings, buckets `brand-assets`, `media`, `models`, `originals`; `anon` has no privilege on `registrations`.
-3. ~~Disable public sign-ups~~ Done (Auth > Sign In / Providers).
-   `NEXT_PUBLIC_SUPABASE_URL` (`.env.local`) and `SUPABASE_URL` (`worker/.env`, copied from the example) are set to `https://iltmbvtsqeyzkdivzlpj.supabase.co`.
-4. **The owner fills in the keys** in `.env.local` (copy from `.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`. Claude must not type or paste API keys anywhere. The worker needs the same values in `worker/.env` (see `worker/.env.example`).
-5. The owner creates one staff user in the dashboard (Auth > Users) and a matching `profiles` row; for e2e set `E2E_STAFF_EMAIL` / `E2E_STAFF_PASSWORD` in their own env.
-6. Regenerate DB types (`supabase gen types typescript --project-id <id>`), restart the dev server, test admin, upload with the worker running, registration, and RLS (anonymous cannot read `registrations`, `originals`, unpublished events, non-ready media).
-7. SEO and performance pass.
-8. Phase 2, then Phase 3. Update CLAUDE.md section 9 with every new assumption.
-
-## Toolchain notes
-
-- Run pnpm through PowerShell. Dev server: port 3000.
-- Running `pnpm build` while the dev server runs can leave stale CSS in dev: restart the dev server afterwards.
-- The Tailwind color token is `canvas` (not `base`, which collides with `text-base`).
-- Inline `<head>` scripts must live in plain modules (`src/components/motion/boot.ts`), not in `"use client"` files.
-
-## Still waiting on the EO (CLAUDE.md section 9)
-
-Logo and fonts, WhatsApp number, email, address, social links, real event data (Centre Point Education Expo 2023 to 2027 and others), partner logos with permission, watermark design, privacy policy text reviewed in three languages, real "How it works" steps, page-intro taglines, venue coordinates, domain and hosting.
+1. Migration ran on the cloud project on 2026-12-11 (old tables gone; `event-media` bucket and read policy verified). The old, empty buckets (`originals`, `media`, `models`, `brand-assets`) were deleted in the dashboard the same day; only `event-media` remains.
+2. **Gallery listing needs a JWT key.** The Storage list API rejects the new `sb_publishable_…` key ("Invalid Compact JWS"), so galleries show placeholders even after upload. Fix: use the project's legacy `anon` key, or list server-side with a server-only key.
+3. Resend: set `RESEND_API_KEY`, `BOOTH_NOTIFY_TO` and a verified `BOOTH_NOTIFY_FROM` domain. The full submit flow was not tested (no key).
+4. Placeholders to replace: WhatsApp number and email (`src/content/site.ts`), CPEE 2027 dates and real floor plan (`src/content/booths.ts`), dates/venues of flagship events, socials. Facts to confirm: `messages/REVIEW.md`.
+5. Real Turnstile keys before launch (test keys now).
+6. 3D atrium tour for CPEE 2027 (built last; the hero shows a tilted 2D plan as its slot).
+7. Performance measurement on a throttled mid-range phone (CLAUDE.md 6.9) has not been done.
+8. Nothing is committed.

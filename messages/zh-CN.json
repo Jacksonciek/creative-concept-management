@@ -1,30 +1,36 @@
 {
   "Metadata": {
     "siteName": "Creative Concept Management",
-    "description": "活动策划公司，服务棉兰、巴淡、雅加达等城市：创意构思、展位设计、制作与活动管理。",
-    "home": "棉兰、巴淡、雅加达活动策划公司",
-    "events": "活动",
-    "portfolio": "案例",
-    "partners": "合作伙伴",
-    "services": "服务",
-    "about": "关于我们",
-    "contact": "联系我们",
-    "register": "报名",
+    "titleDefault": "Creative Concept Management | 棉兰与雅加达活动策划公司",
+    "description": "Creative Concept Management（CCM）是一家成立于2022年、来自棉兰的活动策划公司：教育展、旅游展、房产展，在棉兰、巴淡和雅加达的商场展位，以及私人和B2B活动。",
+    "events": "活动与作品",
+    "eventsDescription": "Creative Concept Management 的全部活动：Centre Point 教育展、Astindo 旅游展、马来西亚房产展、数十个商场展位以及私人活动。",
+    "services": "活动策划服务",
+    "servicesDescription": "展会主办、商场展位设计与搭建、商场与场地合作、流程与舞台管理、私人及B2B活动。",
+    "about": "关于 CCM",
+    "aboutDescription": "成立于2022年的棉兰活动策划公司，现已在棉兰、巴淡、雅加达和唐格朗举办活动。",
+    "contact": "联系与合作",
+    "contactDescription": "通过 WhatsApp、电子邮件或棉兰办公室联系 Creative Concept Management。",
     "privacy": "隐私政策",
     "notFound": "页面不存在"
   },
   "Nav": {
     "home": "首页",
     "events": "活动",
-    "portfolio": "案例",
     "services": "服务",
-    "about": "关于",
+    "about": "关于我们",
     "contact": "联系",
-    "consult": "活动咨询",
+    "cta": "预订展位",
+    "collab": "寻求合作",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
-    "skipToContent": "跳至内容",
-    "primary": "主导航"
+    "skipToContent": "跳到正文",
+    "primary": "主导航",
+    "upcomingLabel": "下一场活动",
+    "allEvents": "全部活动",
+    "flagship": "旗舰展会",
+    "boothsLink": "商场展位",
+    "privateLink": "私人与B2B活动"
   },
   "Language": {
     "label": "语言",
@@ -33,12 +39,15 @@
     "zh-CN": "简体中文"
   },
   "Footer": {
-    "tagline": "创意构思、展位设计、制作与活动管理。",
-    "contact": "联系方式",
-    "follow": "关注我们",
+    "tagline": "来自棉兰的活动策划公司。展会、商场展位和各类活动，从创意到活动当天全程负责。",
+    "explore": "浏览",
+    "contact": "联系",
+    "office": "办公室",
+    "openMaps": "在 Google 地图中打开",
     "privacy": "隐私政策",
-    "rights": "© {year} Creative Concept Management",
-    "emailNote": "身在印尼境外？请通过电子邮件联系我们。"
+    "rights": "© {year} Creative Concept Management。保留所有权利。",
+    "est": "成立于 {year} 年 · 印度尼西亚棉兰",
+    "emailNote": "在印度尼西亚以外？请通过电子邮件联系我们。"
   },
   "WhatsApp": {
     "chat": "WhatsApp 聊天",
@@ -51,15 +60,12 @@
   "Intro": {
     "skip": "跳过",
     "tagline": {
-      "home": "Creative Concept Management",
-      "events": "活动",
-      "portfolio": "案例",
-      "partners": "合作伙伴",
-      "services": "服务",
-      "about": "关于我们",
-      "contact": "联系我们",
-      "register": "报名",
-      "privacy": "隐私政策"
+      "home": "创意。展位。活动当天。",
+      "events": "每场活动，都有自己的故事。",
+      "services": "从创意到舞台。",
+      "about": "始于棉兰，走得更远。",
+      "contact": "一起打造下一场。",
+      "privacy": "您的数据，规则清楚。"
     }
   },
   "Phase": {
@@ -67,205 +73,333 @@
     "ongoing": "正在进行",
     "past": "已结束"
   },
+  "Kind": {
+    "expo": "展会",
+    "booth": "展位",
+    "managed": "流程与场地"
+  },
+  "Category": {
+    "education": "教育展",
+    "property": "房产展",
+    "travel": "旅游展",
+    "mallBooth": "商场展位",
+    "boothBuild": "展位搭建",
+    "privateDinner": "私人晚宴",
+    "grandOpening": "盛大开业",
+    "openHouse": "开放日"
+  },
+  "City": {
+    "medan": "棉兰",
+    "batam": "巴淡",
+    "jakarta": "雅加达",
+    "tangerang": "唐格朗"
+  },
+  "Common": {
+    "datesTbc": "日期即将公布",
+    "detailsTbc": "详情待定",
+    "viewDetails": "查看详情",
+    "placeholderNote": "示例布局：真实数据稍后提供。"
+  },
   "Hero": {
-    "eyebrowUpcoming": "下一场活动",
-    "eyebrowOngoing": "正在进行",
-    "register": "报名",
-    "rentBooth": "租用展位",
-    "details": "查看详情",
-    "consult": "活动咨询",
-    "fallbackTitle": "我们为您策划并制作活动",
-    "fallbackBody": "在棉兰、巴淡、雅加达等城市举办展会、商场展位、巡展和品牌活动。"
-  },
-  "Showcase": {
-    "eyebrow": "我们的活动",
-    "title": "已举办和即将举办的活动",
-    "upcoming": "即将举行",
-    "past": "已举办",
-    "viewEvents": "全部活动",
-    "viewPortfolio": "查看案例",
-    "boothsTitle": "遍布印尼的商场展位",
-    "boothsBody": "除大型活动外，我们还在印尼多个城市的商场提供并布置展位。",
-    "empty": "暂无已发布的活动。"
-  },
-  "Stats": {
-    "title": "数据一览",
-    "events": "活动",
-    "cities": "城市",
-    "visitors": "访客",
-    "exhibitors": "参展商",
-    "placeholder": "示例数据，并非真实数据。"
-  },
-  "HowItWorks": {
-    "eyebrow": "合作流程",
-    "title": "从第一次沟通到活动当天",
-    "steps": {
-      "1": { "title": "创意构思", "body": "了解您的目标并构思活动方案。" },
-      "2": { "title": "展位设计", "body": "根据品牌与场地设计布局和展位。" },
-      "3": { "title": "制作", "body": "制作并安装活动的所有元素。" },
-      "4": { "title": "活动管理", "body": "我们的团队全程执行活动。" }
+    "eyebrow": "下一场活动",
+    "lead": "我们一年一度的教育展重返棉兰 Centre Point 商场中庭。大学、学校和培训机构齐聚一堂，您可以直接在平面图上挑选展位。",
+    "ctaBooth": "挑选并预订展位",
+    "ctaPlan": "查看中庭平面图",
+    "tour": "3D 中庭导览即将上线",
+    "scroll": "向下滚动",
+    "countdown": {
+      "label": "距离开幕",
+      "days": "天",
+      "hours": "小时",
+      "minutes": "分钟"
     }
+  },
+  "Statement": {
+    "text": "自2022年起，我们策划、搭建并执行各类活动。从棉兰的第一届 Centre Point 教育展，到雅加达、巴淡和唐格朗大型商场里的展位。一个团队负责创意、场地、展位和流程，您只需到场闪耀。"
+  },
+  "Numbers": {
+    "title": "看得见的",
+    "accent": "成绩。",
+    "since": "成立于",
+    "events": "场活动、展会与推广",
+    "venues": "个商场与场地",
+    "cities": "座印尼城市",
+    "editions": "届 Centre Point 教育展"
+  },
+  "Flagship": {
+    "eyebrow": "旗舰展会",
+    "title": "成就我们名字的",
+    "accent": "活动。",
+    "body": "我们从零打造的展会：创意、赞助与参展商、布局、制作，直到最后一位观众离场。",
+    "viewAll": "查看全部活动"
+  },
+  "Activations": {
+    "eyebrow": "商场展位",
+    "title": "今天在棉兰，",
+    "accent": "下周在雅加达。",
+    "body": "我们与商场管理方洽谈，设计并搭建展位，并在整个活动期间负责运营。以下是我们的部分档期。",
+    "viewAll": "查看全部展位",
+    "more": "还有 {count} 场活动"
   },
   "Services": {
     "eyebrow": "我们的服务",
-    "title": "这就是我们的专长",
+    "title": "一个团队，",
+    "accent": "包办活动的每个环节。",
     "items": {
-      "concept": { "title": "活动创意", "body": "符合您目标的创意、主题和流程。" },
-      "booth": { "title": "展位设计", "body": "吸引目光的展会展位和商场展位。" },
-      "production": { "title": "制作", "body": "搭建、安装及活动设备。" },
-      "management": { "title": "活动管理", "body": "现场协调参展商、供应商和访客。" },
-      "mall": { "title": "商场展位提供", "body": "我们在多个城市的商场提供并布置展位。" }
+      "expo": {
+        "title": "展会主办",
+        "body": "教育展、旅游展、房产展。我们负责创意、参展商、赞助、宣传和活动当天的运营。"
+      },
+      "booth": {
+        "title": "展位设计与搭建",
+        "body": "在人流密集的商场走廊里吸引目光的展位：设计、制作、安装和撤展。"
+      },
+      "venue": {
+        "title": "商场与场地合作",
+        "body": "我们联系商场管理方，办理许可、中庭档期和排期，覆盖棉兰、巴淡、雅加达和唐格朗。"
+      },
+      "rundown": {
+        "title": "流程与舞台管理",
+        "body": "精确到分钟的活动流程、主持人、演出嘉宾和舞台团队，确保活动准时进行。"
+      },
+      "private": {
+        "title": "私人活动",
+        "body": "私人晚宴、盛大开业、开放日：场地、氛围和流程都由我们准备。"
+      },
+      "b2b": {
+        "title": "B2B 与企业活动",
+        "body": "井然有序的聚会、讲座和商务会议，为重要来宾准备清晰的流程。"
+      }
+    }
+  },
+  "Process": {
+    "eyebrow": "工作方式",
+    "title": "从第一次沟通",
+    "accent": "到灯光熄灭。",
+    "steps": {
+      "1": { "title": "沟通与需求", "body": "我们了解您的目标、受众和预算，并给出坦诚的方向。" },
+      "2": { "title": "创意与场地", "body": "我们制定活动创意，选择并确定商场或场地，安排档期。" },
+      "3": { "title": "设计与制作", "body": "平面图、展位、视觉物料和供应商，一切准备到可以安装。" },
+      "4": { "title": "活动当天与总结", "body": "我们的团队从进场到撤展全程在现场，之后您会收到照片和活动总结。" }
+    }
+  },
+  "Why": {
+    "eyebrow": "致客户与合作伙伴",
+    "title": "品牌为什么",
+    "accent": "一再回来。",
+    "items": {
+      "1": { "title": "我们熟悉商场", "body": "与四座城市商场管理方的直接关系，让许可更快、档期更好。" },
+      "2": { "title": "一个团队，从头到尾", "body": "没有供应商之间的推诿：创意、展位和流程由同一团队负责。" },
+      "3": { "title": "一次又一次的验证", "body": "自2023年起我们每年举办 Centre Point 教育展，展位客户也随我们走过一座又一座城市。" },
+      "4": { "title": "准备迎接更大的活动", "body": "我们正从棉兰走向雅加达，承办更大规模的展会和推广活动。" }
+    }
+  },
+  "Cities": {
+    "title": "我们去过的城市",
+    "body": "棉兰是我们的家。雅加达、巴淡和唐格朗是下一步。"
+  },
+  "Paths": {
+    "title": "今天您是",
+    "accent": "以什么身份来的？",
+    "exhibitor": {
+      "title": "参展商",
+      "body": "在下一场活动中挑选展位。登记后，我们的团队会通过 WhatsApp 与您继续沟通。",
+      "cta": "挑选展位"
     },
-    "pageIntro": "我们从头到尾策划、制作并执行活动。"
+    "visitor": {
+      "title": "观众",
+      "body": "查看有哪些参展商，以及他们的展位在中庭平面图上的位置。",
+      "cta": "查看平面图"
+    },
+    "collab": {
+      "title": "客户与合作伙伴",
+      "body": "有活动、商场或品牌想与我们合作？直接和我们聊聊。",
+      "cta": "寻求合作"
+    }
   },
-  "Partners": {
-    "title": "合作伙伴",
-    "viewMore": "查看全部合作伙伴",
-    "cities": "服务城市",
-    "pageIntro": "与我们合作过的品牌和机构。",
-    "empty": "确认使用许可后将展示合作伙伴标志。"
+  "EventsPage": {
+    "eyebrow": "活动与作品",
+    "title": "我们办过的",
+    "accent": "每一场活动。",
+    "lead": "旗舰展会、商场展位、私人与B2B活动。使用筛选按类型、城市或年份浏览。",
+    "upcoming": "即将举行",
+    "filterKind": "类型",
+    "filterCity": "城市",
+    "filterYear": "年份",
+    "all": "全部",
+    "count": "{count} 场活动",
+    "empty": "暂无符合筛选条件的活动。"
   },
-  "ContactCta": {
-    "title": "正在策划活动？",
-    "body": "告诉我们您的需求，我们从创意到活动当天全程协助。",
-    "whatsapp": "WhatsApp 聊天",
-    "email": "发送邮件"
-  },
-  "Events": {
-    "title": "活动",
-    "intro": "即将举行和正在进行的活动。",
-    "empty": "目前没有即将举行的活动。欢迎查看我们的案例。",
+  "Event": {
+    "back": "全部活动",
+    "venue": "场地",
+    "city": "城市",
     "date": "日期",
-    "venue": "地点",
-    "openMap": "在地图中打开",
-    "about": "活动介绍",
-    "exhibitTitle": "参展信息",
-    "whyTitle": "为什么参展",
-    "whyBody": "在人流密集的场地与潜在客户面对面交流。",
-    "howToBookTitle": "如何预订展位",
-    "howToBook": {
-      "1": { "title": "填写表格", "body": "通过简短表格报名参展。" },
-      "2": { "title": "我们联系您", "body": "我们的团队会通过 WhatsApp 与您联系。" },
-      "3": { "title": "选择展位", "body": "选择仍可预订的展位位置。" },
-      "4": { "title": "确认", "body": "您的展位确认完成，准备参展。" }
+    "type": "类型",
+    "about": "关于本次活动",
+    "related": "更多活动",
+    "description": {
+      "booth": "位于{venue}{city, select, none {} other {（{city}）}}的{subtitle}展位。Creative Concept Management 负责与场地方的合作、展位设计与搭建，以及整个活动期间的运营。",
+      "boothBuild": "{title} 展位搭建项目。我们负责展位的设计、制作和安装。地点和日期稍后公布。",
+      "managed": "{title}{subtitle, select, none {} other {（{subtitle}）}}。Creative Concept Management 负责准备场地、编排流程，并从来宾到场到活动结束全程执行。"
     },
-    "faqTitle": "常见问题",
-    "faq": {
-      "1": { "q": "访客需要支付入场费吗？", "a": "具体信息将按活动公布。" },
-      "2": { "q": "如何预订展位？", "a": "填写参展商表格，我们的团队会与您联系。" }
+    "gallery": {
+      "title": "相册",
+      "accent": "照片与视频",
+      "count": "{count} 张照片与视频",
+      "placeholder": "我们正在整理这场活动的照片。下方的框显示照片将出现的位置。",
+      "video": "视频"
     },
-    "exhibitors": "参展商",
-    "booths": {
+    "booking": {
+      "eyebrow": "展位",
+      "title": "在中庭里",
+      "accent": "挑选您的位置。",
+      "lead": "点击仍可预订的展位即可登记。观众也可以用这张平面图找到想去的展位。",
+      "legend": "图例",
       "available": "可预订",
       "reserved": "已预留",
       "sold": "已售出",
-      "code": "展位编号",
-      "size": "面积",
-      "status": "状态",
-      "brand": "品牌",
-      "bookThis": "预订此展位"
+      "selected": "已选展位",
+      "noneSelected": "尚未选择展位。请在平面图上点击展位，或不选直接填写表格，我们帮您挑选。",
+      "size": "{size} 平方米",
+      "brand": "参展商",
+      "unavailable": "此展位{status, select, sold {已售出} other {已预留}}。",
+      "choose": "预订此展位",
+      "stage": "舞台",
+      "entrance": "入口",
+      "escalator": "扶梯",
+      "planLabel": "{event} 展位平面图",
+      "formTitle": "展位登记表",
+      "tour": "很快您就可以在 3D 中浏览这张平面图。"
     },
-    "caseStudy": "案例研究",
-    "client": "客户",
-    "city": "城市",
-    "scope": "工作范围",
-    "visitors": "访客",
-    "exhibitorsCount": "参展商",
-    "boothCount": "展位",
-    "gallery": "图库",
-    "video": "视频",
-    "noMedia": "照片和视频即将上线。",
-    "registerVisitor": "访客报名",
-    "registerExhibitor": "租用展位",
-    "back": "返回活动列表"
+    "mapCta": "路线"
   },
-  "Portfolio": {
-    "title": "案例",
-    "intro": "我们已举办的活动。",
-    "city": "城市",
-    "year": "年份",
-    "type": "活动类型",
-    "all": "全部",
-    "apply": "应用",
-    "reset": "重置",
-    "empty": "没有符合筛选条件的活动。"
+  "EventCopy": {
+    "centre-point-education-expo-2027": {
+      "summary": "我们在棉兰 Centre Point 商场中庭举办的年度教育展最新一届。",
+      "body": "Centre Point 教育展让学生和家长与国内外的大学、学校和培训机构面对面交流。2027年我们准备了可在本网站直接预订的中庭平面图，3D 导览也将随后上线。正式日期即将公布。"
+    },
+    "astindo-wander-fair-2026": {
+      "summary": "与 Astindo 合作、为热爱旅行的人举办的旅游展。",
+      "body": "Astindo Wander Fair 2026 把旅行社、航空公司和目的地汇聚在一个展会中。我们参与了活动的主办和制作。地点和日期稍后公布。"
+    },
+    "astindo-travel-fair-2025": {
+      "summary": "与印尼旅行社协会 Astindo 合作的旅游展。",
+      "body": "Astindo Travel Fair 2025 让观众接触到众多旅行社的旅游套餐和优惠。我们负责展会的主办和制作。地点和日期稍后公布。"
+    },
+    "centre-point-education-expo-2025": {
+      "summary": "第三届 Centre Point 教育展，2025年2月19日至23日。",
+      "body": "在棉兰 Centre Point 商场中庭举办的五天教育展。来自大学和教育机构的参展商与未来的学生及家长面对面交流。"
+    },
+    "malaysia-property-expo-2024": {
+      "summary": "面向印尼买家和投资者的马来西亚房产展。",
+      "body": "马来西亚房产展 2024 向印尼的潜在买家介绍马来西亚的房产项目。我们负责创意、展位和活动运营。地点和日期稍后公布。"
+    },
+    "centre-point-education-expo-2024": {
+      "summary": "在棉兰举办的第二届 Centre Point 教育展。",
+      "body": "首届成功之后，Centre Point 教育展 2024 第二年回到棉兰 Centre Point 商场中庭。日期稍后公布。"
+    },
+    "mini-education-expo-2023": {
+      "summary": "形式更精简的教育展。",
+      "body": "Mini Education Expo 2023 以更小巧的规模呈现教育展，让教育机构与未来的学生更加贴近。地点和日期稍后公布。"
+    },
+    "centre-point-education-expo-2023": {
+      "summary": "Creative Concept Management 的第一场活动，一切从这里开始。",
+      "body": "Centre Point 教育展 2023 是我们主办的第一场展会，自2022年开始筹备。我们在棉兰 Centre Point 商场中庭把教育机构与学生和家长聚在一起，此后这个展会每年都在我们的日程上。日期稍后公布。"
+    }
   },
-  "About": {
-    "title": "关于我们",
-    "intro": "Creative Concept Management 是一家策划并制作活动、展位和品牌活动的活动策划公司。",
-    "storyTitle": "我们的故事",
-    "storyBody": "[PLACEHOLDER] 公司故事将在团队提供资料后补充。",
-    "teamTitle": "团队",
-    "teamPlaceholder": "[PLACEHOLDER] 团队介绍即将添加。"
+  "ServicesPage": {
+    "eyebrow": "服务",
+    "title": "无论什么活动，",
+    "accent": "我们都能准备好。",
+    "lead": "从中庭规模的展会到私人晚宴。选择一项服务，或把整场活动交给我们。",
+    "cta": "洽谈您的活动"
   },
-  "Contact": {
-    "title": "联系我们",
-    "intro": "最快的联系方式是 WhatsApp。",
+  "AboutPage": {
+    "eyebrow": "关于我们",
+    "title": "生于棉兰，",
+    "accent": "在每一场活动中成长。",
+    "lead": "Creative Concept Management（CCM）是一家活动策划公司，成立于2022年，为筹备我们的第一场活动 Centre Point 教育展 2023。",
+    "story": {
+      "1": "我们从棉兰 Centre Point 商场中庭的一场教育展起步。它成为了年度活动，客户也开始提出更多需求：旅游展、房产展、商场展位和私人活动。",
+      "2": "如今我们的团队在棉兰、巴淡、雅加达和唐格朗工作。我们熟悉商场管理方，知道如何搭建吸引人流的展位，也明白一场好活动取决于严谨的流程。",
+      "3": "下一步是雅加达和更大的活动。我们正在寻找愿意一起成长的客户、场地和合作伙伴。"
+    },
+    "valuesTitle": "我们坚持的",
+    "values": {
+      "1": { "title": "有条理", "body": "每场活动都有流程、负责人和备用方案。" },
+      "2": { "title": "敢创新", "body": "让路人停下脚步的创意。" },
+      "3": { "title": "讲诚信", "body": "从第一天起就给出实际的预算和时间表。" }
+    },
+    "timelineTitle": "我们的历程",
+    "timeline": {
+      "2022": "CCM 成立并筹备第一场展会。",
+      "2023": "第一届 Centre Point 教育展和 Mini Education Expo。",
+      "2024": "马来西亚房产展、私人活动，以及首批商场展位。",
+      "2025": "展位业务扩展至雅加达、巴淡和唐格朗，并举办 Astindo 旅游展。",
+      "2026": "Astindo Wander Fair。",
+      "2027": "Centre Point 教育展 2027，迈向大型活动。"
+    }
+  },
+  "ContactPage": {
+    "eyebrow": "联系与合作",
+    "title": "有活动想法？",
+    "accent": "我们聊聊。",
+    "lead": "关于活动、展位、场地或合作，请通过 WhatsApp 或电子邮件联系我们，或来棉兰办公室找我们。",
     "whatsapp": "WhatsApp",
+    "whatsappBody": "联系我们团队最快的方式。",
     "email": "电子邮件",
-    "emailNote": "印尼境外的联系人请使用电子邮件。",
-    "address": "办公地址",
-    "socials": "社交媒体"
-  },
-  "Register": {
-    "title": "我想要……",
-    "intro": "请选择最符合您需求的选项。",
-    "visitor": { "title": "参加活动", "body": "以访客身份报名。" },
-    "exhibitor": { "title": "租用展位", "body": "报名成为我们活动的参展商。" },
-    "client": { "title": "聘请活动策划", "body": "与我们咨询您的活动。" },
-    "visitorTitle": "访客报名",
-    "exhibitorTitle": "参展商报名",
-    "clientTitle": "活动咨询"
+    "emailBody": "用于方案、文件以及印尼境外的联系。",
+    "office": "办公室",
+    "officeBody": "北苏门答腊省棉兰。来访前请先告知我们。",
+    "directions": "路线",
+    "mapTitle": "Creative Concept Management 办公室地图"
   },
   "Form": {
     "fullName": "姓名",
+    "company": "品牌 / 公司",
     "whatsapp": "WhatsApp 号码",
-    "whatsappHint": "例如：+62 812 3456 7890",
+    "whatsappHint": "例如：0812 3456 7890 或 +62 812 3456 7890。我们的团队会通过此号码联系您。",
     "email": "电子邮件",
-    "city": "城市",
-    "company": "公司 / 品牌",
-    "category": "产品类别",
-    "event": "活动",
-    "eventPlaceholder": "选择活动",
-    "choose": "请选择",
-    "boothCode": "意向展位",
-    "eventType": "活动类型",
-    "approximateDate": "大致日期",
+    "category": "业务类别",
+    "boothCode": "展位编号",
     "message": "留言",
     "optional": "选填",
-    "consent": "我同意根据隐私政策使用我的数据以跟进本次报名。",
-    "privacyLink": "阅读隐私政策",
-    "submit": "提交",
-    "submitting": "提交中……",
+    "consent": "我同意 Creative Concept Management 使用这些信息跟进我的展位登记。",
+    "privacyLink": "隐私政策",
+    "submit": "提交并前往 WhatsApp",
+    "submitting": "提交中...",
     "errors": {
-      "required": "此项为必填项。",
-      "whatsapp": "WhatsApp 号码无效。",
-      "email": "电子邮件地址无效。",
+      "required": "必填。",
       "tooLong": "内容过长。",
-      "consent": "请勾选同意。",
+      "whatsapp": "WhatsApp 号码无效。",
+      "email": "电子邮件无效。",
+      "consent": "请勾选同意后继续。",
       "captcha": "安全验证失败，请重试。",
-      "server": "出现错误，请重试或通过 WhatsApp 联系我们。",
-      "noEvent": "未找到该活动或报名已截止。"
+      "server": "登记未能发送。请重试或通过 WhatsApp 联系我们。",
+      "noEvent": "本活动的登记已关闭。",
+      "boothTaken": "该展位已不可预订，请选择其他展位。"
     },
     "success": {
-      "title": "谢谢！",
-      "body": "我们已收到您的报名，团队会尽快与您联系。",
-      "whatsapp": "在 WhatsApp 继续沟通",
+      "title": "登记已发送！",
+      "body": "我们的团队已收到您的信息。WhatsApp 即将打开，我们可以继续沟通。",
+      "whatsapp": "打开 WhatsApp",
       "back": "返回首页"
     }
   },
   "Privacy": {
     "title": "隐私政策",
-    "draftNotice": "[草稿] 本文尚未经合格人士审核，不构成法律意见。",
-    "body": "我们收集您的姓名、WhatsApp 号码、电子邮件以及您在表格中填写的信息，仅用于跟进您的报名。数据处理遵循印尼《个人数据保护法》（2022 年第 27 号法律）。数据保存期限及删除申请方式将在网站上线前确定。"
+    "draft": "草稿。网站上线前，本文须由合格人士审阅。",
+    "sections": {
+      "1": { "title": "我们收集的信息", "body": "当您登记展位时，我们会收到您的姓名、品牌或公司、WhatsApp 号码，以及您填写的电子邮件、业务类别、展位编号和留言。" },
+      "2": { "title": "我们如何使用", "body": "您的信息会发送到我们团队的邮箱，仅用于跟进您的登记。我们不会将其存储在网站数据库中，也不会出售。" },
+      "3": { "title": "您的权利", "body": "根据印度尼西亚《个人数据保护法》（2022年第27号法律），您可以联系我们，要求查阅、更正或删除您的数据。" },
+      "4": { "title": "联系", "body": "有关隐私的问题，请发送至联系页面上的电子邮件地址。" }
+    }
   },
   "NotFound": {
-    "title": "页面不存在",
-    "body": "您访问的页面不存在或已被移动。",
+    "title": "这个页面不在流程表上。",
+    "body": "链接可能已更改。返回首页或浏览我们的活动。",
     "home": "返回首页"
-  },
-  "Common": {
-    "placeholder": "示例数据",
-    "viewMore": "查看更多"
   }
 }

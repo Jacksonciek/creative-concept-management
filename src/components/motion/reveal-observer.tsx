@@ -23,11 +23,22 @@ export function RevealObserver() {
       { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
     );
     const scan = () => document.querySelectorAll("[data-reveal]:not([data-revealed])").forEach((el) => io.observe(el));
-    scan();
     // Streamed or client-rendered content can arrive after the first scan.
     const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
+    // Page segments can hydrate after this effect runs. Marking their elements before then
+    // makes React report a hydration mismatch, so start once the page has loaded and is idle.
+    const start = () => {
+      scan();
+      mo.observe(document.body, { childList: true, subtree: true });
+    };
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 120));
+    let handle: number | undefined;
+    const onLoad = () => (handle = idle(start, { timeout: 600 }));
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
     return () => {
+      window.removeEventListener("load", onLoad);
+      if (handle !== undefined) (window.cancelIdleCallback ?? window.clearTimeout)(handle);
       io.disconnect();
       mo.disconnect();
     };

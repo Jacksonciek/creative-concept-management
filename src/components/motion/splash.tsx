@@ -8,7 +8,7 @@ const MIN_MS = 1500; // duration target 1.5-3 s (CLAUDE.md 6.1)
 const MAX_MS = 3000;
 
 /** Real preloader: waits for fonts and hero assets (`[data-hero-asset]`), capped at MAX_MS. */
-export function Splash() {
+export function Splash({ logo }: { logo: React.ReactNode }) {
   const t = useTranslations("Splash");
   const ref = useRef<HTMLDivElement>(null);
 
@@ -53,10 +53,10 @@ export function Splash() {
       data-splash-overlay
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-[90] hidden flex-col items-center justify-center gap-6 bg-canvas"
-      style={{ backgroundImage: "var(--gradient-section)" }}
+      className="theme-dark fixed inset-0 z-[90] hidden flex-col items-center justify-center gap-6 bg-canvas"
+      style={{ backgroundImage: "var(--gradient-brand)" }}
     >
-      <p className="text-lg font-semibold tracking-tight text-text-strong sm:text-2xl">Creative Concept Management</p>
+      <div className="splash-logo">{logo}</div>
       <div aria-hidden className="h-px w-40 overflow-hidden bg-border">
         <div className="splash-bar h-full w-full" style={{ backgroundImage: "var(--gradient-line)" }} />
       </div>
@@ -67,7 +67,7 @@ export function Splash() {
           sessionStorage.setItem(SESSION_KEY, "1");
           delete document.documentElement.dataset.splash;
         }}
-        className="absolute bottom-8 right-8 rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-text"
+        className="btn btn-ghost absolute bottom-8 right-8 !min-h-10 text-sm"
       >
         {t("skip")}
       </button>

@@ -4,19 +4,19 @@ import { useEffect, useRef } from "react";
 
 // Palette stops from the hero gradient (CLAUDE.md 6.12.1), as RGB.
 const BLOBS = [
-  { rgb: "40 109 187", r: 0.55, sx: 0.00011, sy: 0.00007, px: 0.25, py: 0.35 },
-  { rgb: "6 83 171", r: 0.65, sx: 0.00008, sy: 0.00012, px: 0.7, py: 0.55 },
-  { rgb: "153 186 223", r: 0.35, sx: 0.00013, sy: 0.00009, px: 0.55, py: 0.2 },
-  { rgb: "1 162 255", r: 0.3, sx: 0.00009, sy: 0.00014, px: 0.4, py: 0.75 },
+  { rgb: "0 92 255", r: 0.7, sx: 0.00009, sy: 0.00006, px: 0.68, py: 0.32 },
+  { rgb: "1 162 255", r: 0.45, sx: 0.00012, sy: 0.00008, px: 0.3, py: 0.7 },
+  { rgb: "110 170 255", r: 0.6, sx: 0.00006, sy: 0.0001, px: 0.5, py: 0.95 },
+  { rgb: "153 186 223", r: 0.22, sx: 0.00014, sy: 0.00011, px: 0.78, py: 0.18 },
+  { rgb: "0 224 255", r: 0.2, sx: 0.0001, sy: 0.00013, px: 0.2, py: 0.3 },
 ];
 // The canvas is drawn small and upscaled by CSS: soft blobs for very little GPU work.
 const SCALE = 0.16;
 
 /**
- * Hero background motion (CLAUDE.md 6.12.2). Mechanic from the reference: soft light shapes
- * morph slowly behind the hero, grain over the top, and the pointer drags a glow along.
- * Ours: a low-resolution 2D canvas of drifting blobs in our blues, blended over the static
- * horizon gradient. Paused off-screen and in hidden tabs; not started under reduced motion,
+ * Hero background motion (owner point 12, ref. propagande.studio): a field where soft,
+ * grainy light shapes flow slowly and follow the pointer a little. Ours: a low-resolution 2D
+ * canvas of drifting blobs in our blues over a static gradient, with grain on top. Paused off-screen and in hidden tabs; not started under reduced motion,
  * Save-Data or without canvas (the static gradient stays). Decorative: aria-hidden.
  */
 export function HeroCanvas() {
@@ -58,7 +58,7 @@ export function HeroCanvas() {
         const y = (b.py + Math.cos(t * b.sy) * 0.18) * h;
         const r = size * b.r * (0.85 + Math.sin(t * b.sx * 1.7) * 0.15);
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, `rgb(${b.rgb} / 0.55)`);
+        g.addColorStop(0, `rgb(${b.rgb} / 0.4)`);
         g.addColorStop(1, `rgb(${b.rgb} / 0)`);
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
@@ -109,7 +109,7 @@ export function HeroCanvas() {
   return (
     <>
       <canvas ref={ref} aria-hidden className="hero-canvas absolute inset-0 size-full" />
-      <div aria-hidden className="hero-grain absolute inset-0" />
+      <div aria-hidden className="grain absolute inset-0" />
     </>
   );
 }

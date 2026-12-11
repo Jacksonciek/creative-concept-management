@@ -1,41 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { clientSchema, envelopeSchema, exhibitorSchema, visitorSchema } from "@/lib/registration/schema";
+import { boothSchema, envelopeSchema } from "@/lib/registration/schema";
 
-describe("visitor schema", () => {
+const base = { fullName: " Budi ", company: "Brand A", whatsapp: "0812 3456 7890", consent: true };
+
+describe("booth schema", () => {
   it("accepts the minimum fields and normalizes WhatsApp", () => {
-    const r = visitorSchema.parse({ fullName: " Budi ", whatsapp: "0812 3456 7890", consent: true, event: "expo" });
+    const r = boothSchema.parse(base);
     expect(r).toMatchObject({ fullName: "Budi", whatsapp: "6281234567890" });
     expect(r.email).toBeUndefined();
+    expect(r.boothCode).toBeUndefined();
   });
 
-  it("requires consent and a valid WhatsApp number", () => {
-    const r = visitorSchema.safeParse({ fullName: "Budi", whatsapp: "123", consent: false, event: "expo" });
+  it("requires company, consent and a valid WhatsApp number", () => {
+    const r = boothSchema.safeParse({ ...base, company: "", whatsapp: "123", consent: false });
     expect(r.success).toBe(false);
     const issues = Object.fromEntries((r.error?.issues ?? []).map((i) => [i.path.join("."), i.message]));
-    expect(issues).toMatchObject({ whatsapp: "whatsapp", consent: "consent" });
+    expect(issues).toMatchObject({ company: "required", whatsapp: "whatsapp", consent: "consent" });
   });
 
   it("validates optional email only when present", () => {
-    const base = { fullName: "Budi", whatsapp: "081234567890", consent: true, event: "expo" };
-    expect(visitorSchema.safeParse({ ...base, email: "" }).success).toBe(true);
-    expect(visitorSchema.safeParse({ ...base, email: "not-an-email" }).success).toBe(false);
-  });
-});
-
-describe("exhibitor and client schemas", () => {
-  it("requires company for exhibitors", () => {
-    const r = exhibitorSchema.safeParse({ fullName: "A", whatsapp: "081234567890", consent: true, event: "x" });
-    expect(r.success).toBe(false);
-  });
-
-  it("accepts a client request without an event", () => {
-    expect(clientSchema.safeParse({ fullName: "A", whatsapp: "081234567890", consent: true }).success).toBe(true);
+    expect(boothSchema.safeParse({ ...base, email: "" }).success).toBe(true);
+    expect(boothSchema.safeParse({ ...base, email: "not-an-email" }).success).toBe(false);
   });
 });
 
 describe("envelope", () => {
   it("rejects a filled honeypot and unknown locales", () => {
-    const ok = { intent: "visitor", locale: "zh-CN", turnstileToken: "t", website: "" };
+    const ok = { eventSlug: "centre-point-education-expo-2027", locale: "zh-CN", turnstileToken: "t", website: "" };
     expect(envelopeSchema.safeParse(ok).success).toBe(true);
     expect(envelopeSchema.safeParse({ ...ok, website: "spam" }).success).toBe(false);
     expect(envelopeSchema.safeParse({ ...ok, locale: "zh-TW" }).success).toBe(false);

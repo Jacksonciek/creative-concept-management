@@ -6,6 +6,8 @@ import { useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { locales, type AppLocale } from "@/i18n/routing";
 
+const SHORT: Record<AppLocale, string> = { id: "ID", en: "EN", "zh-CN": "中文" };
+
 export function LanguageSwitcher() {
   const t = useTranslations("Language");
   const locale = useLocale() as AppLocale;
@@ -15,7 +17,7 @@ export function LanguageSwitcher() {
   const [pending, startTransition] = useTransition();
 
   return (
-    <label className="relative">
+    <label className="relative block">
       <span className="sr-only">{t("label")}</span>
       <select
         value={locale}
@@ -28,17 +30,17 @@ export function LanguageSwitcher() {
             router.replace({ pathname, params }, { locale: next });
           });
         }}
-        className="appearance-none rounded-lg border border-border bg-transparent py-1.5 pl-2.5 pr-7 text-sm text-text"
+        className="h-10 cursor-pointer appearance-none rounded-full bg-ink/[0.05] pl-3.5 pr-7 text-sm font-medium text-text-strong hover:bg-ink/10"
       >
         {locales.map((l) => (
-          <option key={l} value={l} className="bg-surface text-text" lang={l}>
-            {t(l)}
+          <option key={l} value={l} className="bg-surface text-text" lang={l} label={t(l)}>
+            {SHORT[l]}
           </option>
         ))}
       </select>
-      <span aria-hidden className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted">
-        ▾
-      </span>
+      <svg viewBox="0 0 12 12" aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 size-3 -translate-y-1/2 text-muted">
+        <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
     </label>
   );
 }

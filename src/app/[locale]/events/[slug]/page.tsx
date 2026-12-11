@@ -1,208 +1,173 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, getPathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { getEventBySlug, getPublishedEvents } from "@/lib/data/public";
-import { localize } from "@/lib/i18n-text";
-import { alternatesFor } from "@/lib/seo";
+import { events, getEvent, type CcmEvent } from "@/content/events";
+import { getFloorPlan } from "@/content/booths";
+import { site } from "@/content/site";
 import { publicEnv } from "@/lib/env";
-import { EventDates } from "@/components/events/event-dates";
-import { PhaseBadge } from "@/components/events/phase-badge";
-import { VenueCard } from "@/components/events/venue-card";
-import { BoothList } from "@/components/events/booth-list";
-import { NumberedSteps } from "@/components/sections/numbered-steps";
-import { RevealImage } from "@/components/motion/reveal-image";
-import { Container } from "@/components/sections/section-heading";
+import { alternatesFor } from "@/lib/seo";
+import { whatsAppLink } from "@/lib/whatsapp";
+import { getEventMedia } from "@/lib/media";
+import { eventPhase, compareNewestFirst } from "@/lib/events/phase";
+import { formatEventDates } from "@/lib/events/format";
+import { getToday } from "@/lib/events/today";
 import { EventJsonLd } from "@/components/seo/json-ld";
+import { PhaseBadge } from "@/components/events/phase-badge";
+import { MasonryGallery } from "@/components/events/masonry-gallery";
+import { BoothPlanner } from "@/components/events/booth-planner";
+import { EventCard } from "@/components/events/event-card";
+import { SectionHeading } from "@/components/ui/section-heading";
 
-const PLACEHOLDER = "__placeholder__";
+export function generateStaticParams() {
+  return events.map((e) => ({ slug: e.slug }));
+}
 
-export async function generateStaticParams() {
-  const events = await getPublishedEvents();
-  // Cache Components needs at least one param; the placeholder renders not-found.
-  return events.length ? events.map((e) => ({ slug: e.slug })) : [{ slug: PLACEHOLDER }];
+/** Text describing an event: its long copy when written, otherwise a sentence built from its data. */
+async function describe(event: CcmEvent) {
+  const [copy, t, city] = await Promise.all([getTranslations("EventCopy"), getTranslations("Event.description"), getTranslations("City")]);
+  if (event.hasCopy) return { summary: copy(`${event.slug}.summary`), body: copy(`${event.slug}.body`) };
+  const cityName = event.city ? city(event.city) : "none";
+  const body =
+    event.kind === "managed"
+      ? t("managed", { title: event.title, subtitle: event.subtitle ?? "none" })
+      : event.category === "boothBuild"
+        ? t("boothBuild", { title: event.title })
+        : t("booth", { subtitle: event.subtitle ?? "", venue: event.venue ?? event.title, city: cityName });
+  return { summary: body, body };
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/events/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const data = slug === PLACEHOLDER ? null : await getEventBySlug(slug);
-  if (!data) return {};
-  const locale = (await getLocale()) as AppLocale;
-  const { event } = data;
-  return {
-    title: localize(event.title_i18n, locale),
-    description: localize(event.summary_i18n, locale) || undefined,
-    alternates: await alternatesFor(`/events/${slug}`),
-    openGraph: { images: event.cover ? [event.cover.url] : undefined },
-  };
+  const event = getEvent(slug);
+  if (!event) return {};
+  const { summary } = await describe(event);
+  const title = event.subtitle && event.kind !== "managed" ? `${event.title} · ${event.subtitle}` : event.title;
+  return { title, description: summary, alternates: await alternatesFor(`/events/${slug}`) };
 }
 
-export default async function EventPage({ params }: PageProps<"/[locale]/events/[slug]">) {
-  const { slug } = await params;
-  if (slug === PLACEHOLDER) notFound();
-  const data = await getEventBySlug(slug);
-  if (!data) notFound();
-
-  const [t, locale] = await Promise.all([getTranslations("Events"), getLocale() as Promise<AppLocale>]);
-  const { event, media, scopes, booths } = data;
-  const title = localize(event.title_i18n, locale);
-  const description = localize(event.description_i18n, locale) || localize(event.summary_i18n, locale);
-  const isPast = event.phase === "past";
-  const images = media.filter((m) => m.kind === "image");
-  const videos = media.filter((m) => m.kind === "video");
-
+// The slug is URL data: keep it behind a boundary so client navigations show the shell at once.
+export default function EventPage({ params }: PageProps<"/[locale]/events/[slug]">) {
   return (
-    <article>
-      <EventJsonLd event={event} url={publicEnv.siteUrl + getPathname({ locale, href: `/events/${slug}` })} />
-      <header className="pb-12 pt-16" style={{ backgroundImage: "var(--gradient-section-alt)" }}>
-        <Container>
-          <Link href={isPast ? "/portfolio" : "/events"} className="text-sm text-muted hover:text-text">
-            ← {t("back")}
-          </Link>
-          <div className="mt-6">
-            <PhaseBadge phase={event.phase} />
-          </div>
-          <h1 className="mt-4 max-w-4xl text-4xl font-semibold tracking-tight text-text-strong text-balance sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-4 text-lg">
-            <EventDates start={event.start_date} end={event.end_date} />
-            {event.city && <> · {localize(event.city.name_i18n, locale)}</>}
-          </p>
-          {!isPast && event.registration_open && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/register/visitor?event=${slug}`} className="bg-gradient-accent rounded-xl px-6 py-3 font-semibold">
-                {t("registerVisitor")}
-              </Link>
-              <Link href={`/register/exhibitor?event=${slug}`} className="glass rounded-xl px-6 py-3 font-semibold text-text-strong">
-                {t("registerExhibitor")}
-              </Link>
-            </div>
-          )}
-        </Container>
-      </header>
-
-      <Container className="space-y-20 py-16">
-        {isPast ? (
-          <section aria-labelledby="case-title" className="grid gap-10 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <h2 id="case-title" className="text-2xl font-semibold text-text-strong">
-                {t("caseStudy")}
-              </h2>
-              {description && <p className="mt-4 whitespace-pre-line leading-relaxed text-text">{description}</p>}
-            </div>
-            <dl className="space-y-4 rounded-2xl border border-border p-6 text-sm">
-              {event.client_name && <Fact label={t("client")} value={event.client_name} />}
-              {event.city && <Fact label={t("city")} value={localize(event.city.name_i18n, locale)} />}
-              <Fact label={t("date")} value={<EventDates start={event.start_date} end={event.end_date} />} />
-              {scopes.length > 0 && (
-                <div>
-                  <dt className="text-muted">{t("scope")}</dt>
-                  <dd className="mt-2 flex flex-wrap gap-2">
-                    {scopes.map((s) => (
-                      <span key={s.id} className="rounded-full border border-border px-3 py-1 text-xs">
-                        {localize(s.name_i18n, locale)}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
-              {event.visitors_count ? <Fact label={t("visitors")} value={event.visitors_count.toLocaleString(locale)} /> : null}
-              {event.exhibitors_count ? <Fact label={t("exhibitorsCount")} value={event.exhibitors_count.toLocaleString(locale)} /> : null}
-              {event.booth_count ? <Fact label={t("boothCount")} value={event.booth_count.toLocaleString(locale)} /> : null}
-            </dl>
-          </section>
-        ) : (
-          <>
-            <section aria-labelledby="about-title" className="grid gap-10 lg:grid-cols-3">
-              <div className="lg:col-span-2">
-                <h2 id="about-title" className="text-2xl font-semibold text-text-strong">
-                  {t("about")}
-                </h2>
-                {description && <p className="mt-4 whitespace-pre-line leading-relaxed text-text">{description}</p>}
-              </div>
-              <VenueCard event={event} />
-            </section>
-
-            <section aria-labelledby="exhibit-title">
-              <h2 id="exhibit-title" className="text-2xl font-semibold text-text-strong">
-                {t("exhibitTitle")}
-              </h2>
-              <h3 className="mt-8 text-lg font-semibold text-text-strong">{t("whyTitle")}</h3>
-              <p className="mt-2 max-w-2xl text-muted">{t("whyBody")}</p>
-              <h3 className="mb-6 mt-10 text-lg font-semibold text-text-strong">{t("howToBookTitle")}</h3>
-              <NumberedSteps
-                steps={(["1", "2", "3", "4"] as const).map((n) => ({
-                  title: t(`howToBook.${n}.title`),
-                  body: t(`howToBook.${n}.body`),
-                }))}
-              />
-              <h3 className="mt-10 text-lg font-semibold text-text-strong">{t("faqTitle")}</h3>
-              <div className="mt-4 divide-y divide-border rounded-2xl border border-border">
-                {(["1", "2"] as const).map((n) => (
-                  <details key={n} className="group p-5">
-                    <summary className="cursor-pointer font-medium text-text-strong">{t(`faq.${n}.q`)}</summary>
-                    <p className="mt-2 text-muted">{t(`faq.${n}.a`)}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-
-            {booths.length > 0 && <BoothList booths={booths} eventSlug={slug} registrationOpen={event.registration_open} />}
-          </>
-        )}
-
-        <section aria-labelledby="gallery-title">
-          <h2 id="gallery-title" className="text-2xl font-semibold text-text-strong">
-            {t("gallery")}
-          </h2>
-          {images.length === 0 && videos.length === 0 && <p className="mt-4 text-muted">{t("noMedia")}</p>}
-          {images.length > 0 && (
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {images.map((m) => (
-                <li key={m.id} className="relative overflow-hidden rounded-xl bg-surface" style={{ aspectRatio: `${m.width ?? 4} / ${m.height ?? 3}` }}>
-                  <RevealImage
-                    frameClassName="absolute inset-0"
-                    src={m.url}
-                    alt={localize(m.caption, locale) || title}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-          {videos.length > 0 && (
-            <div className="mt-10 space-y-6">
-              <h3 className="text-lg font-semibold text-text-strong">{t("video")}</h3>
-              {videos.map((v) => (
-                <video
-                  key={v.id}
-                  controls
-                  preload="none"
-                  playsInline
-                  poster={v.posterUrl ?? undefined}
-                  className="w-full rounded-xl bg-surface"
-                  aria-label={localize(v.caption, locale) || title}
-                >
-                  <source src={v.url} type="video/mp4" />
-                </video>
-              ))}
-            </div>
-          )}
-        </section>
-      </Container>
-    </article>
+    <Suspense fallback={<div className="min-h-svh" />}>
+      <EventContent params={params} />
+    </Suspense>
   );
 }
 
-function Fact({ label, value }: { label: string; value: React.ReactNode }) {
+async function EventContent({ params }: { params: PageProps<"/[locale]/events/[slug]">["params"] }) {
+  const { slug } = await params;
+  const event = getEvent(slug);
+  if (!event) notFound();
+
+  const [t, booking, common, cat, city, locale, today, media, text] = await Promise.all([
+    getTranslations("Event"),
+    getTranslations("Event.booking"),
+    getTranslations("Common"),
+    getTranslations("Category"),
+    getTranslations("City"),
+    getLocale() as Promise<AppLocale>,
+    getToday(),
+    getEventMedia(slug),
+    describe(event),
+  ]);
+  const phase = eventPhase(event, today);
+  const dates = formatEventDates(event, locale, "long") ?? (event.tbc ? common("datesTbc") : String(event.year));
+  const plan = event.registrationOpen && phase !== "past" ? getFloorPlan(slug) : undefined;
+  const related = events
+    .filter((e) => e.slug !== slug && e.kind === event.kind)
+    .sort(compareNewestFirst)
+    .slice(0, 3);
+  const url = publicEnv.siteUrl + getPathname({ locale, href: `/events/${slug}` });
+
+  const facts = [
+    { label: t("type"), value: cat(event.category) },
+    { label: t("date"), value: dates },
+    event.venue && { label: t("venue"), value: event.venue },
+    event.city && { label: t("city"), value: city(event.city) },
+  ].filter(Boolean) as { label: string; value: string }[];
+
   return (
-    <div>
-      <dt className="text-muted">{label}</dt>
-      <dd className="mt-1 text-text-strong">{value}</dd>
-    </div>
+    <article>
+      <EventJsonLd event={event} url={url} description={text.summary} />
+
+      <header className="relative overflow-hidden pb-14 pt-36 sm:pt-44">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(60%_60%_at_50%_0%,rgb(0_92_255/0.35),transparent_70%)]" />
+        <div aria-hidden className="grain absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <Link href="/events" className="text-sm text-muted transition-colors hover:text-text-strong">
+            ← {t("back")}
+          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <PhaseBadge phase={phase} />
+            <span className="text-sm text-muted">{cat(event.category)}</span>
+          </div>
+          <h1 data-reveal="lines" className="display mt-5 max-w-4xl text-5xl text-text-strong sm:text-7xl">
+            <span className="line-mask">
+              <span>{event.title}</span>
+            </span>
+          </h1>
+          {event.subtitle && <p className="accent-serif text-gradient mt-3 text-3xl sm:text-4xl">{event.subtitle}</p>}
+          <dl data-reveal="up" className="mt-10 grid gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {facts.map((f) => (
+              <div key={f.label} className="bg-canvas/90 p-5">
+                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{f.label}</dt>
+                <dd className="mt-2 font-medium text-text-strong">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {plan && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#booking" className="btn btn-accent">
+                {booking("choose")}
+              </a>
+              <a href={whatsAppLink(site.contact.whatsapp)} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <section aria-labelledby="about-heading" className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <h2 id="about-heading" data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            {t("about")}
+          </h2>
+          <div data-reveal="up" className="space-y-5 text-lg leading-relaxed text-text sm:text-xl">
+            {text.body !== text.summary && <p className="text-2xl font-semibold leading-snug text-text-strong sm:text-3xl">{text.summary}</p>}
+            <p>{text.body}</p>
+            {event.tbc && <p className="text-sm text-muted">{common("detailsTbc")}</p>}
+          </div>
+        </div>
+      </section>
+
+      <MasonryGallery media={media} title={event.title} />
+
+      {plan && (
+        <section id="booking" aria-labelledby="booking-heading" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-20">
+          <SectionHeading id="booking-heading" eyebrow={booking("eyebrow")} title={booking("title")} accent={booking("accent")} />
+          <p data-reveal="up" className="mb-10 mt-6 max-w-2xl text-lg text-muted">
+            {booking("lead")}
+          </p>
+          <BoothPlanner plan={plan} eventSlug={slug} eventTitle={event.title} whatsappUrl={whatsAppLink(site.contact.whatsapp)} />
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="mx-auto max-w-6xl px-6 py-20">
+          <h2 id="related-heading" className="display text-3xl text-text-strong sm:text-4xl">
+            {t("related")}
+          </h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((e, i) => (
+              <EventCard key={e.slug} event={e} index={i} />
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
   );
 }

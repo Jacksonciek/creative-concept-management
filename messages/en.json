@@ -1,30 +1,36 @@
 {
   "Metadata": {
     "siteName": "Creative Concept Management",
-    "description": "Event organizer in Medan, Batam, Jakarta and other cities: concept, booth design, production and event management.",
-    "home": "Event Organizer in Medan, Batam and Jakarta",
-    "events": "Events",
-    "portfolio": "Portfolio",
-    "partners": "Partners",
-    "services": "Services",
-    "about": "About Us",
-    "contact": "Contact",
-    "register": "Register",
+    "titleDefault": "Creative Concept Management | Event Organizer in Medan & Jakarta",
+    "description": "Creative Concept Management (CCM) is an event organizer from Medan, founded in 2022: education expos, travel fairs, property expos, mall booths in Medan, Batam and Jakarta, plus private and B2B events.",
+    "events": "Events & Portfolio",
+    "eventsDescription": "Every Creative Concept Management event: Centre Point Education Expo, Astindo Travel Fair, Malaysia Property Expo, booths in dozens of malls, and private events.",
+    "services": "Event Organizer Services",
+    "servicesDescription": "Expo organizing, mall booth design and build, mall and venue partnerships, rundown and show management, private and B2B events.",
+    "about": "About CCM",
+    "aboutDescription": "An event organizer from Medan, founded in 2022, now running events in Medan, Batam, Jakarta and Tangerang.",
+    "contact": "Contact & Collaboration",
+    "contactDescription": "Reach Creative Concept Management on WhatsApp, by email, or at our office in Medan.",
     "privacy": "Privacy Policy",
     "notFound": "Page not found"
   },
   "Nav": {
     "home": "Home",
     "events": "Events",
-    "portfolio": "Portfolio",
     "services": "Services",
     "about": "About",
     "contact": "Contact",
-    "consult": "Plan an Event",
+    "cta": "Book a Booth",
+    "collab": "Work with Us",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
-    "primary": "Main navigation"
+    "primary": "Main navigation",
+    "upcomingLabel": "Next event",
+    "allEvents": "All events",
+    "flagship": "Flagship expos",
+    "boothsLink": "Mall booths",
+    "privateLink": "Private & B2B events"
   },
   "Language": {
     "label": "Language",
@@ -33,11 +39,14 @@
     "zh-CN": "简体中文"
   },
   "Footer": {
-    "tagline": "Concept, booth design, production and event management.",
+    "tagline": "An event organizer from Medan. Expos, mall booths and events, handled from concept to show day.",
+    "explore": "Explore",
     "contact": "Contact",
-    "follow": "Follow us",
+    "office": "Office",
+    "openMaps": "Open in Google Maps",
     "privacy": "Privacy Policy",
-    "rights": "© {year} Creative Concept Management",
+    "rights": "© {year} Creative Concept Management. All rights reserved.",
+    "est": "Est. {year} · Medan, Indonesia",
     "emailNote": "Outside Indonesia? Reach us by email."
   },
   "WhatsApp": {
@@ -51,15 +60,12 @@
   "Intro": {
     "skip": "Skip",
     "tagline": {
-      "home": "Creative Concept Management",
-      "events": "Events",
-      "portfolio": "Portfolio",
-      "partners": "Partners",
-      "services": "Services",
-      "about": "About Us",
-      "contact": "Contact",
-      "register": "Register",
-      "privacy": "Privacy Policy"
+      "home": "Concept. Booth. Show day.",
+      "events": "Every event, its own story.",
+      "services": "From idea to stage.",
+      "about": "Medan first, now further.",
+      "contact": "Let's make the next one.",
+      "privacy": "Your data, clear rules."
     }
   },
   "Phase": {
@@ -67,205 +73,333 @@
     "ongoing": "Happening now",
     "past": "Completed"
   },
+  "Kind": {
+    "expo": "Expo",
+    "booth": "Booth",
+    "managed": "Rundown & venue"
+  },
+  "Category": {
+    "education": "Education expo",
+    "property": "Property expo",
+    "travel": "Travel fair",
+    "mallBooth": "Mall booth",
+    "boothBuild": "Booth build",
+    "privateDinner": "Private dinner",
+    "grandOpening": "Grand opening",
+    "openHouse": "Open house"
+  },
+  "City": {
+    "medan": "Medan",
+    "batam": "Batam",
+    "jakarta": "Jakarta",
+    "tangerang": "Tangerang"
+  },
+  "Common": {
+    "datesTbc": "Dates to be announced",
+    "detailsTbc": "Details to follow",
+    "viewDetails": "View details",
+    "placeholderNote": "Sample layout: real data to follow."
+  },
   "Hero": {
-    "eyebrowUpcoming": "Next event",
-    "eyebrowOngoing": "Happening now",
-    "register": "Register",
-    "rentBooth": "Rent a Booth",
-    "details": "View details",
-    "consult": "Plan an Event",
-    "fallbackTitle": "We design and produce your event",
-    "fallbackBody": "Expos, mall booths, roadshows and brand activations in Medan, Batam, Jakarta and beyond."
-  },
-  "Showcase": {
-    "eyebrow": "Our events",
-    "title": "Events we have run and will run",
-    "upcoming": "Upcoming",
-    "past": "Delivered",
-    "viewEvents": "All events",
-    "viewPortfolio": "View portfolio",
-    "boothsTitle": "Mall booths across Indonesia",
-    "boothsBody": "Beyond large events, we provide and set up booths in malls in cities across Indonesia.",
-    "empty": "No published events yet."
-  },
-  "Stats": {
-    "title": "By the numbers",
-    "events": "Events",
-    "cities": "Cities",
-    "visitors": "Visitors",
-    "exhibitors": "Exhibitors",
-    "placeholder": "Sample figures, not real data yet."
-  },
-  "HowItWorks": {
-    "eyebrow": "How it works",
-    "title": "From the first call to the big day",
-    "steps": {
-      "1": { "title": "Concept", "body": "We learn your goals and shape the event concept." },
-      "2": { "title": "Booth design", "body": "Layouts and booths designed for your brand and venue." },
-      "3": { "title": "Production", "body": "We produce and install every element of the event." },
-      "4": { "title": "Management", "body": "Our team runs the event from opening to close." }
+    "eyebrow": "Next event",
+    "lead": "Our annual education expo returns to the atrium of Centre Point Mall Medan. Universities, schools and course providers under one roof, and you can pick your booth straight from the floor plan.",
+    "ctaBooth": "Pick & Book a Booth",
+    "ctaPlan": "See the atrium plan",
+    "tour": "3D atrium tour coming soon",
+    "scroll": "Scroll",
+    "countdown": {
+      "label": "Until opening day",
+      "days": "days",
+      "hours": "hours",
+      "minutes": "min"
     }
   },
+  "Statement": {
+    "text": "Since 2022 we have designed, built and run events. From the first Centre Point Education Expo in Medan to booths in the big malls of Jakarta, Batam and Tangerang. One team for concept, venue, booth and rundown, so all you have to do is show up and shine."
+  },
+  "Numbers": {
+    "title": "A track record",
+    "accent": "you can check.",
+    "since": "Founded in",
+    "events": "events, expos & activations",
+    "venues": "malls & venues",
+    "cities": "cities in Indonesia",
+    "editions": "editions of Centre Point Education Expo"
+  },
+  "Flagship": {
+    "eyebrow": "Flagship expos",
+    "title": "The events that",
+    "accent": "built our name.",
+    "body": "Shows we build from scratch: concept, sponsors and exhibitors, layout, production, all the way to the last visitor leaving.",
+    "viewAll": "See all events"
+  },
+  "Activations": {
+    "eyebrow": "Mall booths",
+    "title": "Medan today,",
+    "accent": "Jakarta next week.",
+    "body": "We negotiate with mall management, design and build the booth, then run it for the whole activation. Here is part of our calendar.",
+    "viewAll": "See all booths",
+    "more": "+{count} more events"
+  },
   "Services": {
-    "eyebrow": "Our services",
-    "title": "This is our thing",
+    "eyebrow": "What we do",
+    "title": "One team,",
+    "accent": "every part of the event.",
     "items": {
-      "concept": { "title": "Event concept", "body": "Ideas, themes and flows that match your goals." },
-      "booth": { "title": "Booth design", "body": "Expo and mall booths that draw attention." },
-      "production": { "title": "Production", "body": "Fabrication, installation and event equipment." },
-      "management": { "title": "Event management", "body": "On-site coordination of exhibitors, vendors and visitors." },
-      "mall": { "title": "Mall booth provision", "body": "We provide and set up booths in malls across many cities." }
+      "expo": {
+        "title": "Expo organizing",
+        "body": "Education expos, travel fairs, property expos. We handle concept, exhibitors, sponsors, promotion and show-day operations."
+      },
+      "booth": {
+        "title": "Booth design & build",
+        "body": "Booths that stop people in a busy mall corridor: design, production, installation and teardown."
+      },
+      "venue": {
+        "title": "Mall & venue partnerships",
+        "body": "We talk to mall management, sort out permits, atrium slots and schedules in Medan, Batam, Jakarta and Tangerang."
+      },
+      "rundown": {
+        "title": "Rundown & show management",
+        "body": "A minute-by-minute run of show, MC, talent and stage crew, so the event runs on time."
+      },
+      "private": {
+        "title": "Private events",
+        "body": "Private dinners, grand openings, open houses: venue, atmosphere and flow, prepared for you."
+      },
+      "b2b": {
+        "title": "B2B & corporate events",
+        "body": "Gatherings, talks and business meetings done properly, with a clear rundown for your key guests."
+      }
+    }
+  },
+  "Process": {
+    "eyebrow": "How we work",
+    "title": "From the first chat",
+    "accent": "to lights out.",
+    "steps": {
+      "1": { "title": "Chat & brief", "body": "We listen to your goals, audience and budget, and give you honest direction." },
+      "2": { "title": "Concept & venue", "body": "We shape the concept, choose and secure the mall or venue, and set the schedule." },
+      "3": { "title": "Design & production", "body": "Floor plan, booths, visuals and vendors, prepared until everything is ready to install." },
+      "4": { "title": "Show day & report", "body": "Our crew is on site from load-in to teardown, and you receive the photos and a recap." }
+    }
+  },
+  "Why": {
+    "eyebrow": "For clients & partners",
+    "title": "Why brands",
+    "accent": "come back.",
+    "items": {
+      "1": { "title": "We know the malls", "body": "Direct relationships with mall management in four cities mean faster permits and better slots." },
+      "2": { "title": "One team, start to finish", "body": "No finger-pointing between vendors: concept, booth and rundown in one pair of hands." },
+      "3": { "title": "Proven again and again", "body": "We have run Centre Point Education Expo every year since 2023, and booth clients follow us from city to city." },
+      "4": { "title": "Ready for bigger shows", "body": "From Medan we are moving into Jakarta for larger expos and activations." }
+    }
+  },
+  "Cities": {
+    "title": "Cities we have worked in",
+    "body": "Medan is home. Jakarta, Batam and Tangerang are what comes next."
+  },
+  "Paths": {
+    "title": "Who are you",
+    "accent": "here as today?",
+    "exhibitor": {
+      "title": "Exhibitor",
+      "body": "Pick a booth at our next event. After you register, our team continues with you on WhatsApp.",
+      "cta": "Pick a booth"
     },
-    "pageIntro": "We design, produce and run events from start to finish."
+    "visitor": {
+      "title": "Visitor",
+      "body": "See who is taking part and where their booth sits on the atrium plan.",
+      "cta": "See the plan"
+    },
+    "collab": {
+      "title": "Clients & partners",
+      "body": "Got an event, a mall or a brand you want to work with us on? Talk to us directly.",
+      "cta": "Work with us"
+    }
   },
-  "Partners": {
-    "title": "Our partners",
-    "viewMore": "View all partners",
-    "cities": "Cities we cover",
-    "pageIntro": "Brands and institutions we have worked with.",
-    "empty": "Partner logos will appear once permission to use them is confirmed."
+  "EventsPage": {
+    "eyebrow": "Events & portfolio",
+    "title": "Every event",
+    "accent": "we have run.",
+    "lead": "Flagship expos, mall booths, private and B2B events. Use the filters to browse by type, city or year.",
+    "upcoming": "Upcoming",
+    "filterKind": "Type",
+    "filterCity": "City",
+    "filterYear": "Year",
+    "all": "All",
+    "count": "{count, plural, one {# event} other {# events}}",
+    "empty": "No events match these filters yet."
   },
-  "ContactCta": {
-    "title": "Planning an event?",
-    "body": "Tell us what you need. We help from concept to the big day.",
-    "whatsapp": "Chat on WhatsApp",
-    "email": "Send an email"
-  },
-  "Events": {
-    "title": "Events",
-    "intro": "Upcoming events and events happening now.",
-    "empty": "No upcoming events right now. Take a look at our portfolio.",
-    "date": "Date",
+  "Event": {
+    "back": "All events",
     "venue": "Venue",
-    "openMap": "Open in maps",
-    "about": "About the event",
-    "exhibitTitle": "Exhibitor info",
-    "whyTitle": "Why exhibit",
-    "whyBody": "Meet potential customers face to face at a busy venue.",
-    "howToBookTitle": "How to book a booth",
-    "howToBook": {
-      "1": { "title": "Fill in the form", "body": "Register as an exhibitor with a short form." },
-      "2": { "title": "We contact you", "body": "Our team reaches out on WhatsApp." },
-      "3": { "title": "Choose a booth", "body": "Pick a booth position that is still available." },
-      "4": { "title": "Confirmation", "body": "Your booth is confirmed and ready for the event." }
+    "city": "City",
+    "date": "Date",
+    "type": "Type",
+    "about": "About this event",
+    "related": "More events",
+    "description": {
+      "booth": "{subtitle} booth at {venue}{city, select, none {} other {, {city}}}. Creative Concept Management handled the partnership with the venue, the booth design and build, and operations for the whole activation.",
+      "boothBuild": "Booth build project for {title}. We handled the design, production and installation of the booth. Location and dates to follow.",
+      "managed": "{title}{subtitle, select, none {} other { ({subtitle})}}. Creative Concept Management prepared the venue, wrote the rundown and ran the event from guest arrival to the close."
     },
-    "faqTitle": "Frequently asked questions",
-    "faq": {
-      "1": { "q": "Is there an entry fee for visitors?", "a": "This is announced for each event." },
-      "2": { "q": "How do I book a booth?", "a": "Fill in the exhibitor form and our team will contact you." }
+    "gallery": {
+      "title": "Gallery",
+      "accent": "photos & videos",
+      "count": "{count, plural, one {# photo or video} other {# photos & videos}}",
+      "placeholder": "We are curating the photos of this event. The frames below show where they will go.",
+      "video": "Video"
     },
-    "exhibitors": "Exhibitors",
-    "booths": {
+    "booking": {
+      "eyebrow": "Booths",
+      "title": "Pick your spot",
+      "accent": "in the atrium.",
+      "lead": "Click an available booth to register. Visitors can use the same plan to find the booths they want to visit.",
+      "legend": "Legend",
       "available": "Available",
       "reserved": "Reserved",
       "sold": "Sold",
-      "code": "Booth code",
-      "size": "Size",
-      "status": "Status",
-      "brand": "Brand",
-      "bookThis": "Register for this booth"
+      "selected": "Selected booth",
+      "noneSelected": "No booth selected yet. Click a booth on the plan, or fill in the form without one and we will help you choose.",
+      "size": "{size} m²",
+      "brand": "Exhibitor",
+      "unavailable": "This booth is already {status, select, sold {sold} other {reserved}}.",
+      "choose": "Book this booth",
+      "stage": "Stage",
+      "entrance": "Entrance",
+      "escalator": "Escalator",
+      "planLabel": "Booth plan for {event}",
+      "formTitle": "Booth registration form",
+      "tour": "Soon you will be able to explore this plan in 3D."
     },
-    "caseStudy": "Case study",
-    "client": "Client",
-    "city": "City",
-    "scope": "Scope of work",
-    "visitors": "Visitors",
-    "exhibitorsCount": "Exhibitors",
-    "boothCount": "Booths",
-    "gallery": "Gallery",
-    "video": "Video",
-    "noMedia": "Photos and videos coming soon.",
-    "registerVisitor": "Register as a visitor",
-    "registerExhibitor": "Rent a booth",
-    "back": "Back to events"
+    "mapCta": "Directions"
   },
-  "Portfolio": {
-    "title": "Portfolio",
-    "intro": "Events we have delivered.",
-    "city": "City",
-    "year": "Year",
-    "type": "Event type",
-    "all": "All",
-    "apply": "Apply",
-    "reset": "Reset",
-    "empty": "No events match these filters."
+  "EventCopy": {
+    "centre-point-education-expo-2027": {
+      "summary": "The newest edition of our annual education expo in the atrium of Centre Point Mall Medan.",
+      "body": "Centre Point Education Expo brings students and parents together with universities, schools and course providers from Indonesia and abroad. For 2027 we are preparing an atrium plan you can book straight from this site, with a 3D tour to follow. Official dates will be announced soon."
+    },
+    "astindo-wander-fair-2026": {
+      "summary": "A travel fair with Astindo for people who love to travel.",
+      "body": "Astindo Wander Fair 2026 brings travel agents, airlines and destinations into one fair. We were involved in organizing and producing the event. Location and dates to follow."
+    },
+    "astindo-travel-fair-2025": {
+      "summary": "A travel fair with Astindo, the Indonesian travel agents association.",
+      "body": "Astindo Travel Fair 2025 connected visitors with tour packages and travel deals from many agents. We handled organizing and producing the fair. Location and dates to follow."
+    },
+    "centre-point-education-expo-2025": {
+      "summary": "The third Centre Point Education Expo, 19 to 23 February 2025.",
+      "body": "Five days of education expo in the atrium of Centre Point Mall Medan. Exhibitors from campuses and education providers met prospective students and their parents face to face."
+    },
+    "malaysia-property-expo-2024": {
+      "summary": "A Malaysian property expo for Indonesian buyers and investors.",
+      "body": "Malaysia Property Expo 2024 introduced Malaysian property projects to prospective buyers in Indonesia. We prepared the concept, booths and event operations. Location and dates to follow."
+    },
+    "centre-point-education-expo-2024": {
+      "summary": "The second Centre Point Education Expo in Medan.",
+      "body": "After a strong first year, Centre Point Education Expo 2024 returned to the atrium of Centre Point Mall Medan for a second year. Dates to follow."
+    },
+    "mini-education-expo-2023": {
+      "summary": "An education expo in a more compact format.",
+      "body": "Mini Education Expo 2023 took the education expo concept to a more intimate scale, bringing education providers closer to prospective students. Location and dates to follow."
+    },
+    "centre-point-education-expo-2023": {
+      "summary": "Creative Concept Management's first event, where it all started.",
+      "body": "Centre Point Education Expo 2023 was the first expo we organized, prepared from 2022. In the atrium of Centre Point Mall Medan we brought education providers together with students and parents, and the expo has been on our calendar every year since. Dates to follow."
+    }
   },
-  "About": {
-    "title": "About us",
-    "intro": "Creative Concept Management is an event organizer that designs and produces events, booths and brand activations.",
-    "storyTitle": "Our story",
-    "storyBody": "[PLACEHOLDER] The company story will be added once the team provides it.",
-    "teamTitle": "Team",
-    "teamPlaceholder": "[PLACEHOLDER] Team profiles will be added."
+  "ServicesPage": {
+    "eyebrow": "Services",
+    "title": "Whatever the event,",
+    "accent": "we have it covered.",
+    "lead": "From atrium-scale expos to private dinners. Pick one service or hand us the whole thing.",
+    "cta": "Discuss your event"
   },
-  "Contact": {
-    "title": "Contact",
-    "intro": "The fastest way to reach us is WhatsApp.",
+  "AboutPage": {
+    "eyebrow": "About us",
+    "title": "Born in Medan,",
+    "accent": "grown through every event.",
+    "lead": "Creative Concept Management (CCM) is an event organizer founded in 2022 to prepare our first event, Centre Point Education Expo 2023.",
+    "story": {
+      "1": "We started with one education expo in the atrium of Centre Point Mall Medan. It became an annual event, and from there clients began asking for more: travel fairs, property expos, mall booths and private events.",
+      "2": "Today our team works in Medan, Batam, Jakarta and Tangerang. We know the mall managers, we know how to build a booth that pulls people in, and we know a good event comes down to a tight rundown.",
+      "3": "Next is Jakarta and bigger events. We are looking for clients, venues and partners who want to grow with us."
+    },
+    "valuesTitle": "What we stand for",
+    "values": {
+      "1": { "title": "Organized", "body": "Every event has a rundown, a person in charge and a backup plan." },
+      "2": { "title": "Bold", "body": "Concepts that make people stop walking and look." },
+      "3": { "title": "Honest", "body": "Realistic budgets and timelines from day one." }
+    },
+    "timelineTitle": "Our journey",
+    "timeline": {
+      "2022": "CCM is founded and prepares its first expo.",
+      "2023": "The first Centre Point Education Expo and Mini Education Expo.",
+      "2024": "Malaysia Property Expo, private events, and our first mall booths.",
+      "2025": "Booths expand to Jakarta, Batam and Tangerang, plus Astindo Travel Fair.",
+      "2026": "Astindo Wander Fair.",
+      "2027": "Centre Point Education Expo 2027 and the step to large-scale events."
+    }
+  },
+  "ContactPage": {
+    "eyebrow": "Contact & collaboration",
+    "title": "Got an event idea?",
+    "accent": "Let's talk.",
+    "lead": "For events, booths, venues or partnerships, reach us on WhatsApp or by email, or visit our office in Medan.",
     "whatsapp": "WhatsApp",
+    "whatsappBody": "The fastest way to reach our team.",
     "email": "Email",
-    "emailNote": "If you are outside Indonesia, please use email.",
-    "address": "Office address",
-    "socials": "Social media"
-  },
-  "Register": {
-    "title": "I want to...",
-    "intro": "Choose the option that fits you best.",
-    "visitor": { "title": "Attend an event", "body": "Register as a visitor." },
-    "exhibitor": { "title": "Rent a booth", "body": "Register as an exhibitor at our events." },
-    "client": { "title": "Hire an event organizer", "body": "Talk to us about your event." },
-    "visitorTitle": "Register as a visitor",
-    "exhibitorTitle": "Register as an exhibitor",
-    "clientTitle": "Plan an event with us"
+    "emailBody": "For proposals, documents and contacts outside Indonesia.",
+    "office": "Office",
+    "officeBody": "Medan, North Sumatra. Please let us know before you drop by.",
+    "directions": "Directions",
+    "mapTitle": "Map of the Creative Concept Management office"
   },
   "Form": {
     "fullName": "Full name",
+    "company": "Brand / company",
     "whatsapp": "WhatsApp number",
-    "whatsappHint": "Example: +62 812 3456 7890",
+    "whatsappHint": "Example: 0812 3456 7890 or +62 812 3456 7890. Our team will contact you on this number.",
     "email": "Email",
-    "city": "City",
-    "company": "Company / brand",
-    "category": "Product category",
-    "event": "Event",
-    "eventPlaceholder": "Choose an event",
-    "choose": "Choose",
-    "boothCode": "Preferred booth",
-    "eventType": "Event type",
-    "approximateDate": "Approximate date",
+    "category": "Business category",
+    "boothCode": "Booth code",
     "message": "Message",
     "optional": "optional",
-    "consent": "I agree that my data is used to follow up on this registration as described in the Privacy Policy.",
-    "privacyLink": "Read the Privacy Policy",
-    "submit": "Submit",
-    "submitting": "Submitting...",
+    "consent": "I agree that Creative Concept Management may use this data to follow up on my booth registration.",
+    "privacyLink": "Privacy Policy",
+    "submit": "Send & continue on WhatsApp",
+    "submitting": "Sending...",
     "errors": {
-      "required": "This field is required.",
-      "whatsapp": "Invalid WhatsApp number.",
-      "email": "Invalid email address.",
+      "required": "Required.",
       "tooLong": "Too long.",
-      "consent": "Please give your consent.",
+      "whatsapp": "Invalid WhatsApp number.",
+      "email": "Invalid email.",
+      "consent": "Tick the consent box to continue.",
       "captcha": "Security check failed. Please try again.",
-      "server": "Something went wrong. Please try again or contact us on WhatsApp.",
-      "noEvent": "Event not found or registration is closed."
+      "server": "Your registration was not sent. Please try again or chat with us on WhatsApp.",
+      "noEvent": "Registration for this event is closed.",
+      "boothTaken": "This booth is no longer available. Please pick another."
     },
     "success": {
-      "title": "Thank you!",
-      "body": "We have received your registration. Our team will contact you soon.",
-      "whatsapp": "Continue on WhatsApp",
+      "title": "Registration sent!",
+      "body": "Our team has your details. WhatsApp will open in a moment so we can keep talking.",
+      "whatsapp": "Open WhatsApp",
       "back": "Back to home"
     }
   },
   "Privacy": {
     "title": "Privacy Policy",
-    "draftNotice": "[DRAFT] This text has not been reviewed by a qualified person and is not legal advice.",
-    "body": "We collect your name, WhatsApp number, email and the details you enter in our forms only to follow up on your registration. Data is processed under Indonesia's Personal Data Protection Law (UU No. 27 Tahun 2022). The retention period and how to request deletion will be set before launch."
+    "draft": "Draft. This text must be reviewed by a qualified person before launch.",
+    "sections": {
+      "1": { "title": "What we collect", "body": "When you register for a booth we receive your name, brand or company, WhatsApp number and, if provided: email, business category, booth code and message." },
+      "2": { "title": "How we use it", "body": "Your details are emailed to our team and used only to follow up on your registration. We do not store them in a website database and we do not sell them." },
+      "3": { "title": "Your rights", "body": "Under Indonesia's Personal Data Protection Law (UU No. 27 of 2022) you can ask to access, correct or delete your data by contacting us." },
+      "4": { "title": "Contact", "body": "Privacy questions can be sent to the email address on our Contact page." }
+    }
   },
   "NotFound": {
-    "title": "Page not found",
-    "body": "The page you are looking for does not exist or has moved.",
+    "title": "This page is not in the rundown.",
+    "body": "The link may have changed. Head back home or browse our events.",
     "home": "Back to home"
-  },
-  "Common": {
-    "placeholder": "Sample data",
-    "viewMore": "View more"
   }
 }

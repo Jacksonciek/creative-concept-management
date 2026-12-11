@@ -1,42 +1,71 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { getPublishedEvents } from "@/lib/data/public";
+import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { cities, events } from "@/content/events";
+import { compareNewestFirst, eventPhase } from "@/lib/events/phase";
+import { formatEventDates } from "@/lib/events/format";
+import { getToday } from "@/lib/events/today";
 import { alternatesFor } from "@/lib/seo";
 import { EventCard } from "@/components/events/event-card";
-import { PageHeader } from "@/components/sections/page-header";
-import { Container } from "@/components/sections/section-heading";
+import { EventsBrowser, type EventRow } from "@/components/events/events-browser";
+import { PageHero } from "@/components/ui/page-hero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
-  return { title: t("events"), alternates: await alternatesFor("/events") };
+  return { title: t("events"), description: t("eventsDescription"), alternates: await alternatesFor("/events") };
 }
 
 export default async function EventsPage() {
-  const [t, events] = await Promise.all([getTranslations("Events"), getPublishedEvents()]);
-  const current = events.filter((e) => e.phase !== "past");
+  const [t, kind, cat, city, phaseT, common, locale, today] = await Promise.all([
+    getTranslations("EventsPage"),
+    getTranslations("Kind"),
+    getTranslations("Category"),
+    getTranslations("City"),
+    getTranslations("Phase"),
+    getTranslations("Common"),
+    getLocale(),
+    getToday(),
+  ]);
+  const sorted = [...events].sort(compareNewestFirst);
+  const upcoming = sorted.filter((e) => eventPhase(e, today) !== "past");
+  const rows: EventRow[] = sorted.map((e) => {
+    const phase = eventPhase(e, today);
+    return {
+      slug: e.slug,
+      title: e.title,
+      subtitle: e.subtitle,
+      kind: e.kind,
+      kindLabel: kind(e.kind),
+      categoryLabel: cat(e.category),
+      city: e.city,
+      cityLabel: e.city ? city(e.city) : undefined,
+      year: e.year,
+      dates: formatEventDates(e, locale) ?? (e.tbc ? common("datesTbc") : String(e.year)),
+      phase,
+      phaseLabel: phaseT(phase),
+    };
+  });
 
   return (
     <>
-      <PageHeader title={t("title")} intro={t("intro")} />
-      <Container className="py-12">
-        {current.length === 0 ? (
-          <p className="text-muted">
-            {t("empty")}{" "}
-            <Link href="/portfolio" className="text-accent hover:underline">
-              →
-            </Link>
-          </p>
-        ) : (
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {current.map((e, i) => (
-              <li key={e.id}>
-                <EventCard event={e} priority={i < 3} />
-              </li>
+      <PageHero eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} lead={t("lead")} />
+      {upcoming.length > 0 && (
+        <section aria-labelledby="upcoming-title" className="mx-auto max-w-6xl px-6 pb-16">
+          <h2 id="upcoming-title" className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+            {t("upcoming")}
+          </h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {upcoming.map((e, i) => (
+              <EventCard key={e.slug} event={e} index={i} sizes="(min-width: 768px) 50vw, 100vw" />
             ))}
-          </ul>
-        )}
-      </Container>
+          </div>
+        </section>
+      )}
+      <section className="mx-auto max-w-6xl px-6 pb-8">
+        <Suspense>
+          <EventsBrowser rows={rows} cities={cities.map((c) => ({ key: c, label: city(c) }))} />
+        </Suspense>
+      </section>
     </>
   );
 }

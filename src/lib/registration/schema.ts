@@ -2,11 +2,8 @@ import { z } from "zod";
 import { locales } from "@/i18n/routing";
 import { normalizeWhatsApp } from "@/lib/whatsapp";
 
-/** Bump when the consent wording changes (stored as registrations.consent_version). */
+/** Bump when the consent wording changes (included in the notification email). */
 export const CONSENT_VERSION = "2026-12-draft";
-
-export const INTENTS = ["visitor", "exhibitor", "client"] as const;
-export type Intent = (typeof INTENTS)[number];
 
 // Error messages are message keys under Form.errors (translated in the form).
 const required = (max = 200) => z.string().trim().min(1, { error: "required" }).max(max, { error: "tooLong" });
@@ -25,57 +22,31 @@ const whatsapp = z
   .refine((v) => normalizeWhatsApp(v) !== null, { error: "whatsapp" })
   .transform((v) => normalizeWhatsApp(v) as string);
 
-const email = (isRequired: boolean) =>
-  isRequired
-    ? z.string().trim().min(1, { error: "required" }).max(320).pipe(z.email({ error: "email" }))
-    : z
-        .string()
-        .trim()
-        .max(320)
-        .optional()
-        .transform((v) => (v ? v : undefined))
-        .pipe(z.email({ error: "email" }).optional());
+const email = z
+  .string()
+  .trim()
+  .max(320)
+  .optional()
+  .transform((v) => (v ? v : undefined))
+  .pipe(z.email({ error: "email" }).optional());
 
-const common = {
+/** Booth registration for an upcoming event (owner point 11). */
+export const boothSchema = z.object({
   fullName: required(),
-  whatsapp,
-  consent: z.literal(true, { error: "consent" }),
-};
-
-export const visitorSchema = z.object({
-  ...common,
-  email: email(false),
-  city: optional(),
-  event: required(120),
-});
-
-export const exhibitorSchema = z.object({
-  ...common,
   company: required(),
+  whatsapp,
+  email,
   category: optional(),
-  email: email(false),
-  event: required(120),
   boothCode: optional(20),
-  message: optional(4000),
+  message: optional(2000),
+  consent: z.literal(true, { error: "consent" }),
 });
 
-export const clientSchema = z.object({
-  ...common,
-  company: optional(),
-  email: email(false),
-  eventType: optional(80),
-  city: optional(),
-  approximateDate: optional(80),
-  message: optional(4000),
-});
-
-export const schemas = { visitor: visitorSchema, exhibitor: exhibitorSchema, client: clientSchema } as const;
-
-export type RegistrationInput<I extends Intent> = z.input<(typeof schemas)[I]>;
+export type BoothInput = z.input<typeof boothSchema>;
 
 /** Fields the server needs on top of the form fields. */
 export const envelopeSchema = z.object({
-  intent: z.enum(INTENTS),
+  eventSlug: z.string().min(1).max(120),
   locale: z.enum(locales),
   turnstileToken: z.string().min(1, { error: "captcha" }).max(4096),
   // Honeypot: real users never fill it.
@@ -84,4 +55,4 @@ export const envelopeSchema = z.object({
 
 export type SubmitResult =
   | { ok: true }
-  | { ok: false; error: "captcha" | "server" | "noEvent" | "invalid"; fieldErrors?: Record<string, string> };
+  | { ok: false; error: "captcha" | "server" | "noEvent" | "invalid" | "boothTaken"; fieldErrors?: Record<string, string> };

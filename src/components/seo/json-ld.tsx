@@ -1,8 +1,9 @@
-import { getLocale } from "next-intl/server";
-import type { AppLocale } from "@/i18n/routing";
-import { getSiteSettings, type PublicEvent } from "@/lib/data/public";
+import { getTranslations } from "next-intl/server";
+import type { CcmEvent } from "@/content/events";
+import { site } from "@/content/site";
 import { publicEnv } from "@/lib/env";
-import { localize } from "@/lib/i18n-text";
+import { eventPhase } from "@/lib/events/phase";
+import { getToday } from "@/lib/events/today";
 
 function JsonLd({ data }: { data: object }) {
   // Escape "<" so content can never close the script tag.
@@ -10,45 +11,64 @@ function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
 
+/** Organization + local business facts for search engines (CLAUDE.md 6.9). */
 export async function OrganizationJsonLd() {
-  const { contact, socials } = await getSiteSettings();
+  const t = await getTranslations("Metadata");
+  const sameAs = Object.values(site.socials).filter(Boolean);
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: "Creative Concept Management",
+        "@id": `${publicEnv.siteUrl}/#organization`,
+        name: site.name,
+        alternateName: site.shortName,
+        description: t("description"),
         url: publicEnv.siteUrl,
-        email: contact.email,
-        sameAs: Object.values(socials).filter(Boolean),
+        logo: `${publicEnv.siteUrl}/brand/ccm-logo-black.webp`,
+        foundingDate: String(site.foundingYear),
+        email: site.contact.email,
+        areaServed: ["Medan", "Batam", "Jakarta", "Tangerang"].map((name) => ({ "@type": "City", name })),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: site.office.city,
+          addressRegion: site.office.region,
+          addressCountry: site.office.country,
+        },
+        location: {
+          "@type": "Place",
+          geo: { "@type": "GeoCoordinates", latitude: site.office.lat, longitude: site.office.lng },
+          hasMap: site.office.mapsUrl,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: `+${site.contact.whatsapp}`,
+          availableLanguage: ["Indonesian", "English", "Chinese"],
+        },
+        sameAs: sameAs.length ? sameAs : undefined,
       }}
     />
   );
 }
 
-/** Only for real upcoming/ongoing events (CLAUDE.md 6.9). */
-export async function EventJsonLd({ event, url }: { event: PublicEvent; url: string }) {
-  if (event.phase === "past") return null;
-  const locale = (await getLocale()) as AppLocale;
+/** Only for upcoming/ongoing events with confirmed dates (CLAUDE.md 6.9). */
+export async function EventJsonLd({ event, url, description }: { event: CcmEvent; url: string; description: string }) {
+  if (!event.startDate || eventPhase(event, await getToday()) === "past") return null;
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "Event",
-        name: localize(event.title_i18n, locale),
-        description: localize(event.summary_i18n, locale) || undefined,
-        startDate: event.start_date,
-        endDate: event.end_date,
+        name: event.title,
+        description,
+        startDate: event.startDate,
+        endDate: event.endDate ?? event.startDate,
         eventStatus: "https://schema.org/EventScheduled",
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         url,
-        image: event.cover ? [event.cover.url] : undefined,
-        location: {
-          "@type": "Place",
-          name: event.venue_name ?? undefined,
-          address: event.venue_address ?? localize(event.city?.name_i18n, locale),
-        },
-        organizer: { "@type": "Organization", name: "Creative Concept Management", url: publicEnv.siteUrl },
+        location: { "@type": "Place", name: event.venue, address: event.venue },
+        organizer: { "@id": `${publicEnv.siteUrl}/#organization` },
       }}
     />
   );
