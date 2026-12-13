@@ -177,10 +177,22 @@
     "title": "From the first chat",
     "accent": "to lights out.",
     "steps": {
-      "1": { "title": "Chat & brief", "body": "We listen to your goals, audience and budget, and give you honest direction." },
-      "2": { "title": "Concept & venue", "body": "We shape the concept, choose and secure the mall or venue, and set the schedule." },
-      "3": { "title": "Design & production", "body": "Floor plan, booths, visuals and vendors, prepared until everything is ready to install." },
-      "4": { "title": "Show day & report", "body": "Our crew is on site from load-in to teardown, and you receive the photos and a recap." }
+      "1": {
+        "title": "Chat & brief",
+        "body": "We listen to your goals, audience and budget, and give you honest direction."
+      },
+      "2": {
+        "title": "Concept & venue",
+        "body": "We shape the concept, choose and secure the mall or venue, and set the schedule."
+      },
+      "3": {
+        "title": "Design & production",
+        "body": "Floor plan, booths, visuals and vendors, prepared until everything is ready to install."
+      },
+      "4": {
+        "title": "Show day & report",
+        "body": "Our crew is on site from load-in to teardown, and you receive the photos and a recap."
+      }
     }
   },
   "Why": {
@@ -188,10 +200,22 @@
     "title": "Why brands",
     "accent": "come back.",
     "items": {
-      "1": { "title": "We know the malls", "body": "Direct relationships with mall management in four cities mean faster permits and better slots." },
-      "2": { "title": "One team, start to finish", "body": "No finger-pointing between vendors: concept, booth and rundown in one pair of hands." },
-      "3": { "title": "Proven again and again", "body": "We have run Centre Point Education Expo every year since 2023, and booth clients follow us from city to city." },
-      "4": { "title": "Ready for bigger shows", "body": "From Medan we are moving into Jakarta for larger expos and activations." }
+      "1": {
+        "title": "We know the malls",
+        "body": "Direct relationships with mall management in four cities mean faster permits and better slots."
+      },
+      "2": {
+        "title": "One team, start to finish",
+        "body": "No finger-pointing between vendors: concept, booth and rundown in one pair of hands."
+      },
+      "3": {
+        "title": "Proven again and again",
+        "body": "We have run Centre Point Education Expo every year since 2023, and booth clients follow us from city to city."
+      },
+      "4": {
+        "title": "Ready for bigger shows",
+        "body": "From Medan we are moving into Jakarta for larger expos and activations."
+      }
     }
   },
   "Cities": {
@@ -327,9 +351,18 @@
     },
     "valuesTitle": "What we stand for",
     "values": {
-      "1": { "title": "Organized", "body": "Every event has a rundown, a person in charge and a backup plan." },
-      "2": { "title": "Bold", "body": "Concepts that make people stop walking and look." },
-      "3": { "title": "Honest", "body": "Realistic budgets and timelines from day one." }
+      "1": {
+        "title": "Organized",
+        "body": "Every event has a rundown, a person in charge and a backup plan."
+      },
+      "2": {
+        "title": "Bold",
+        "body": "Concepts that make people stop walking and look."
+      },
+      "3": {
+        "title": "Honest",
+        "body": "Realistic budgets and timelines from day one."
+      }
     },
     "timelineTitle": "Our journey",
     "timeline": {
@@ -391,15 +424,106 @@
     "title": "Privacy Policy",
     "draft": "Draft. This text must be reviewed by a qualified person before launch.",
     "sections": {
-      "1": { "title": "What we collect", "body": "When you register for a booth we receive your name, brand or company, WhatsApp number and, if provided: email, business category, booth code and message." },
-      "2": { "title": "How we use it", "body": "Your details are emailed to our team and used only to follow up on your registration. We do not store them in a website database and we do not sell them." },
-      "3": { "title": "Your rights", "body": "Under Indonesia's Personal Data Protection Law (UU No. 27 of 2022) you can ask to access, correct or delete your data by contacting us." },
-      "4": { "title": "Contact", "body": "Privacy questions can be sent to the email address on our Contact page." }
+      "1": {
+        "title": "What we collect",
+        "body": "When you register for a booth we receive your name, brand or company, WhatsApp number and, if provided: email, business category, booth code and message."
+      },
+      "2": {
+        "title": "How we use it",
+        "body": "Your details are emailed to our team and used only to follow up on your registration. We do not store them in a website database and we do not sell them."
+      },
+      "3": {
+        "title": "Your rights",
+        "body": "Under Indonesia's Personal Data Protection Law (UU No. 27 of 2022) you can ask to access, correct or delete your data by contacting us."
+      },
+      "4": {
+        "title": "Contact",
+        "body": "Privacy questions can be sent to the email address on our Contact page."
+      }
     }
   },
   "NotFound": {
     "title": "This page is not in the rundown.",
     "body": "The link may have changed. Head back home or browse our events.",
     "home": "Back to home"
+  },
+  "Finale": {
+    "eyebrow": "Ready when you are",
+    "title": "Your next event,",
+    "accent": "built together.",
+    "cta": "Plan an Event"
+  },
+  "BrandIntro": {
+    "loading": "Loading",
+    "scroll": "Scroll",
+    "showreel": "Teaser",
+    "cards": {
+      "1": {
+        "top": "What if your",
+        "big": "event",
+        "bottom": "became the talk of the town?"
+      },
+      "2": {
+        "top": "booths that",
+        "big": "STOP PEOPLE.",
+        "bottom": "in any mall."
+      },
+      "3": {
+        "top": "Expos, mall booths,",
+        "big": "brand activations",
+        "bottom": "one team from start to finish"
+      },
+      "4": {
+        "top": "Medan · Batam",
+        "big": "Jakarta",
+        "bottom": "· Tangerang, and the next city"
+      }
+    },
+    "stops": {
+      "1": {
+        "top": "From an empty floor plan",
+        "big": "to a full expo.",
+        "label": "Centre Point Education Expo",
+        "tag": "Expo"
+      },
+      "2": {
+        "top": "Mall booths",
+        "big": "people stop at.",
+        "label": "Mall booths",
+        "tag": "Medan · Batam · Jakarta"
+      },
+      "3": {
+        "top": "Concept, build,",
+        "big": "and the big day.",
+        "label": "Brand activations",
+        "tag": "Concept · Production"
+      }
+    },
+    "skip": "Skip",
+    "ring": [
+      "Expos",
+      "Booths",
+      "Malls",
+      "Venues",
+      "Rundown",
+      "Stage",
+      "Talent",
+      "Private",
+      "Corporate",
+      "Activations"
+    ],
+    "what": {
+      "title": "What we do",
+      "note": "Medan, Batam, Jakarta, Tangerang and the next city. From the first call to the last booth taken down.",
+      "open": "See all services",
+      "words": {
+        "expo": "EXPO",
+        "booth": "BOOTH",
+        "venue": "VENUE",
+        "rundown": "SHOW",
+        "private": "HOST",
+        "b2b": "MEET"
+      }
+    }
   }
 }

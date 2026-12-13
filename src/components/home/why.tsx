@@ -16,7 +16,7 @@ export async function Why() {
   const t = await getTranslations("Why");
   return (
     <StackCards count={KEYS.length}>
-      <section aria-labelledby="why-title" className="mx-auto w-full max-w-6xl px-6 py-24">
+      <section aria-labelledby="why-title" className="mx-auto w-full max-w-[90rem] px-6 py-24">
         <SectionHeading id="why-title" eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} />
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {KEYS.map((k, i) => (

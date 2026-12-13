@@ -177,10 +177,22 @@
     "title": "Dari obrolan pertama",
     "accent": "sampai lampu dimatikan.",
     "steps": {
-      "1": { "title": "Ngobrol & brief", "body": "Kami dengar tujuan, target pengunjung, dan anggaran Anda, lalu memberi arah yang jujur." },
-      "2": { "title": "Konsep & venue", "body": "Konsep acara, pilihan mal atau venue, dan jadwal kami susun dan amankan." },
-      "3": { "title": "Desain & produksi", "body": "Denah, booth, materi visual, dan vendor kami siapkan sampai siap pasang." },
-      "4": { "title": "Hari H & laporan", "body": "Tim kami di lapangan dari loading sampai bongkar, lalu Anda menerima foto dan rangkuman acara." }
+      "1": {
+        "title": "Ngobrol & brief",
+        "body": "Kami dengar tujuan, target pengunjung, dan anggaran Anda, lalu memberi arah yang jujur."
+      },
+      "2": {
+        "title": "Konsep & venue",
+        "body": "Konsep acara, pilihan mal atau venue, dan jadwal kami susun dan amankan."
+      },
+      "3": {
+        "title": "Desain & produksi",
+        "body": "Denah, booth, materi visual, dan vendor kami siapkan sampai siap pasang."
+      },
+      "4": {
+        "title": "Hari H & laporan",
+        "body": "Tim kami di lapangan dari loading sampai bongkar, lalu Anda menerima foto dan rangkuman acara."
+      }
     }
   },
   "Why": {
@@ -188,10 +200,22 @@
     "title": "Kenapa brand",
     "accent": "kembali lagi.",
     "items": {
-      "1": { "title": "Kami kenal mal-nya", "body": "Hubungan langsung dengan pengelola mal di empat kota mempercepat izin dan slot terbaik." },
-      "2": { "title": "Satu tim dari awal sampai akhir", "body": "Tidak ada lempar tanggung jawab antar vendor: konsep, booth, dan rundown di satu tangan." },
-      "3": { "title": "Teruji berulang kali", "body": "Centre Point Education Expo kami gelar tiap tahun sejak 2023, dan klien booth kembali dari kota ke kota." },
-      "4": { "title": "Siap untuk acara besar", "body": "Dari Medan kami bergerak ke Jakarta untuk pameran dan aktivasi berskala lebih besar." }
+      "1": {
+        "title": "Kami kenal mal-nya",
+        "body": "Hubungan langsung dengan pengelola mal di empat kota mempercepat izin dan slot terbaik."
+      },
+      "2": {
+        "title": "Satu tim dari awal sampai akhir",
+        "body": "Tidak ada lempar tanggung jawab antar vendor: konsep, booth, dan rundown di satu tangan."
+      },
+      "3": {
+        "title": "Teruji berulang kali",
+        "body": "Centre Point Education Expo kami gelar tiap tahun sejak 2023, dan klien booth kembali dari kota ke kota."
+      },
+      "4": {
+        "title": "Siap untuk acara besar",
+        "body": "Dari Medan kami bergerak ke Jakarta untuk pameran dan aktivasi berskala lebih besar."
+      }
     }
   },
   "Cities": {
@@ -327,9 +351,18 @@
     },
     "valuesTitle": "Yang kami pegang",
     "values": {
-      "1": { "title": "Rapi", "body": "Setiap acara punya rundown, PIC, dan rencana cadangan." },
-      "2": { "title": "Berani", "body": "Konsep yang membuat orang berhenti berjalan dan melihat." },
-      "3": { "title": "Jujur", "body": "Anggaran dan jadwal yang realistis sejak awal." }
+      "1": {
+        "title": "Rapi",
+        "body": "Setiap acara punya rundown, PIC, dan rencana cadangan."
+      },
+      "2": {
+        "title": "Berani",
+        "body": "Konsep yang membuat orang berhenti berjalan dan melihat."
+      },
+      "3": {
+        "title": "Jujur",
+        "body": "Anggaran dan jadwal yang realistis sejak awal."
+      }
     },
     "timelineTitle": "Perjalanan kami",
     "timeline": {
@@ -391,15 +424,106 @@
     "title": "Kebijakan Privasi",
     "draft": "Draf. Teks ini harus ditinjau oleh pihak yang berkompeten sebelum situs diluncurkan.",
     "sections": {
-      "1": { "title": "Data yang kami kumpulkan", "body": "Saat Anda mendaftar booth, kami menerima nama, brand atau perusahaan, nomor WhatsApp, dan jika diisi: email, kategori usaha, kode booth, dan pesan." },
-      "2": { "title": "Cara kami memakainya", "body": "Data dikirim ke email tim kami dan hanya dipakai untuk menindaklanjuti pendaftaran Anda. Kami tidak menyimpannya di database situs dan tidak menjualnya." },
-      "3": { "title": "Hak Anda", "body": "Sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda dapat meminta akses, koreksi, atau penghapusan data Anda dengan menghubungi kami." },
-      "4": { "title": "Kontak", "body": "Pertanyaan tentang privasi dapat dikirim ke email kami yang tercantum di halaman Kontak." }
+      "1": {
+        "title": "Data yang kami kumpulkan",
+        "body": "Saat Anda mendaftar booth, kami menerima nama, brand atau perusahaan, nomor WhatsApp, dan jika diisi: email, kategori usaha, kode booth, dan pesan."
+      },
+      "2": {
+        "title": "Cara kami memakainya",
+        "body": "Data dikirim ke email tim kami dan hanya dipakai untuk menindaklanjuti pendaftaran Anda. Kami tidak menyimpannya di database situs dan tidak menjualnya."
+      },
+      "3": {
+        "title": "Hak Anda",
+        "body": "Sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda dapat meminta akses, koreksi, atau penghapusan data Anda dengan menghubungi kami."
+      },
+      "4": {
+        "title": "Kontak",
+        "body": "Pertanyaan tentang privasi dapat dikirim ke email kami yang tercantum di halaman Kontak."
+      }
     }
   },
   "NotFound": {
     "title": "Halaman ini tidak ada di rundown.",
     "body": "Mungkin tautannya sudah berubah. Kembali ke beranda atau lihat acara kami.",
     "home": "Ke beranda"
+  },
+  "Finale": {
+    "eyebrow": "Siap mulai?",
+    "title": "Event berikutnya,",
+    "accent": "kita wujudkan bersama.",
+    "cta": "Konsultasi Acara"
+  },
+  "BrandIntro": {
+    "loading": "Memuat",
+    "scroll": "Gulir",
+    "showreel": "Teaser",
+    "cards": {
+      "1": {
+        "top": "Bagaimana jika",
+        "big": "event Anda",
+        "bottom": "jadi buah bibir?"
+      },
+      "2": {
+        "top": "booth yang",
+        "big": "MEMIKAT.",
+        "bottom": "di mall mana pun."
+      },
+      "3": {
+        "top": "Expo, booth mall,",
+        "big": "aktivasi brand",
+        "bottom": "satu tim dari awal sampai akhir"
+      },
+      "4": {
+        "top": "Medan · Batam",
+        "big": "Jakarta",
+        "bottom": "· Tangerang, dan kota berikutnya"
+      }
+    },
+    "stops": {
+      "1": {
+        "top": "Dari denah kosong",
+        "big": "jadi expo penuh.",
+        "label": "Centre Point Education Expo",
+        "tag": "Expo"
+      },
+      "2": {
+        "top": "Booth mall",
+        "big": "yang bikin berhenti.",
+        "label": "Booth mall",
+        "tag": "Medan · Batam · Jakarta"
+      },
+      "3": {
+        "top": "Konsep, produksi,",
+        "big": "sampai hari H.",
+        "label": "Aktivasi brand",
+        "tag": "Konsep · Produksi"
+      }
+    },
+    "skip": "Lewati",
+    "ring": [
+      "Expo",
+      "Booth",
+      "Mal",
+      "Venue",
+      "Rundown",
+      "Panggung",
+      "Talent",
+      "Privat",
+      "Korporat",
+      "Aktivasi"
+    ],
+    "what": {
+      "title": "Yang kami kerjakan",
+      "note": "Medan, Batam, Jakarta, Tangerang, dan kota berikutnya. Dari telepon pertama sampai booth terakhir dibongkar.",
+      "open": "Lihat semua layanan",
+      "words": {
+        "expo": "EXPO",
+        "booth": "BOOTH",
+        "venue": "VENUE",
+        "rundown": "SHOW",
+        "private": "PRIVAT",
+        "b2b": "B2B"
+      }
+    }
   }
 }

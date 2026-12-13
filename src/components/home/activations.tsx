@@ -19,7 +19,7 @@ export async function Activations() {
 
   return (
     <section aria-labelledby="activations-title" className="theme-blue band-blue py-24">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-[90rem] px-6">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <SectionHeading id="activations-title" eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} />
           <p data-reveal="up" className="max-w-sm text-muted">
@@ -43,7 +43,7 @@ export async function Activations() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-[90rem] px-6">
         <ul className="mt-10 divide-y divide-border">
           {booths.slice(0, SHOWN).map((e, i) => (
             <li key={e.slug} data-reveal="up" style={{ ["--reveal-delay" as string]: `${(i % 4) * 60}ms` }}>

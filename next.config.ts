@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       : [],
   },
   partialPrefetching: true,
+  // Hide the dev-only "Rendering…" badge.
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

@@ -30,7 +30,7 @@ export async function Hero() {
       <HeroCanvas />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-canvas" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 pb-16 pt-32 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-24">
+      <div className="relative mx-auto grid w-full max-w-[90rem] gap-12 px-6 pb-16 pt-32 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-24">
         <div>
           <p data-reveal="up" className="glass inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-4 py-2 text-xs font-semibold text-text-strong">
             <span className="flex items-center gap-1.5 text-accent">
@@ -43,7 +43,7 @@ export async function Hero() {
             <span className="text-muted">{dates}</span>
           </p>
 
-          <h1 id="hero-title" data-reveal="lines" className="display mt-7 text-[clamp(3rem,9vw,7.5rem)] text-text-strong">
+          <h2 id="hero-title" data-reveal="lines" className="display mt-7 text-[clamp(3rem,9vw,7.5rem)] text-text-strong">
             {name.split(" ").reduce<string[][]>((lines, word, i) => {
               // Two lines: "Centre Point" / "Education Expo".
               (lines[i < 2 ? 0 : 1] ??= []).push(word);
@@ -58,7 +58,7 @@ export async function Hero() {
                 {edition}
               </span>
             </span>
-          </h1>
+          </h2>
 
           <p data-reveal="up" style={{ ["--reveal-delay" as string]: "250ms" }} className="mt-6 max-w-xl text-base leading-relaxed text-text sm:text-lg">
             {t("lead")}

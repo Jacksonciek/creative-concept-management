@@ -12,3 +12,4 @@ export function LogoMark({ className, priority, tone = "dark" }: { className?: s
 export function LogoFull({ className }: { className?: string }) {
   return <Image src={full} alt="Creative Concept Management" className={className} sizes="240px" />;
 }
+

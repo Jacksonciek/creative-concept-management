@@ -13,6 +13,7 @@ import { LiquidGlassDefs } from "@/components/site/liquid-glass-defs";
 import { LogoMark } from "@/components/site/logo";
 import { Splash } from "@/components/motion/splash";
 import { MOTION_BOOT_SCRIPT, SPLASH_BOOT_SCRIPT } from "@/components/motion/boot";
+import { BackgroundLines } from "@/components/motion/background-lines";
 import { PageTransition } from "@/components/motion/page-transition";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { OrganizationJsonLd } from "@/components/seo/json-ld";
@@ -69,8 +70,9 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {t("skipToContent")}
           </a>
           <LiquidGlassDefs />
+          <BackgroundLines />
           <Splash logo={<LogoMark tone="light" className="h-auto w-28" priority />} />
-          <SiteHeader logo={<LogoMark className="h-7 w-auto sm:h-8" priority />} />
+          <SiteHeader logo={<LogoMark className="h-8 w-auto sm:h-9" priority />} />
           <main id="main" className="flex-1">
             {children}
           </main>

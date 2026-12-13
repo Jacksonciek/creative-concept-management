@@ -24,7 +24,7 @@ export async function Statement() {
   ];
 
   return (
-    <section aria-label={n("title")} className="relative mx-auto max-w-6xl px-6 py-28 sm:py-40">
+    <section aria-label={n("title")} className="relative mx-auto max-w-[90rem] px-6 py-28 sm:py-40">
       <ScrollWords text={t("text")} lang={locale} className="display max-w-5xl text-[clamp(1.9rem,4.4vw,3.6rem)] !font-bold !leading-[1.12] text-text-strong" />
 
       <div className="mt-28 grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:items-end">

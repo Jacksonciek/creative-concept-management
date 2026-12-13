@@ -11,7 +11,7 @@ export async function Flagship() {
   const top = events.filter((e) => e.highlight && !e.featured).sort(compareNewestFirst).slice(0, 6);
 
   return (
-    <section aria-labelledby="flagship-title" className="mx-auto max-w-6xl px-6 py-24">
+    <section aria-labelledby="flagship-title" className="mx-auto max-w-[90rem] px-6 py-24">
       <div className="flex flex-wrap items-end justify-between gap-8">
         <SectionHeading id="flagship-title" eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} />
         <p data-reveal="up" className="max-w-sm text-muted">

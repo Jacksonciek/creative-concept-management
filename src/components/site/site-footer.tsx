@@ -13,7 +13,7 @@ export async function SiteFooter() {
   return (
     <footer className="theme-dark relative mt-32 overflow-hidden rounded-t-[2.5rem] bg-[linear-gradient(160deg,#020c13_0%,#06245a_55%,#0a4fd6_120%)]">
       <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(1_162_255/0.35),transparent)]" />
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="relative mx-auto grid max-w-[90rem] gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <LogoFull className="h-auto w-36" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">{t("tagline")}</p>
@@ -73,7 +73,7 @@ export async function SiteFooter() {
           </a>
         </div>
       </div>
-      <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-6 text-xs text-muted">
+      <div className="relative mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-4 border-t border-border px-6 py-6 text-xs text-muted">
         <FooterYear label={t.raw("rights") as string} />
         <Link href="/privacy" className="hover:text-text">
           {t("privacy")}

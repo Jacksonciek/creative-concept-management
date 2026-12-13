@@ -36,7 +36,9 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
     const onScroll = () => {
       const y = window.scrollY;
       if (Math.abs(y - last) < 6) return;
-      setHidden(y > last && y > 140);
+      // Home: stay in place until a while after the brand logo has docked (brand-intro.tsx).
+      const hold = Number(document.documentElement.dataset.navHold ?? 0);
+      setHidden(y > last && y > Math.max(140, window.innerHeight, hold));
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -90,12 +92,8 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
           aria-label={t("primary")}
           className="glass glass-lens flex h-14 items-center gap-2 rounded-full pl-3 pr-2 sm:h-[60px] sm:pl-4"
         >
-          <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2" aria-label={t("home")}>
+          <Link href="/" className="nav-logo flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2" aria-label={t("home")}>
             {logo}
-            <span className="hidden text-[0.8rem] font-bold uppercase leading-tight tracking-wide text-text-strong lg:block">
-              Creative Concept
-              <span className="block text-[0.62rem] font-medium tracking-[0.28em] text-muted">Management</span>
-            </span>
           </Link>
 
           <div className="mx-auto hidden items-center gap-1 md:flex">

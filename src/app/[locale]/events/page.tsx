@@ -50,7 +50,7 @@ export default async function EventsPage() {
     <>
       <PageHero eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} lead={t("lead")} />
       {upcoming.length > 0 && (
-        <section aria-labelledby="upcoming-title" className="mx-auto max-w-6xl px-6 pb-16">
+        <section aria-labelledby="upcoming-title" className="mx-auto max-w-[90rem] px-6 pb-16">
           <h2 id="upcoming-title" className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
             {t("upcoming")}
           </h2>
@@ -61,7 +61,7 @@ export default async function EventsPage() {
           </div>
         </section>
       )}
-      <section className="mx-auto max-w-6xl px-6 pb-8">
+      <section className="mx-auto max-w-[90rem] px-6 pb-8">
         <Suspense>
           <EventsBrowser rows={rows} cities={cities.map((c) => ({ key: c, label: city(c) }))} />
         </Suspense>

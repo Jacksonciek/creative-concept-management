@@ -8,7 +8,7 @@ const STEPS = ["1", "2", "3", "4"] as const;
 export async function Process() {
   const t = await getTranslations("Process");
   return (
-    <section aria-labelledby="process-title" className="wash mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-[1fr_1.3fr]">
+    <section aria-labelledby="process-title" className="wash mx-auto grid max-w-[90rem] gap-12 px-6 py-24 lg:grid-cols-[1fr_1.3fr]">
       <div className="lg:sticky lg:top-32 lg:self-start">
         <SectionHeading id="process-title" eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} />
       </div>

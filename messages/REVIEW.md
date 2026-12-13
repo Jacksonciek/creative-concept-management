@@ -15,3 +15,5 @@ Facts in the copy that the EO should confirm:
 - `Process.steps`, `Services.items`, `AboutPage.values`: proposed by Claude, not the EO's own process yet (CLAUDE.md 9.19).
 - `Intro.tagline.*`: proposed taglines (CLAUDE.md 9.22).
 - Privacy policy and consent wording (9.5): needs review by a qualified person in all three languages.
+- `Finale.*`: home closing CTA copy, proposed by Claude.
+- `BrandIntro.*`: home intro teaser copy (showreel slides `cards.*`, corridor cards `stops.*`), loader ring labels `ring`, the "What we do" screen (`what.*`, including the big poster words `what.words.*`) and labels, proposed by Claude. `stops.2.tag` names three of the booth cities; confirm.

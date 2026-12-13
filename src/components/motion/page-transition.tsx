@@ -21,9 +21,9 @@ const TAGLINE_KEYS = ["events", "services", "about", "contact", "privacy"] as co
 type TaglineKey = (typeof TAGLINE_KEYS)[number] | "home";
 type Stage = "dim" | "rise" | "lift" | null;
 
-const DIM_MS = 420;
-const RISE_MS = 620;
-const LIFT_MS = 700;
+const DIM_MS = 180;
+const RISE_MS = 320;
+const LIFT_MS = 420;
 const MAX_WAIT_MS = 4000;
 
 function taglineKeyFor(pathname: string): TaglineKey {

@@ -15,7 +15,7 @@ export async function MasonryGallery({ media, title }: { media: EventMedia[]; ti
   const empty = media.length === 0;
 
   return (
-    <section aria-labelledby="gallery-title" className="mx-auto max-w-6xl px-6 py-20">
+    <section aria-labelledby="gallery-title" className="mx-auto max-w-[90rem] px-6 py-20">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading id="gallery-title" title={t("title")} accent={t("accent")} />
         <p data-reveal="up" className="max-w-sm text-sm text-muted">

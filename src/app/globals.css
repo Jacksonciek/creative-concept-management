@@ -320,7 +320,8 @@ body {
     radial-gradient(55% 65% at 80% 28%, rgb(0 92 255 / 0.38), transparent 70%),
     radial-gradient(45% 55% at 18% 88%, rgb(1 162 255 / 0.24), transparent 70%),
     radial-gradient(40% 45% at 95% 95%, rgb(0 224 255 / 0.26), transparent 70%),
-    linear-gradient(180deg, #f1f7ff 0%, #ffffff 100%);
+    /* Translucent base so the background strands (bg-lines) show through. */
+    linear-gradient(180deg, rgb(241 247 255 / 0.55) 0%, transparent 100%);
 }
 .hero-canvas {
   opacity: 0;
@@ -506,7 +507,7 @@ html[data-splash="on"] body {
 .intro-dim {
   background: rgb(0 46 150 / 0.72);
   opacity: 0;
-  transition: opacity 0.45s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out);
 }
 .intro-root[data-stage="dim"] .intro-dim,
 .intro-root[data-stage="rise"] .intro-dim,
@@ -518,7 +519,7 @@ html[data-splash="on"] body {
     radial-gradient(90% 55% at 50% 100%, #01a2ff 0%, #005cff 45%, transparent 80%),
     linear-gradient(0deg, #0a5fe8 0%, #0a5fe8 45%, transparent 100%);
   transform: translateY(100%);
-  transition: transform 0.8s var(--ease-in-out);
+  transition: transform 0.38s var(--ease-in-out);
 }
 .intro-root[data-stage="dim"] .intro-glow {
   transform: translateY(62%);
@@ -528,14 +529,14 @@ html[data-splash="on"] body {
 }
 .intro-root[data-stage="lift"] .intro-glow {
   transform: translateY(-140%) scaleY(1.4);
-  transition-duration: 0.7s;
+  transition-duration: 0.42s;
 }
 .intro-tagline {
   opacity: 0;
   transform: translateY(8px);
   transition:
-    opacity 0.35s,
-    transform 0.5s var(--ease-out);
+    opacity 0.2s,
+    transform 0.3s var(--ease-out);
 }
 .intro-root[data-stage="dim"] .intro-tagline,
 .intro-root[data-stage="rise"] .intro-tagline {
@@ -548,7 +549,7 @@ html[data-splash="on"] body {
   opacity: 0;
 }
 .intro-arrive[data-on] {
-  animation: intro-arrive 1.4s ease-out forwards;
+  animation: intro-arrive 0.8s ease-out forwards;
 }
 @keyframes intro-arrive {
   0% {
@@ -564,4 +565,179 @@ html[data-splash="on"] body {
   .splash-logo {
     animation: none;
   }
+}
+
+/* Background light strands (components/motion/background-lines.tsx). --p = page scroll 0..1. */
+.bg-lines {
+  --p: 0;
+  opacity: 0.55;
+}
+.bg-lines-svg {
+  transform: translate(-50%, -50%) translate(calc(var(--p) * -28vw), calc(var(--p) * 18vh)) rotate(calc(var(--p) * -24deg))
+    scale(calc(1 + var(--p) * 0.35));
+  will-change: transform;
+}
+.bg-line {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bg-line-sway 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+@keyframes bg-line-sway {
+  from {
+    transform: translateY(-6px) scaleY(0.97);
+  }
+  to {
+    transform: translateY(8px) scaleY(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-line {
+    animation: none;
+  }
+}
+
+/* Home closing CTA: the blue block grows with scroll (--g from ScrollGrow). */
+.finale-block {
+  --g: 1;
+  transform: scale(calc(0.55 + var(--g) * 0.45));
+  border-radius: calc(4rem - var(--g) * 1.5rem);
+}
+.finale-block > * {
+  opacity: clamp(0, calc((var(--g) - 0.6) * 3), 1);
+  transform: translateY(calc((1 - var(--g)) * 40px));
+}
+
+/* Home brand intro (components/home/brand-intro.tsx). */
+/* Scroll track: one screen of stage plus 5.3 screens of scroll (TOTAL in brand-intro.tsx). */
+.brand-track {
+  height: calc(max(100svh, 40rem) * 6.3);
+}
+.brand-track[data-still] {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-track {
+    height: auto;
+  }
+}
+.brand-steps span {
+  background: rgb(255 255 255 / 0.22);
+  transition: background-color 0.3s ease-out;
+}
+/* The active step is blue, like the corridor light (owner 2026-12-14). */
+.brand-steps span[data-on] {
+  background: var(--color-accent-bright);
+}
+.brand-steps,
+.brand-hint {
+  opacity: clamp(0, calc(1 - var(--k, 0) * 8), 1);
+}
+.brand-track[data-still] .brand-steps,
+.brand-track[data-still] .brand-hint {
+  display: none;
+}
+/* Loader (once per session, before first paint via the boot script). */
+html[data-intro="on"] [data-intro-overlay] {
+  display: flex;
+}
+html[data-intro="on"] body {
+  overflow: hidden;
+}
+html[data-intro="on"] .site-nav {
+  opacity: 0;
+  pointer-events: none;
+}
+[data-intro-overlay] {
+  transition: opacity 0.5s ease-out;
+}
+[data-intro-overlay][data-done] {
+  opacity: 0;
+  pointer-events: none;
+}
+.brand-logo {
+  opacity: 0;
+  will-change: transform;
+}
+/* The name part of the stacked logo; the mark is drawn by its own images on top. */
+.brand-name {
+  clip-path: inset(79% 0 0 0);
+}
+/* "What we do" (frames intro/049-065): the card takes over from the particles as they settle
+   (--k from 0.88), the list comes in once they have landed. */
+.brand-what {
+  pointer-events: none;
+}
+.brand-what[data-on] {
+  pointer-events: auto;
+}
+.brand-what-card {
+  opacity: clamp(0, calc((var(--k, 0) - 0.88) * 8.4), 1);
+}
+.brand-what-list > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s var(--ease-out);
+}
+.brand-what[data-on] .brand-what-list > * {
+  opacity: 1;
+  transform: none;
+}
+.brand-what[data-on] .brand-what-list > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+.brand-what[data-on] .brand-what-list > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+.brand-what-body {
+  animation: brand-what-in 0.45s var(--ease-out);
+}
+@keyframes brand-what-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-what-body {
+    animation: none;
+  }
+}
+html[data-brand-logo]:not([data-brand-docked]) .nav-logo {
+  opacity: 0;
+}
+/* Home intro: the navbar is transparent dark glass over the corridor (owner 2026-12-14), with
+   light text and a white mark; it turns back to the light glass once the intro has passed. */
+html[data-nav-dark] .site-nav {
+  color-scheme: dark;
+  --color-text: #eaeaea;
+  --color-text-strong: #f7f9f2;
+  --color-muted: #b9c6d4;
+  --color-border: rgb(255 255 255 / 0.14);
+  color: var(--color-text);
+}
+html[data-nav-dark] .site-nav .glass {
+  background: rgb(10 16 26 / 0.62);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 18px 40px -16px rgb(0 0 0 / 0.55);
+}
+html[data-nav-dark] .site-nav nav.glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+}
+html[data-nav-dark] .site-nav .glass::before {
+  opacity: 0.45;
+}
+html[data-nav-dark] .site-nav .nav-logo img {
+  filter: brightness(0) invert(1);
+}
+.site-nav .glass,
+.site-nav .nav-logo img {
+  transition:
+    background 0.4s,
+    box-shadow 0.4s,
+    filter 0.4s;
 }

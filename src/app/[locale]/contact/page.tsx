@@ -22,7 +22,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} lead={t("lead")} />
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-[90rem] px-6 pb-24">
         <ul className="grid gap-5 md:grid-cols-3">
           {cards.map((c, i) => (
             <li key={c.title} data-reveal="up" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>

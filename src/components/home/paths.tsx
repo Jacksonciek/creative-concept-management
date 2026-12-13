@@ -14,7 +14,7 @@ export async function Paths() {
   ] as const;
 
   return (
-    <section aria-labelledby="paths-title" className="mx-auto max-w-6xl px-6 py-24">
+    <section aria-labelledby="paths-title" className="mx-auto max-w-[90rem] px-6 py-24">
       <SectionHeading id="paths-title" title={t("title")} accent={t("accent")} />
       <ul className="mt-14 grid gap-5 lg:grid-cols-3">
         {paths.map((p, i) => (

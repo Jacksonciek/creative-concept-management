@@ -20,7 +20,7 @@ export default async function AboutPage() {
     <>
       <PageHero eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} lead={t("lead")} />
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      <section className="mx-auto max-w-[90rem] px-6 py-16">
         <div className="grid gap-8 md:grid-cols-3">
           {STORY.map((k, i) => (
             <p key={k} data-reveal="up" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="text-lg leading-relaxed text-text">
@@ -32,7 +32,7 @@ export default async function AboutPage() {
 
       <Statement />
 
-      <section aria-labelledby="values-title" className="mx-auto max-w-6xl px-6 py-20">
+      <section aria-labelledby="values-title" className="mx-auto max-w-[90rem] px-6 py-20">
         <h2 id="values-title" data-reveal="up" className="display text-4xl text-text-strong sm:text-5xl">
           {t("valuesTitle")}
         </h2>

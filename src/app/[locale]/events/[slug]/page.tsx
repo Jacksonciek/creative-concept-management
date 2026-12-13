@@ -96,7 +96,7 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
       <header className="relative overflow-hidden pb-14 pt-36 sm:pt-44">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(60%_60%_at_50%_0%,rgb(0_92_255/0.35),transparent_70%)]" />
         <div aria-hidden className="grain absolute inset-0" />
-        <div className="relative mx-auto max-w-6xl px-6">
+        <div className="relative mx-auto max-w-[90rem] px-6">
           <Link href="/events" className="text-sm text-muted transition-colors hover:text-text-strong">
             ← {t("back")}
           </Link>
@@ -131,7 +131,7 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
         </div>
       </header>
 
-      <section aria-labelledby="about-heading" className="mx-auto max-w-6xl px-6 py-16">
+      <section aria-labelledby="about-heading" className="mx-auto max-w-[90rem] px-6 py-16">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
           <h2 id="about-heading" data-reveal="up" className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             {t("about")}
@@ -147,7 +147,7 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
       <MasonryGallery media={media} title={event.title} />
 
       {plan && (
-        <section id="booking" aria-labelledby="booking-heading" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-20">
+        <section id="booking" aria-labelledby="booking-heading" className="scroll-mt-28 mx-auto max-w-[90rem] px-6 py-20">
           <SectionHeading id="booking-heading" eyebrow={booking("eyebrow")} title={booking("title")} accent={booking("accent")} />
           <p data-reveal="up" className="mb-10 mt-6 max-w-2xl text-lg text-muted">
             {booking("lead")}
@@ -157,7 +157,7 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="mx-auto max-w-6xl px-6 py-20">
+        <section aria-labelledby="related-heading" className="mx-auto max-w-[90rem] px-6 py-20">
           <h2 id="related-heading" className="display text-3xl text-text-strong sm:text-4xl">
             {t("related")}
           </h2>
