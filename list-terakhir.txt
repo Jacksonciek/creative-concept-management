@@ -1,0 +1,91 @@
+Tolong bantu saya adjust beberapa hal terkait dengan website ini dengan beberapa poin berikut ini. Baca dan pahami baik-baik secara teliti. Jika ada yang kurang yakin, minta saya untuk approve. Jika saya yang ada suruh lihat folder, itu sebenarnya adalah video tetapi saya buatkan dalam bentuk frame per frame secara berurutan agar Anda lebih mudah untuk dipahami.
+
+Notes:
+Gua cerita dulu ya tentang EO ini. Jadi CCM ini Creative Concept Management ini adalah Event Organizer. Paling sering dibuat itu adalah acara Centre Point Education Expo 2023, Centre Point Education Expo 2024, sampai nanti upcoming pada tahun 2027. Kemudian pernah juga ada Mini Education Expo 2023, Astindo Travel Fair 2025, dan Astindo Wander Fair 2026. Selain itu, EO ini juga sebenarnya ada menjalin kerja sama gitu contohnya nih pernah handle booth dan atur rundown acara gitu. Kalau yang atur rundown acara itu pernah tuh lagi di event B2B, dan lain-lainnya. Untuk yang penyedia booth gitu dan menjalin kerja sama hingga harus contact mall untuk urus booth, set up booth, desain, dan lainnya juga EO ini yang atur. Maka dari itu, ini listnya harusnya banyak kan. Nah tapi pas muncul di Home itu ya hanya sebagian saja nanti ada bagian View Morenya. Jadi yang top acara tuh muncul di depan saja. Kita asumsi yang depan itu adalah landing page lah ya istilahnya bagian Home gitu. Atur booth ini sangat banyak jadi saya listkan dulu di mall beberapa kota di Indonesia yaitu sebagai berikut. Kalau yang bukan nama mall, berarti itu atur acara rundownnya dan sediain tempat juga. Kalau yang nama mall, berarti itu ada buat booth tanpa ada acara.
+
+Brastagi Supermarket Cemara Asri 3-9 Februari 2025
+Brastagi Supermarket Cemara Asri 9-15 December 2024
+Cambridge City Square 13-19 Januari 2025 (Estilo Lunaria Fest)
+Centre Point 19-23 Februari 2025 (Centre Point Education Expo 2025)
+Grand Opening 9 Februari 2025
+Open House 18 Februari 2025
+Private Dinner Gathering 11 Februari 2024 (Feng Shui Talk)
+Private Dinner Gathering 17 Desember 2024
+Private Dinner Gathering 20 Januari 2025
+Sun Plaza 10-16 Maret 2025
+Cambridge City Square 1-14 September 2025
+Cambridge City Square 14-20 April 2025
+Central Park 11-17 Agustus 2025
+Gandaria City 22-28 September 2025
+Gandaria City 7-13 Juli 2025
+Grand Batam Mall 4-10 Agustus 2025
+Grand Indonesia 19-24 Agustus 2025
+Lippo Mall Puri 27 Mei - 1 Juni 2025
+Open House 19 April 2025
+Puri Indah Mall 14-20 Juli 2025
+Puri Indah Mall 16-21 September 2025
+Puri Indah Mall 8-14 September 2025
+Living World Alam Sutera 3-9 Juni 2025
+Brastagi Supermarket Tiara 20-26 Oktober 2025
+Centre Point Mall Medan 29 September - 5 Oktober 2025
+Living World Alam Sutera 21-27 Oktober 2025
+Mall of Indonesia 13-19 Oktober 2025
+Cambridge City Square 1-14 September 2025
+Gandaria City 22-28 September 2025
+Puri Indah Mall 16-21 September 2025
+Puri Indah Mall 8-14 September 2025
+Jesselton Courtyard buat booth
+Bojaidu Residences buat booth
+
+1. Tolong ikuti folder "intro_every_pages" untuk setiap kalau mau masuk pages. Jadi Anda ini lihat frame per frame dan pelajari animasinya gitu. Ini referensinya saya ambil dari https://www.tibdigital.com/ dengan coba masuk ke pages contact atau projects itu ada animasinya tapi durasinya jangan dibuat lama.
+
+2. Untuk UI backgroundnya secara keseluruhan di website ini kecuali yang bagian awal yang stroller itu lebih kurang saya mau seperti pada website https://www.tibdigital.com tetapi color palletenya tetap mengikuti website https://www.expandmarketing.io.
+
+3. Di website ini gua juga mau pakai efek glassmorphism dan liquid glass seperti ios27 dan ada referensi juga dari website https://torquestudio.es dan https://awmedia.marketing untuk perihal efek glassmorphism dan liquid glass seperti ios27.
+
+4. Databasenya kayaknya digunakan untuk hanya simpan foto saja di event apa gitu, dan karena fotonya belum ada semua, tolong buatkan rounded rectanglenya aja dulu. Maka tolong rombak supabasenya.
+
+5. Untuk bagian setelah stroller yang bagian "What we do" itu saya maunya backgroundnya gradient seperti pada website https://propagande.studio tapi color palletenya tetap sesuai website https://www.expandmarketing.io. Hal ini sesuai ketika hovernya juga. Bisa juga dilihat contohnya di folder "bg".
+
+6. Pada bagian awal dari website ini, saya mau buat sama persis pada website https://skhiladze.com tanpa ikuti splash screennya. Jadi inilah yang saya anggap stroller gitu. Coba Anda lihat website https://skhiladze.com atau folder "intro". Ada beberapa poin penting untuk harus diatasi yaitu sebagai berikut.
+- Nah sebenarnya di project website saya ini kan sudah hampir mengikuti seperti website https://skhiladze.com, tetapi yang di project website saya ini terkesan kurang realistis dan kurang HD gitu. 
+- Untuk transisi yang terakhir dari rounded rectangle tengah berpindah partikel ini sudah benar, tapi di sisi kiri ya saya maunya yang ada upcoming event gitu karena yang bagian rounded rectangle kanan ini setelah dari partikel itu rencananya saya mau buat 3d booth gitu jadi orang bisa lihat boothnya nanti gua desain pakai blender tapi terakhir saja baru dirancang.
+- Pada stroller ini di sebelah sisi kiri dan kanannya terdapat rounded rectangle dan terkesan tidak realistis dan kurang dekat. Kalau yang sisi tengah ini kan terkesan lebih besar dan realistis gitu rounded rectanglenya pada website https://skhiladze.com, jadi ya saya mau ikuti sama persis juga untuk website saya. Ini tiap rounded rectanglenya ini digantung gitu dan ada di sisi kiri dan kanan, serta tengah yang utamanya.
+- Tiap rounded rectangle yang tengah saat discroll ini ada warna sinar berbeda-beda di belakangnya seperti website https://skhiladze.com dan scrolling secara UX tolong dibuat smooth seperti website https://skhiladze.com.
+- Saat mouse dihover ke rounded rectangle di sisi kiri dan kanan ada goyang-goyang dan saat yang tengah discroll juga ada wiggle begitu juga saat dihover juga. Intinya sama persis deh dengan website https://skhiladze.com.
+- Itu backgroundnya kan sinar biru putih ya, coba dibuat sesuai color pallete di website https://www.expandmarketing.io soalnya terkesan pucat.
+- Ini kan ada 4 rounded rectangle gitu kan di tengahnya, ini isinya gua mau statis saja tapi desain backgroundnya yang di dalam rounded rectangle itu coba ikuti seperti folder "bg" dengan color pallete tetap seperti website https://www.expandmarketing.io. 
+- Untuk isi di tiap 4 rounded rectangle tengah ini yang terakhir logo sudah benar, tapi yang 3 depan itu gua ibaratnya mau kayak welcome gitu terus jelasin punya masalah apa kek gitu dan solusinya apa gitu baru terakhir ya introducing itu logo CCM, coba lihat bagian Notes di atas. Dengan kata lain, ini memperkenalkan CCM sebagai EO the best gitu lah. Kata-katanya Anda rancang sendiri.
+- Saat setelah splash screen ini kan dari menjauh terus mendekat gitu, gua mau sama persis seperti website https://www.expandmarketing.io yang terkesan realistis strollernya. 
+
+7. Ini kan harus optimized SEO, jadi berdasarkan semua poin di sini itu harus terpikirkan. Dimulai dari awal ada apa saja sampai footer. Jadi ini gua pengen ngejelasin bahwa EO ini powerful lah gitu, udah banyak track recordnya. Jadi kata-kata yang ada itu lebih ke introduce CCM ini. Awal mulanya ya acara Centre point education expo 2023 itu acara pertama kali berarti bisa dibilang CCM ini est 2022. Kemudian jelasin lah dengan kata-kata Anda selayaknya kalau Anda adalah seorang EO dan ingin develop website untuk nantinya sebar reputasi, collab dengan orang, dan lain sebagainya, sehingga SEOnya nanti bekerja maksimal di bahasa Indonesia, Inggris, dan Simplified Chinese. Untuk utama tetap bahasa Inggris.
+
+8. Background yang di upcoming event dengan sisi kanannya adalah booth 3D memiliki background gradient seperti pada Poin 5. Setelah bagian ini backgroundnya saya mau warna putih gitu mau transisi warnanya seperti pada website https://www.tibdigital.com atau folder "background" transisinya gitu warnanya. Terus ya pas next nya itu ya tulisan "Since 2022 we have designed, built and run events. From the first Centre Point Education Expo in Medan to booths in the big malls of Jakarta, Batam and Tangerang. One team for concept, venue, booth and rundown, so all you have to do is show up and shine." beserta animate on scrollnya.
+
+9. Untuk yang background di upcoming event itu kan gradient gitu kan sebagaimana yang udah dijelasin. Nah ini gua maunya ada line garis datang gitu dari tengah muncul garis dan ketika scroll garisnya ini juga ikut gerak, coba lihat folder "garis" deh. Untuk fullnya coba lihat folder "ccm-background-line".
+
+10. Setelah yang text "Since 2022 we have designed, built and run events. From the first Centre Point Education Expo in Medan to booths in the big malls of Jakarta, Batam and Tangerang. One team for concept, venue, booth and rundown, so all you have to do is show up and shine." kan munculnya track record ya. Ini saya maunya dia ada firework gitu seperti pada website https://colorslagarriga.com atau yang terletak pada folder "firework". Barulah nanti ini track recordnya ditaruh setelahnya ada 4 kan dibuat horizontal tapi muncul sesuai scrolling saja seperti pada website https://freeagency.ai atau folder "track-record".
+
+11. Setelah yang track record ini kan muncul event ya, ini eventnya gua mau muncul sama seperti website https://www.thelonelypixel.co.uk atau lihat folder "event" dengan nanti akhirnya ada view more. Kiri nya teksnya disesuaikan.
+
+12. Setelah yang event itu kan muncul booth ya. Nah booth ini gua maunya seperti pada website https://www.weflash.studio atau folder "foto" jadi dia muncul animasinya seperti begitu, begitu juga di bagian View Morenya. Itu kan di folder "foto" ada animasi ke pages lain kan, nah ini animasi transisi ke pages lain tetap sesuai folder "intro_every_pages". Untuk foto-fotonya nanti muncul random tapi pas view morenya ya berurutan. Untuk foto kan belum ada jadi ya taruh rounded rectangle dulu.
+
+13. Dengan kata lain, ini backgroundnya dari upcoming event sampai footer tetap ada garis sesuai folder "garis" yang lengkapnya pada folder "ccm-background-line" dan warnanya disesuaikan saja sesuai kreativitas Anda dengan UInya pada website https://www.tibdigital.com tapi color palletenya tetep seperti website https://www.expandmarketing.io. 
+
+14. Untuk bagian "What we do One team, every part of the event." ini saya maunya seperti https://awmedia.marketing atau bisa lihat di folder "first-chat" jadi ada angkanya juga gitu.
+
+15. Untuk bagian "For clients & partners Why brands come back." ini saya maunya seperti pada website https://www.weflash.studio atau bisa lihat di folder "brands-come-back" pas scrollingnya. Jadi pas muncul beberapa begitu juga logonya berpindah dari navbar ke tengah gitu. Kemudian nanti di bawah ini ada beberapa baris logo dengan logo baris pertama ke arah kiri, baris kedua ke arah kanan, baris ketiga ke arah kiri, ini seperti pada foto logos.png yang menunjukkan semua brand yang pernah kerja sama, jadi bisa view more juga soalnya banyak brand yang kerja sama. Karena logonya belum ada taruh dalam rounded rectangle aja dulu.
+
+16. Untuk bagian "How we work From the first chat to lights out." ini saya maunya seperti pada website https://www.ad.boutique atau folder "how-we-work" jadi di bagian kiri ada animasi gitu ya Anda generate sendiri deh sesuai imajinasi dan kreativitas Anda.
+
+17. Untuk bagian "Who are you here as today?" sampai sebelum footer dihapus saja.
+
+18. Posisi "how we work" diletakkan di antara bagian "What we do One team, every part of the event." dan bagian "For clients & partners Why brands come back."
+
+19. Setelah view more brand ini semua saya maunya ada gambaran map gitu seperti pada website https://colorslagarriga.com atau seperti pada folder "map", ini mapnya saya mau sesuai dengan kantor di Medan, kemudian kan ini ada beberapa titik terus ke pusat gitu kan. Beberapa titiknya ini adalah di Centre Point Mall Medan (https://maps.app.goo.gl/kHTguDR5MTasZXyw7), Sun Plaza Medan (https://maps.app.goo.gl/CinEGwrQQETFZBqCA), dan Delipark Mall Medan (https://maps.app.goo.gl/2zFJJEaxBDHC2JHy5). Pusatnya adalah kantor CCM yaitu Edu Creative (https://maps.app.goo.gl/JAQktV7MXemDpMaQA).
+
+20. Di sisi pengunjung web nantinya bakal ada yang kalau misalnya nih lagi ada upcoming event, orang juga bisa daftar ke boothnya dan rencana mau pilih booth yang mana gitu, tentunya ada full juga nanti. Ini user yang daftar tuh bakal dialihkan selanjutnya ke WhatsApp nanti. Nanti juga ada konfirmasi tapi by email aja ke kita bahwa ada yang daftar gitu jadi gak perlu supabase. 
+
+21. Untuk bagian footer saya mau backgroundnya seperti footer.png dengan color pallete tetap mengikuti website https://www.expandmarketing.io. 
+
+22. Untuk splash screen saya ingin Anda mengikuti contoh referensi pada website https://alche.studio atau folder "splash". Ini kalau Anda mau pelajari coba sering refresh saja websitenya. Terus ini kan website Alche dengan huruf A di splash screennya. Kalau saya maunya efek seperti itu juga tapi pakai logo (CC) itu. Text di bawah juga ganti jadi loading progress bar saja, terus yang paling penting itu adalah transisi yang seperti ripple gitu tanpa warna yang ikut dari contoh referensi. Dan dengan transisi ripplenya langsung menunjukkan efek stroller dari jauh itu.
