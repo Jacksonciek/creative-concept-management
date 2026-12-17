@@ -68,7 +68,7 @@ export function EventsBrowser({ rows, cities }: { rows: EventRow[]; cities: { ke
         <div className="flex flex-wrap gap-3">
           <label className="flex items-center gap-2 text-sm">
             <span className="w-14 text-xs font-semibold uppercase tracking-[0.16em] text-muted">{t("filterCity")}</span>
-            <select value={city} onChange={(e) => set("city", e.target.value)} className="h-10 rounded-full bg-ink/[0.05] px-4 text-text-strong">
+            <select value={city} onChange={(e) => set("city", e.target.value)} className="h-10 rounded-full bg-ink/[0.05] px-4 text-base text-text-strong sm:text-sm">
               <option value="">{t("all")}</option>
               {cities.map((c) => (
                 <option key={c.key} value={c.key}>
@@ -79,7 +79,7 @@ export function EventsBrowser({ rows, cities }: { rows: EventRow[]; cities: { ke
           </label>
           <label className="flex items-center gap-2 text-sm">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{t("filterYear")}</span>
-            <select value={year} onChange={(e) => set("year", e.target.value)} className="h-10 rounded-full bg-ink/[0.05] px-4 text-text-strong">
+            <select value={year} onChange={(e) => set("year", e.target.value)} className="h-10 rounded-full bg-ink/[0.05] px-4 text-base text-text-strong sm:text-sm">
               <option value="">{t("all")}</option>
               {years.map((y) => (
                 <option key={y} value={y}>

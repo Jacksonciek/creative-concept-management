@@ -6,24 +6,37 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { locales } from "@/i18n/routing";
 
 /**
- * Page intro (owner point 1, frames intro_every_pages/001-011), in our blues:
+ * Page intro (frames intro_every_pages/001-011, ref. tibdigital.com contact/projects), in our
+ * blues and compressed to under a second (owner request of 2026-12-18):
+ *   rise    the page blurs and sinks into the dark, a one-line tagline appears, and a glow climbs
+ *           from the bottom until colour fills the screen (the new route is requested meanwhile);
+ *   fade    the colour fades back into the dark base (it does not slide away);
+ *   reveal  the dark lifts and the new page comes into focus, from blurred to sharp, with a soft
+ *           glow along the top.
+ * Frame notes:
  *   001     the page as it is;
  *   002-003 the page dims, a one-line tagline appears centred, a glow starts at the bottom;
  *   004-007 the glow rises until colour fills the screen (the route changes behind it);
  *   008     the colour lifts up and away, darker at the bottom first;
  *   009     a moment of the plain dark base;
  *   010-011 the new page appears with a soft glow along the top that fades.
- * Plays on every internal link click. Skippable (button, Escape). Under reduced motion the
- * browser navigates normally. Back/forward stay native.
+ * Plays on every internal link click, without waiting (owner point 16): the dim and the glow start
+ * on the click, the new route is requested while the glow is still rising, and the colour lifts as
+ * soon as it has covered the screen and the new page is there. Links are prefetched when the
+ * pointer comes near them. Skippable (button, Escape). Under reduced motion the browser navigates
+ * normally. Back/forward stay native.
  */
 
-const TAGLINE_KEYS = ["events", "services", "about", "contact", "privacy"] as const;
+const TAGLINE_KEYS = ["events", "booths", "partners", "services", "about", "contact", "privacy"] as const;
 type TaglineKey = (typeof TAGLINE_KEYS)[number] | "home";
-type Stage = "dim" | "rise" | "lift" | null;
+type Stage = "rise" | "fade" | "reveal" | null;
 
-const DIM_MS = 180;
-const RISE_MS = 320;
-const LIFT_MS = 420;
+/** The route is requested this long after the click, while the glow is rising. */
+const PUSH_MS = 110;
+/** Time for the glow to cover the screen (globals.css, .intro-glow). */
+const COVER_MS = 300;
+const FADE_MS = 200;
+const REVEAL_MS = 320;
 const MAX_WAIT_MS = 4000;
 
 function taglineKeyFor(pathname: string): TaglineKey {
@@ -58,10 +71,7 @@ export function PageTransition() {
   const arrived = useRef<(() => void) | null>(null);
   const pendingHref = useRef<string | null>(null);
 
-  const finish = useCallback(() => {
-    setStage(null);
-    setArrive((n) => n + 1);
-  }, []);
+  const finish = useCallback(() => setStage(null), []);
 
   const skip = useCallback(() => {
     run.current++;
@@ -87,26 +97,44 @@ export function PageTransition() {
       setTagline(taglineKeyFor(url.pathname));
       router.prefetch(href);
 
-      setStage("dim");
-      await wait(DIM_MS);
-      if (id !== run.current) return;
       setStage("rise");
-      await wait(RISE_MS);
+      const covered = wait(COVER_MS);
+      await wait(PUSH_MS);
       if (id !== run.current) return;
 
       const routeChanged = new Promise<void>((resolve) => (arrived.current = resolve));
       pendingHref.current = null;
       router.push(href);
-      await Promise.race([routeChanged, wait(MAX_WAIT_MS)]);
+      await Promise.all([covered, Promise.race([routeChanged, wait(MAX_WAIT_MS)])]);
       if (id !== run.current) return;
       if (!url.hash) window.scrollTo({ top: 0, behavior: "instant" });
-      setStage("lift");
-      await wait(LIFT_MS);
+      setStage("fade");
+      await wait(FADE_MS);
+      if (id !== run.current) return;
+      setStage("reveal");
+      setArrive((n) => n + 1);
+      document.documentElement.dataset.arrive = "";
+      await wait(REVEAL_MS);
       if (id !== run.current) return;
       finish();
+      setTimeout(() => delete document.documentElement.dataset.arrive, 200);
+    };
+    // Fetch a page as soon as the pointer comes over its link, so it is ready by the click.
+    const fetched = new Set<string>();
+    const onOver = (event: PointerEvent) => {
+      const anchor = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement) || (anchor.target && anchor.target !== "_self")) return;
+      const url = new URL(anchor.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname || fetched.has(url.pathname)) return;
+      fetched.add(url.pathname);
+      router.prefetch(url.pathname + url.search);
     };
     document.addEventListener("click", onClick, { capture: true });
-    return () => document.removeEventListener("click", onClick, { capture: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
+    return () => {
+      document.removeEventListener("click", onClick, { capture: true });
+      document.removeEventListener("pointerover", onOver);
+    };
   }, [router, finish]);
 
   // The new route rendered behind the curtain.

@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "siteName": "Creative Concept Management",
-    "titleDefault": "Creative Concept Management | 棉兰与雅加达活动策划公司",
-    "description": "Creative Concept Management（CCM）是一家成立于2022年、来自棉兰的活动策划公司：教育展、旅游展、房产展，在棉兰、巴淡和雅加达的商场展位，以及私人和B2B活动。",
+    "titleDefault": "Creative Concept Management | 印尼棉兰与雅加达活动策划公司",
+    "description": "Creative Concept Management（CCM）是印度尼西亚的活动策划公司，2022年成立于棉兰。在棉兰、巴淡、雅加达和唐格朗承办展会、商场展位以及活动流程与现场管理。",
     "events": "活动与作品",
-    "eventsDescription": "Creative Concept Management 的全部活动：Centre Point 教育展、Astindo 旅游展、马来西亚房产展、数十个商场展位以及私人活动。",
+    "eventsDescription": "Creative Concept Management 的完整活动记录：Centre Point 教育展、Astindo 旅游展、马来西亚房产展、印尼多城商场展位以及私人活动。",
     "services": "活动策划服务",
     "servicesDescription": "展会主办、商场展位设计与搭建、商场与场地合作、流程与舞台管理、私人及B2B活动。",
     "about": "关于 CCM",
@@ -12,7 +12,11 @@
     "contact": "联系与合作",
     "contactDescription": "通过 WhatsApp、电子邮件或棉兰办公室联系 Creative Concept Management。",
     "privacy": "隐私政策",
-    "notFound": "页面不存在"
+    "notFound": "页面不存在",
+    "booths": "商场展位设计与搭建",
+    "boothsDescription": "Creative Concept Management 在棉兰、巴淡、雅加达和唐格朗设计、搭建并运营的全部商场展位，按时间从新到旧排列。",
+    "partners": "品牌与合作伙伴",
+    "partnersDescription": "与 Creative Concept Management 合作过的品牌、场地和主办方。"
   },
   "Nav": {
     "home": "首页",
@@ -39,14 +43,14 @@
     "zh-CN": "简体中文"
   },
   "Footer": {
+    "ready": "随时可以开始",
+    "title": "一起打造您的",
+    "accent": "下一场活动。",
+    "cta": "开始策划活动",
     "tagline": "来自棉兰的活动策划公司。展会、商场展位和各类活动，从创意到活动当天全程负责。",
     "explore": "浏览",
-    "contact": "联系",
-    "office": "办公室",
-    "openMaps": "在 Google 地图中打开",
     "privacy": "隐私政策",
     "rights": "© {year} Creative Concept Management。保留所有权利。",
-    "est": "成立于 {year} 年 · 印度尼西亚棉兰",
     "emailNote": "在印度尼西亚以外？请通过电子邮件联系我们。"
   },
   "WhatsApp": {
@@ -65,7 +69,9 @@
       "services": "从创意到舞台。",
       "about": "始于棉兰，走得更远。",
       "contact": "一起打造下一场。",
-      "privacy": "您的数据，规则清楚。"
+      "privacy": "您的数据，规则清楚。",
+      "booths": "让人停下脚步的展位。",
+      "partners": "与信任我们的品牌同行。"
     }
   },
   "Phase": {
@@ -105,8 +111,7 @@
     "lead": "我们一年一度的教育展重返棉兰 Centre Point 商场中庭。大学、学校和培训机构齐聚一堂，您可以直接在平面图上挑选展位。",
     "ctaBooth": "挑选并预订展位",
     "ctaPlan": "查看中庭平面图",
-    "tour": "3D 中庭导览即将上线",
-    "scroll": "向下滚动",
+    "tour": "走进展位",
     "countdown": {
       "label": "距离开幕",
       "days": "天",
@@ -124,22 +129,20 @@
     "events": "场活动、展会与推广",
     "venues": "个商场与场地",
     "cities": "座印尼城市",
-    "editions": "届 Centre Point 教育展"
+    "editions": "届 Centre Point 教育展",
+    "body": "一切始于棉兰的一场展会。此后名单不断增长，下面的每个数字都来自我们真正执行过的活动。"
   },
   "Flagship": {
-    "eyebrow": "旗舰展会",
     "title": "成就我们名字的",
     "accent": "活动。",
     "body": "我们从零打造的展会：创意、赞助与参展商、布局、制作，直到最后一位观众离场。",
     "viewAll": "查看全部活动"
   },
   "Activations": {
-    "eyebrow": "商场展位",
-    "title": "今天在棉兰，",
-    "accent": "下周在雅加达。",
+    "title": "吸引人潮的",
+    "accent": "展位。",
     "body": "我们与商场管理方洽谈，设计并搭建展位，并在整个活动期间负责运营。以下是我们的部分档期。",
-    "viewAll": "查看全部展位",
-    "more": "还有 {count} 场活动"
+    "viewAll": "查看全部 {count} 个展位"
   },
   "Services": {
     "eyebrow": "我们的服务",
@@ -196,7 +199,6 @@
     }
   },
   "Why": {
-    "eyebrow": "致客户与合作伙伴",
     "title": "品牌为什么",
     "accent": "一再回来。",
     "items": {
@@ -210,17 +212,16 @@
       },
       "3": {
         "title": "一次又一次的验证",
-        "body": "自2023年起我们每年举办 Centre Point 教育展，展位客户也随我们走过一座又一座城市。"
+        "body": "Centre Point 教育展一届接一届地回归，展位客户也带着我们走向下一座城市。"
       },
       "4": {
         "title": "准备迎接更大的活动",
         "body": "我们正从棉兰走向雅加达，承办更大规模的展会和推广活动。"
       }
-    }
-  },
-  "Cities": {
-    "title": "我们去过的城市",
-    "body": "棉兰是我们的家。雅加达、巴淡和唐格朗是下一步。"
+    },
+    "partners": "合作过的品牌",
+    "partnersSoon": "品牌标志即将上线，空白框为其预留位置。",
+    "partnersAll": "查看全部品牌"
   },
   "Paths": {
     "title": "今天您是",
@@ -447,83 +448,51 @@
     "body": "链接可能已更改。返回首页或浏览我们的活动。",
     "home": "返回首页"
   },
-  "Finale": {
-    "eyebrow": "随时开始",
-    "title": "您的下一场活动，",
-    "accent": "我们一起打造。",
-    "cta": "活动咨询"
-  },
   "BrandIntro": {
-    "loading": "加载中",
-    "scroll": "滚动",
-    "showreel": "预告",
+    "h1": "Creative Concept Management，印度尼西亚棉兰与雅加达活动策划公司",
+    "scroll": "向下滚动",
     "cards": {
       "1": {
-        "top": "如果您的",
-        "big": "活动",
-        "bottom": "成为全城话题？"
+        "kicker": "难题",
+        "top": "供应商太多，",
+        "big": "无人统筹。"
       },
       "2": {
-        "top": "让人驻足的",
-        "big": "展位。",
-        "bottom": "在任何一座商场。"
+        "kicker": "难题",
+        "top": "展位迟迟未完工，",
+        "big": "商场不予批准。"
       },
       "3": {
-        "top": "展会、商场展位、",
-        "big": "品牌活动",
-        "bottom": "一个团队，从头到尾"
+        "kicker": "难题",
+        "top": "活动当天到了，",
+        "big": "什么都没准备好。"
       },
       "4": {
-        "top": "棉兰 · 巴淡",
-        "big": "雅加达",
-        "bottom": "· 唐格朗，以及下一座城市"
+        "kicker": "答案",
+        "top": "一个团队全程负责，",
+        "big": "从构想到活动当天。"
       }
     },
-    "stops": {
-      "1": {
-        "top": "从一张空白平面图",
-        "big": "到一场完整展会。",
-        "label": "Centre Point Education Expo",
-        "tag": "展会"
-      },
-      "2": {
-        "top": "商场展位",
-        "big": "让人驻足。",
-        "label": "商场展位",
-        "tag": "棉兰 · 巴淡 · 雅加达"
-      },
-      "3": {
-        "top": "从概念、制作",
-        "big": "到活动当天。",
-        "label": "品牌活动",
-        "tag": "概念 · 制作"
-      }
-    },
-    "skip": "跳过",
-    "ring": [
-      "展会",
-      "展位",
-      "商场",
-      "场地",
-      "流程",
-      "舞台",
-      "艺人",
-      "私宴",
-      "企业",
-      "活动"
-    ],
-    "what": {
-      "title": "我们的服务",
-      "note": "棉兰、巴淡、雅加达、唐格朗，以及下一座城市。从第一通电话到最后一个展位拆除。",
-      "open": "查看全部服务",
-      "words": {
-        "expo": "展会",
-        "booth": "展位",
-        "venue": "场地",
-        "rundown": "演出",
-        "private": "私宴",
-        "b2b": "商务"
-      }
-    }
+    "introducing": "隆重介绍"
+  },
+  "Map": {
+    "title": "棉兰三大商场，",
+    "accent": "背后是同一间办公室。",
+    "body": "Centre Point Mall、Sun Plaza 和 Delipark Mall 离我们的办公室都不远，现场勘察无需久等。",
+    "office": "CCM 办公室，Edu Creative",
+    "officeBody": "北苏门答腊省棉兰市。欢迎带着您的想法来喝杯咖啡。",
+    "open": "在 Google 地图中打开"
+  },
+  "BoothsPage": {
+    "eyebrow": "商场展位",
+    "title": "我们搭建的",
+    "accent": "每一个展位。",
+    "lead": "商场与场地中的 {count} 个展位，从最新到最早。点开即可查看地点和时间。"
+  },
+  "PartnersPage": {
+    "eyebrow": "品牌与伙伴",
+    "title": "与我们合作的",
+    "accent": "品牌。",
+    "lead": "每一场展会和每一个展位背后，都有一个信任我们的品牌。"
   }
 }

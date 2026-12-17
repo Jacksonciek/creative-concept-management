@@ -5,11 +5,11 @@ export type AppLocale = (typeof locales)[number];
 
 export const routing = defineRouting({
   locales,
-  defaultLocale: "id",
-  // Indonesian (default) has no prefix: /events. Others: /en/events, /zh-CN/events.
+  defaultLocale: "en",
+  // English (default, owner point 7) has no prefix: /events. Others: /id/events, /zh-CN/events.
   localePrefix: "as-needed",
-  // First visit follows Accept-Language; the choice is then stored in a cookie (CLAUDE.md 6.11).
-  localeDetection: true,
+  // The URL alone decides the language, so every visitor starts in English.
+  localeDetection: false,
 });
 
 export function isAppLocale(value: unknown): value is AppLocale {

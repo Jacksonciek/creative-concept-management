@@ -45,6 +45,32 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Dark glass with light text while a dark band ([data-dark]) is behind the navbar.
+  useEffect(() => {
+    const root = document.documentElement;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const dark = [...document.querySelectorAll("[data-dark]")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < 44 && r.bottom > 44;
+      });
+      root.toggleAttribute("data-nav-dark", dark);
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    const ro = new ResizeObserver(kick);
+    ro.observe(document.body);
+    addEventListener("scroll", kick, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      removeEventListener("scroll", kick);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     if (!menuOpen && !eventsOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -72,7 +98,7 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
   const eventLinks = [
     { href: FEATURED_HREF, label: t("upcomingLabel"), note: "Centre Point Education Expo 2027" },
     { href: "/events?kind=expo", label: t("flagship") },
-    { href: "/events?kind=booth", label: t("boothsLink") },
+    { href: "/booths", label: t("boothsLink") },
     { href: "/events?kind=managed", label: t("privateLink") },
     { href: "/events", label: t("allEvents") },
   ];
@@ -186,7 +212,7 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
             ))}
           </ul>
           <div className="mt-5 flex items-center justify-between gap-3">
-            <LanguageSwitcher />
+            <LanguageSwitcher placement="up" />
             <Link href="/contact" className="text-sm font-semibold text-accent">
               {t("collab")} →
             </Link>

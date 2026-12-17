@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-// Booth registration on the featured event (owner point 11). Default locale (id) has no prefix.
-const EVENT = "/events/centre-point-education-expo-2027";
+// Booth registration on the featured event (owner point 11). English is the default; these use the Indonesian pages.
+const EVENT = "/id/events/centre-point-education-expo-2027";
 
 test("booth form validates before submitting", async ({ page }) => {
   await page.goto(`${EVENT}#booking`);

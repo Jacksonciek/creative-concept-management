@@ -195,7 +195,7 @@ export function BoothPlanner({ plan, eventSlug, eventTitle, whatsappUrl }: { pla
 
             <div>
               <label className="flex items-start gap-3 text-sm">
-                <input type="checkbox" {...register("consent")} className="mt-1 size-4 accent-[var(--color-accent)]" aria-invalid={formState.errors.consent ? true : undefined} />
+                <input type="checkbox" {...register("consent")} className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]" aria-invalid={formState.errors.consent ? true : undefined} />
                 <span>
                   {f("consent")}{" "}
                   <Link href="/privacy" target="_blank" className="text-accent underline">

@@ -2,9 +2,9 @@
   "Metadata": {
     "siteName": "Creative Concept Management",
     "titleDefault": "Creative Concept Management | Event Organizer Medan & Jakarta",
-    "description": "Creative Concept Management (CCM) adalah event organizer asal Medan sejak 2022: pameran pendidikan, travel fair, property expo, booth mal di Medan, Batam dan Jakarta, serta acara privat dan B2B.",
+    "description": "Creative Concept Management (CCM), event organizer Indonesia yang berdiri di Medan sejak 2022. Pameran, booth mal, rundown dan show management di Medan, Batam, Jakarta dan Tangerang.",
     "events": "Acara & Portofolio",
-    "eventsDescription": "Semua acara Creative Concept Management: Centre Point Education Expo, Astindo Travel Fair, Malaysia Property Expo, booth di puluhan mal, dan acara privat.",
+    "eventsDescription": "Rekam jejak lengkap Creative Concept Management: Centre Point Education Expo, Astindo Travel Fair, Malaysia Property Expo, booth mal di berbagai kota, dan acara privat.",
     "services": "Layanan Event Organizer",
     "servicesDescription": "Penyelenggaraan pameran, desain dan pembangunan booth mal, kerja sama venue, rundown dan show management, acara privat dan B2B.",
     "about": "Tentang CCM",
@@ -12,7 +12,11 @@
     "contact": "Kontak & Kolaborasi",
     "contactDescription": "Hubungi Creative Concept Management lewat WhatsApp, email, atau datang ke kantor kami di Medan.",
     "privacy": "Kebijakan Privasi",
-    "notFound": "Halaman tidak ditemukan"
+    "notFound": "Halaman tidak ditemukan",
+    "booths": "Desain & Pembuatan Booth Mal",
+    "boothsDescription": "Semua booth mal yang didesain, dibangun dan dijalankan Creative Concept Management di Medan, Batam, Jakarta dan Tangerang, mulai dari yang terbaru.",
+    "partners": "Brand & Mitra",
+    "partnersDescription": "Brand, venue dan penyelenggara yang pernah bekerja sama dengan Creative Concept Management."
   },
   "Nav": {
     "home": "Beranda",
@@ -39,14 +43,14 @@
     "zh-CN": "简体中文"
   },
   "Footer": {
+    "ready": "Kami siap kapan pun Anda siap",
+    "title": "Mari wujudkan",
+    "accent": "acara Anda berikutnya.",
+    "cta": "Mulai acara Anda",
     "tagline": "Event organizer dari Medan. Pameran, booth mal, dan acara yang dikerjakan dari konsep sampai hari H.",
     "explore": "Jelajahi",
-    "contact": "Kontak",
-    "office": "Kantor",
-    "openMaps": "Buka di Google Maps",
     "privacy": "Kebijakan Privasi",
     "rights": "© {year} Creative Concept Management. Semua hak dilindungi.",
-    "est": "Est. {year} · Medan, Indonesia",
     "emailNote": "Di luar Indonesia? Hubungi kami lewat email."
   },
   "WhatsApp": {
@@ -65,7 +69,9 @@
       "services": "Dari ide sampai panggung.",
       "about": "Medan dulu, sekarang lebih jauh.",
       "contact": "Mari buat yang berikutnya.",
-      "privacy": "Data Anda, aturan yang jelas."
+      "privacy": "Data Anda, aturan yang jelas.",
+      "booths": "Dibuat supaya orang berhenti.",
+      "partners": "Bersama brand yang percaya."
     }
   },
   "Phase": {
@@ -105,8 +111,7 @@
     "lead": "Pameran pendidikan tahunan kami di atrium Centre Point Mall Medan kembali. Universitas, sekolah, dan lembaga kursus dalam satu tempat, dan booth Anda bisa dipilih langsung dari denah.",
     "ctaBooth": "Pilih & Daftar Booth",
     "ctaPlan": "Lihat denah atrium",
-    "tour": "Tur 3D atrium segera hadir",
-    "scroll": "Gulir",
+    "tour": "Masuk ke dalam booth",
     "countdown": {
       "label": "Menuju hari pembukaan",
       "days": "hari",
@@ -124,22 +129,20 @@
     "events": "acara, pameran & aktivasi",
     "venues": "mal & venue",
     "cities": "kota di Indonesia",
-    "editions": "edisi Centre Point Education Expo"
+    "editions": "edisi Centre Point Education Expo",
+    "body": "Semua berawal dari satu pameran di Medan. Sejak itu daftarnya terus bertambah, dan setiap angka di bawah berasal dari acara yang benar-benar kami jalankan."
   },
   "Flagship": {
-    "eyebrow": "Pameran unggulan",
     "title": "Acara yang membangun",
     "accent": "nama kami.",
     "body": "Pameran yang kami gelar dari nol: konsep, sponsor dan exhibitor, tata letak, produksi, sampai pengunjung pulang.",
     "viewAll": "Lihat semua acara"
   },
   "Activations": {
-    "eyebrow": "Booth di mal",
-    "title": "Hari ini di Medan,",
-    "accent": "minggu depan di Jakarta.",
+    "title": "Booth yang",
+    "accent": "menarik keramaian.",
     "body": "Kami bernegosiasi dengan pengelola mal, mendesain dan membangun booth, lalu menjaganya selama acara. Ini sebagian jadwal kami.",
-    "viewAll": "Lihat semua booth",
-    "more": "+{count} acara lainnya"
+    "viewAll": "Lihat semua {count} booth"
   },
   "Services": {
     "eyebrow": "Yang kami kerjakan",
@@ -196,7 +199,6 @@
     }
   },
   "Why": {
-    "eyebrow": "Untuk klien & mitra",
     "title": "Kenapa brand",
     "accent": "kembali lagi.",
     "items": {
@@ -210,17 +212,16 @@
       },
       "3": {
         "title": "Teruji berulang kali",
-        "body": "Centre Point Education Expo kami gelar tiap tahun sejak 2023, dan klien booth kembali dari kota ke kota."
+        "body": "Centre Point Education Expo terus hadir dari edisi ke edisi, dan klien booth mengajak kami ke kota berikutnya."
       },
       "4": {
         "title": "Siap untuk acara besar",
         "body": "Dari Medan kami bergerak ke Jakarta untuk pameran dan aktivasi berskala lebih besar."
       }
-    }
-  },
-  "Cities": {
-    "title": "Kota yang sudah kami datangi",
-    "body": "Medan adalah rumah kami. Jakarta, Batam dan Tangerang adalah langkah berikutnya."
+    },
+    "partners": "Brand yang pernah bekerja sama",
+    "partnersSoon": "Logo segera menyusul. Bingkai kosong menunjukkan tempatnya nanti.",
+    "partnersAll": "Lihat semua brand"
   },
   "Paths": {
     "title": "Anda datang sebagai",
@@ -447,83 +448,51 @@
     "body": "Mungkin tautannya sudah berubah. Kembali ke beranda atau lihat acara kami.",
     "home": "Ke beranda"
   },
-  "Finale": {
-    "eyebrow": "Siap mulai?",
-    "title": "Event berikutnya,",
-    "accent": "kita wujudkan bersama.",
-    "cta": "Konsultasi Acara"
-  },
   "BrandIntro": {
-    "loading": "Memuat",
+    "h1": "Creative Concept Management, event organizer di Medan dan Jakarta",
     "scroll": "Gulir",
-    "showreel": "Teaser",
     "cards": {
       "1": {
-        "top": "Bagaimana jika",
-        "big": "event Anda",
-        "bottom": "jadi buah bibir?"
+        "kicker": "Masalahnya",
+        "top": "Terlalu banyak vendor,",
+        "big": "tanpa komando."
       },
       "2": {
-        "top": "booth yang",
-        "big": "MEMIKAT.",
-        "bottom": "di mall mana pun."
+        "kicker": "Masalahnya",
+        "top": "Booth telat jadi,",
+        "big": "mal menolak izin."
       },
       "3": {
-        "top": "Expo, booth mall,",
-        "big": "aktivasi brand",
-        "bottom": "satu tim dari awal sampai akhir"
+        "kicker": "Masalahnya",
+        "top": "Lalu hari H tiba,",
+        "big": "belum ada yang siap."
       },
       "4": {
-        "top": "Medan · Batam",
-        "big": "Jakarta",
-        "bottom": "· Tangerang, dan kota berikutnya"
+        "kicker": "Jawabannya",
+        "top": "Satu tim yang pegang semuanya,",
+        "big": "dari ide sampai hari-H."
       }
     },
-    "stops": {
-      "1": {
-        "top": "Dari denah kosong",
-        "big": "jadi expo penuh.",
-        "label": "Centre Point Education Expo",
-        "tag": "Expo"
-      },
-      "2": {
-        "top": "Booth mall",
-        "big": "yang bikin berhenti.",
-        "label": "Booth mall",
-        "tag": "Medan · Batam · Jakarta"
-      },
-      "3": {
-        "top": "Konsep, produksi,",
-        "big": "sampai hari H.",
-        "label": "Aktivasi brand",
-        "tag": "Konsep · Produksi"
-      }
-    },
-    "skip": "Lewati",
-    "ring": [
-      "Expo",
-      "Booth",
-      "Mal",
-      "Venue",
-      "Rundown",
-      "Panggung",
-      "Talent",
-      "Privat",
-      "Korporat",
-      "Aktivasi"
-    ],
-    "what": {
-      "title": "Yang kami kerjakan",
-      "note": "Medan, Batam, Jakarta, Tangerang, dan kota berikutnya. Dari telepon pertama sampai booth terakhir dibongkar.",
-      "open": "Lihat semua layanan",
-      "words": {
-        "expo": "EXPO",
-        "booth": "BOOTH",
-        "venue": "VENUE",
-        "rundown": "SHOW",
-        "private": "PRIVAT",
-        "b2b": "B2B"
-      }
-    }
+    "introducing": "Memperkenalkan"
+  },
+  "Map": {
+    "title": "Tiga mal di Medan.",
+    "accent": "Satu kantor di baliknya.",
+    "body": "Centre Point Mall, Sun Plaza dan Delipark Mall dekat dari kantor kami, jadi survei lokasi tidak perlu menunggu lama.",
+    "office": "Kantor CCM, Edu Creative",
+    "officeBody": "Medan, Sumatera Utara. Mampir untuk ngopi dan bawa ide Anda.",
+    "open": "Buka di Google Maps"
+  },
+  "BoothsPage": {
+    "eyebrow": "Booth di mal",
+    "title": "Semua booth",
+    "accent": "yang kami bangun.",
+    "lead": "{count} booth di mal dan venue, dari yang terbaru sampai yang pertama. Buka salah satu untuk melihat lokasi dan tanggalnya."
+  },
+  "PartnersPage": {
+    "eyebrow": "Brand & mitra",
+    "title": "Brand yang",
+    "accent": "bekerja dengan kami.",
+    "lead": "Di balik setiap pameran dan booth ada brand yang mempercayakannya kepada kami."
   }
 }

@@ -1,18 +1,17 @@
 import * as THREE from "three";
+import { FLOW_GLSL } from "./flow-glsl";
 
 /**
- * The home brand screen's live background (owner point 2, frames bg/001-055, ref.
+ * Background of the upcoming-event screen (owner points 5 and 8, frames bg/001-055, ref.
  * propagande.studio) and its particles (frames intro/049-056).
  *
- * Background: now the plain page colour (owner decision 2026-12-14, see the background shader);
- * the notes below describe the earlier moving background. Large, soft shapes (ref. skhiladze.com) that drift by themselves, with film
- * grain. The pointer leaves a trail (a decaying texture, painted along the pointer's path) that
- * bends the shapes like a glass tube and fades out, as on the reference.
+ * Background: large, soft, grainy shapes of light (flow-glsl.ts) that drift by themselves. The
+ * pointer leaves a trail (a decaying texture, painted along the pointer's path) that swaps light
+ * and dark under it, with a bright rim, and breaks up into grain as it fades, as on the reference.
  *
  * Particles: sampled from the logo card (intro-corridor.ts). `setProgress(k)` is scroll-driven
- * and reversible: at 0 they sit on the card, at 1 they sit on the cells of the "What we do"
- * matrix card (`setTarget`, matrix-card.ts, frames intro/049-054) and fade as that card shows.
- * Without a target they drift as a cloud on the right, where the pointer pushes them aside.
+ * and reversible: at 0 they sit on the card, at 1 they sit on the cells of the booth card
+ * (`setTarget`, matrix-card.ts, frames intro/049-054) and fade as that card shows.
  * Works in screen pixels (y down).
  */
 
@@ -42,7 +41,7 @@ void main() {
   vec2 s = vec2(uAspect, 1.0);
   float v = texture2D(uPrev, vUv).r * uDecay;
   float d = seg(vUv * s, uA * s, uB * s);
-  v = max(v, exp(-d * d / 0.0035) * uStrength);
+  v = max(v, exp(-d * d / 0.0034) * uStrength);
   gl_FragColor = vec4(v, 0.0, 0.0, 1.0);
 }`;
 
@@ -54,30 +53,25 @@ uniform vec2 uRes;
 uniform sampler2D uTrail;
 uniform vec2 uTexel;
 varying vec2 vUv;
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-float fbm(vec2 p) {
-  float v = 0.0, a = 0.5;
-  for (int i = 0; i < 3; i++) { v += a * noise(p); p = p * 2.03 + 11.7; a *= 0.5; }
-  return v;
-}
-// Big soft forms: a slowly warped low-frequency field with wide, blurred edges.
-float field(vec2 p, float t) {
-  vec2 w = vec2(fbm(p * 0.8 + vec2(t, -t * 0.6)), fbm(p * 0.8 + vec2(-t * 0.7, t) + 7.3));
-  float n = fbm(p * 0.65 + w * 1.6 + vec2(t * 0.5, 0.0));
-  // A long diagonal band, like the bright arc that crosses the reference.
-  float band = 1.0 - smoothstep(0.0, 0.32, abs(p.y - 0.62 + 0.38 * sin(p.x * 1.15 + t * 2.2) - 0.18 * (n - 0.5)));
-  return clamp(smoothstep(0.36, 0.7, n) * 0.85 + band * 0.55, 0.0, 1.0);
-}
+${FLOW_GLSL}
 void main() {
-  // Owner decision 2026-12-14: like the reference (intro frames 049-056) the screen after the
-  // dissolve is the plain page colour #090c12 with faint film grain; no liquid pointer effect.
-  vec3 col = vec3(0.035, 0.047, 0.071);
-  col += (hash(vUv * uRes + fract(uTime * 7.0) * 97.0) - 0.5) * 0.02;
+  // The trail's slope bends the light under it.
+  float tr = texture2D(uTrail, vUv).r;
+  vec2 grad = vec2(
+    texture2D(uTrail, vUv + vec2(uTexel.x, 0.0)).r - texture2D(uTrail, vUv - vec2(uTexel.x, 0.0)).r,
+    texture2D(uTrail, vUv + vec2(0.0, uTexel.y)).r - texture2D(uTrail, vUv - vec2(0.0, uTexel.y)).r);
+  vec2 p = vec2(vUv.x * uRes.x / uRes.y, vUv.y) + grad * 0.9;
+  float v = flowField(p, uTime * 0.035);
+  // Keep the text side calm and let the light gather on the right, behind the booth.
+  v *= mix(0.5, 0.95, smoothstep(0.2, 0.8, vUv.x));
+  // Under the trail light turns dark and dark turns blue; the noise frays the older end.
+  float fray = (flowFbm(vUv * uRes / 26.0) - 0.45) * 0.45 * (1.0 - tr) + (flowHash(vUv * uRes) - 0.5) * 0.3 * (1.0 - tr);
+  float inside = smoothstep(0.16, 0.4, tr + fray * smoothstep(0.02, 0.2, tr));
+  v = mix(v, 0.5 - 0.46 * smoothstep(0.1, 0.55, v), inside * 0.95);
+  v += inside * (1.0 - inside) * 1.5 * smoothstep(0.1, 0.5, tr);
+  vec3 col = flowGrain(flowRamp(clamp(v, 0.0, 0.94)), vUv * uRes, v, uTime);
+  // The bottom settles into the plain dark base, where the next part of the page starts.
+  col = mix(vec3(0.008, 0.047, 0.075), col, smoothstep(0.0, 0.3, vUv.y));
   gl_FragColor = vec4(col, uAlpha);
 }`;
 
@@ -109,7 +103,7 @@ export type BrandField = {
   setSource(points: Float32Array, colors: Float32Array): void;
   /** Cell points and colours the particles settle on at progress 1 (the matrix card). */
   setTarget(points: Float32Array, colors: Float32Array): void;
-  /** 0 = particles on the card, background hidden; 1 = cloud on the right over the background. */
+  /** 0 = particles on the card, background hidden; 1 = settled on the booth card. */
   setProgress(k: number): void;
   dispose(): void;
 };
@@ -143,7 +137,7 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
       uB: { value: new THREE.Vector2(-9, -9) },
       uAspect: { value: 1 },
       uStrength: { value: 0 },
-      uDecay: { value: 0.965 },
+      uDecay: { value: 0.982 },
     },
   });
   const trailScene = new THREE.Scene();
@@ -299,9 +293,9 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
       y += oy;
       pos[i * 3] = x;
       pos[i * 3 + 1] = y;
-      // Card colours at the start; the cell's colour (or pale white in the cloud) at the end.
+      // Card colours at the start; the cell's colour (or pale blue in the cloud) at the end.
       for (let c = 0; c < 3; c++) {
-        const to = hasTarget ? dstCol[i * 3 + c] : [1, 0.86, 0.76][c];
+        const to = hasTarget ? dstCol[i * 3 + c] : [0.75, 0.92, 1][c];
         color[i * 3 + c] = srcCol[i * 3 + c] + (to - srcCol[i * 3 + c]) * e;
       }
       alpha[i] = k > 0 ? baseAlpha[i] * (0.6 + 0.4 * e) + (1 - e) * 0.4 : 0;

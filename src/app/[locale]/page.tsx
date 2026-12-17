@@ -1,56 +1,61 @@
 import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { events } from "@/content/events";
+import { formatEventDates } from "@/lib/events/format";
 import { alternatesFor } from "@/lib/seo";
-import { Hero } from "@/components/home/hero";
+import { BoothPhotos } from "@/components/home/booth-photos";
+import { Brands } from "@/components/home/brands";
 import { BrandIntro } from "@/components/home/brand-intro";
-import { events, type CcmEvent } from "@/content/events";
-import type { ServiceKey } from "@/content/services";
-import { Statement } from "@/components/home/statement";
-import { Flagship } from "@/components/home/flagship";
-import { Activations } from "@/components/home/activations";
-import { Services } from "@/components/home/services";
-import { Why } from "@/components/home/why";
+import { EventsArc } from "@/components/home/events-arc";
+import { MedanMap } from "@/components/home/medan-map";
 import { Process } from "@/components/home/process";
-import { Paths } from "@/components/home/paths";
-import { Finale } from "@/components/home/finale";
+import { Statement } from "@/components/home/statement";
+import { TrackRecord } from "@/components/home/track-record";
+import { WhatWeDo } from "@/components/home/what-we-do";
+import { LineField } from "@/components/motion/line-field";
+import { Dawn } from "@/components/ui/dawn";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { alternates: await alternatesFor("/") };
 }
 
 /**
- * Landing page, top to bottom: upcoming event (hero), who CCM is (statement + numbers), flagship
- * events, mall booth record, services, why brands return, process, and the three ways in.
+ * Landing page, top to bottom (owner list of 2026-12-15, list-terakhir.txt): corridor and
+ * upcoming event, dawn to white, who CCM is, fireworks and track record, top events, mall booths,
+ * services, process, why brands return with the partner logos, and the map to the office.
+ * The light strands (owner point 3) run on the white parts only: they merge into each dark band
+ * and come out of it again (bands marked data-line-in / data-line-out), and end by drawing the "Why brands come back" heading.
  */
-/** Up to three events per service, linked under the open item of the "What we do" list. */
-function serviceWork(): Record<ServiceKey, { title: string; href: string }[]> {
-  const pick = (test: (e: CcmEvent) => boolean) =>
-    events
-      .filter(test)
-      .slice(0, 3)
-      .map((e) => ({ title: e.title, href: `/events/${e.slug}` }));
-  return {
-    expo: pick((e) => e.kind === "expo"),
-    booth: pick((e) => e.category === "boothBuild"),
-    venue: pick((e) => e.category === "mallBooth"),
-    rundown: pick((e) => e.kind === "managed"),
-    private: pick((e) => e.category === "privateDinner" || e.category === "grandOpening" || e.category === "openHouse"),
-    b2b: [],
-  };
-}
+export default async function HomePage() {
+  const [common, locale] = await Promise.all([getTranslations("Common"), getLocale()]);
+  const next = events.find((e) => e.featured)!;
 
-export default function HomePage() {
   return (
     <>
-      <BrandIntro wall={events.slice(0, 9).map((e) => ({ title: e.title, tag: String(e.year) }))} work={serviceWork()} />
-      <Hero />
+      <LineField tone="light" />
+      <BrandIntro
+        wall={events.slice(0, 16).map((e) => ({ title: e.title, tag: String(e.year) }))}
+        upcoming={{
+          href: `/events/${next.slug}`,
+          name: next.title.replace(/ \d{4}$/, ""),
+          edition: String(next.year),
+          venue: next.venue,
+          dates: formatEventDates(next, locale) ?? common("datesTbc"),
+          startDate: next.startDate,
+        }}
+      />
+      <Dawn lines />
       <Statement />
-      <Flagship />
-      <Activations />
-      <Services />
-      <Why />
+      <TrackRecord />
+      <EventsArc />
+      {/* One dark band for both parts, so no seam can open between them while scrolling. */}
+      <div data-dark data-line-in data-line-out className="band-dark theme-dark relative">
+        <BoothPhotos />
+        <WhatWeDo />
+      </div>
       <Process />
-      <Paths />
-      <Finale />
+      <Brands />
+      <MedanMap />
     </>
   );
 }

@@ -168,6 +168,11 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Room for the slanted serif's overhang, which the background box would cut off. */
+  padding: 0.12em 0.1em 0.2em 0.16em;
+  margin: -0.12em -0.1em -0.2em -0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .theme-dark .text-gradient {
   background-image: linear-gradient(100deg, #f7f9f2 10%, #8fd3ff 45%, #01a2ff 75%);
@@ -313,23 +318,6 @@ body {
   visibility: hidden;
 }
 
-/* Hero background (6.12.2, ref. propagande.studio): a slow flowing blue light field with
-   grain. Static gradient underneath for no-JS, reduced motion and Save-Data. */
-.hero-field {
-  background:
-    radial-gradient(55% 65% at 80% 28%, rgb(0 92 255 / 0.38), transparent 70%),
-    radial-gradient(45% 55% at 18% 88%, rgb(1 162 255 / 0.24), transparent 70%),
-    radial-gradient(40% 45% at 95% 95%, rgb(0 224 255 / 0.26), transparent 70%),
-    /* Translucent base so the background strands (bg-lines) show through. */
-    linear-gradient(180deg, rgb(241 247 255 / 0.55) 0%, transparent 100%);
-}
-.hero-canvas {
-  opacity: 0;
-  transition: opacity 1.6s ease-out;
-}
-.hero-canvas[data-running] {
-  opacity: 1;
-}
 .grain {
   pointer-events: none;
   opacity: 0.16;
@@ -360,7 +348,8 @@ html[data-motion="on"] [data-reveal="blur"]:not([data-revealed]) {
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
+  padding: 0.1em 0.12em 0.24em 0.18em;
+  margin: -0.1em -0.12em -0.16em -0.18em;
 }
 .line-mask > span {
   display: block;
@@ -389,24 +378,13 @@ html[data-motion="on"] [data-reveal="photo"]:not([data-revealed]) .reveal-photo-
   transition: opacity 0.15s linear;
 }
 
-/* Stacked cards that settle one by one while a section is pinned (ref. freeagency.ai). */
-.stack-card {
-  transition:
-    transform 0.8s var(--ease-out),
-    opacity 0.6s var(--ease-out);
-}
-html[data-motion="on"] .stack-card:not([data-on]) {
-  opacity: 0;
-  transform: translateY(40px) rotate(var(--tilt, 0deg)) scale(0.96);
-}
-
 /* Numbered steps (6.12.7): the row crossing mid-screen lights up. */
 .step {
   transition:
     opacity 0.5s var(--ease-out),
     border-color 0.5s;
 }
-ol[data-spy="on"] .step:not([data-active]) {
+[data-spy="on"] .step:not([data-active]) {
   opacity: 0.4;
 }
 .step[data-active] {
@@ -460,6 +438,18 @@ ol[data-spy="on"] .step:not([data-active]) {
   box-shadow: inset 0 0 0 1px var(--color-border);
 }
 
+/* On dark bands the empty tiles stand out as blue panes, as photos would. */
+.theme-dark .placeholder-tile {
+  background:
+    radial-gradient(90% 80% at 15% 10%, rgb(142 214 255 / 0.55), transparent 60%),
+    radial-gradient(100% 90% at 100% 100%, rgb(0 63 209 / 0.9), transparent 70%),
+    linear-gradient(150deg, #1b4d7d, #005cff);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.theme-dark .placeholder-tile > span {
+  color: rgb(255 255 255 / 0.14);
+}
+
 /* Booth planner. */
 .booth-rect {
   transition:
@@ -474,28 +464,115 @@ ol[data-spy="on"] .step:not([data-active]) {
   stroke-width: 3;
 }
 
-/* Splash (6.1): shown only when the boot script set <html data-splash="on">. */
+/* Splash (owner point 22, frames splash/): shown only when the boot script set
+   <html data-splash="on">. --load (0..1) is the real loading progress. */
 html[data-splash="on"] [data-splash-overlay] {
   display: flex;
 }
 html[data-splash="on"] body {
   overflow: hidden;
 }
-.splash-logo {
-  animation: splash-breathe 2.4s var(--ease-in-out) infinite;
+html[data-splash="on"] .site-nav,
+html[data-splash="on"] .wa-float {
+  opacity: 0;
+  pointer-events: none;
 }
-@keyframes splash-breathe {
-  50% {
-    transform: scale(1.04);
-    filter: drop-shadow(0 0 24px rgb(1 162 255 / 0.6));
+.splash-guides > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.34;
+  animation: splash-draw 1.5s var(--ease-in-out) forwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+.splash-outline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splash-draw 1.5s var(--ease-in-out) forwards;
+  animation-delay: calc(650ms + var(--i) * 40ms);
+}
+@keyframes splash-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.splash-bar > div {
+  background: linear-gradient(90deg, #005cff, #00e0ff);
+  transform: scaleX(var(--load, 0));
+}
+.splash-mark,
+.splash-bar,
+.splash-skip {
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.7s var(--ease-out);
+}
+.splash[data-leave] .splash-mark {
+  opacity: 0;
+  transform: scale(1.35);
+}
+.splash[data-leave] :is(.splash-bar, .splash-skip) {
+  opacity: 0;
+}
+/* On the home page the corridor draws its own ripple from the same black. */
+.splash[data-leave="scene"] .splash-bg {
+  opacity: 0;
+}
+.splash[data-leave="scene"] {
+  pointer-events: none;
+}
+/* Elsewhere a round opening grows over the page. */
+@property --hole {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.splash[data-leave="page"] .splash-bg {
+  --hole: 0%;
+  mask-image: radial-gradient(circle farthest-corner at 50% 46%, transparent var(--hole), #000 calc(var(--hole) + 12%));
+  animation: splash-hole 1.1s var(--ease-in-out) forwards;
+}
+@keyframes splash-hole {
+  from {
+    --hole: -12%;
+  }
+  to {
+    --hole: 101%;
+  }
+}
+.splash-ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 40vmax;
+  aspect-ratio: 1;
+  margin: -20vmax;
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  opacity: 0;
+  transform: scale(0.1);
+}
+.splash[data-leave] .splash-ring {
+  animation: splash-ring 1.1s ease-out forwards;
+}
+.splash[data-leave] .splash-ring + .splash-ring {
+  animation-delay: 0.14s;
+}
+@keyframes splash-ring {
+  15% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.4);
   }
 }
 
-/* Page intro (6.12.11, frames in intro_every_pages/), recoloured to our blues:
-   1. dim: the current page darkens and a tagline appears;
-   2. rise: a glow climbs from the bottom until the colour fills the screen;
-   3. lift: the colour slides up and away, leaving the dark base;
-   4. arrive: the new page shows with a soft glow along the top that fades. */
+/* Page intro (6.12.11, frames in intro_every_pages/, ref. tibdigital.com), in our blues:
+   1. rise: the page blurs into the dark, a tagline appears, a glow climbs from the bottom until
+      the colour fills the screen;
+   2. fade: the colour fades back into the dark base;
+   3. reveal: the dark lifts, the new page comes into focus (blurred to sharp) under a soft glow
+      along the top (page-transition.tsx). */
 .intro-root {
   pointer-events: none;
   visibility: hidden;
@@ -505,40 +582,58 @@ html[data-splash="on"] body {
   visibility: visible;
 }
 .intro-dim {
-  background: rgb(0 46 150 / 0.72);
+  background: #020c13;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   opacity: 0;
-  transition: opacity 0.2s var(--ease-out);
+  transition: opacity 0.18s var(--ease-out);
 }
-.intro-root[data-stage="dim"] .intro-dim,
 .intro-root[data-stage="rise"] .intro-dim,
-.intro-root[data-stage="lift"] .intro-dim {
+.intro-root[data-stage="fade"] .intro-dim {
   opacity: 1;
+}
+.intro-root[data-stage="reveal"] .intro-dim {
+  transition-duration: 0.32s;
 }
 .intro-glow {
   background:
     radial-gradient(90% 55% at 50% 100%, #01a2ff 0%, #005cff 45%, transparent 80%),
     linear-gradient(0deg, #0a5fe8 0%, #0a5fe8 45%, transparent 100%);
   transform: translateY(100%);
-  transition: transform 0.38s var(--ease-in-out);
-}
-.intro-root[data-stage="dim"] .intro-glow {
-  transform: translateY(62%);
+  transition:
+    transform 0.26s cubic-bezier(0.5, 0, 0.3, 1) 0.04s,
+    opacity 0.2s ease-in;
 }
 .intro-root[data-stage="rise"] .intro-glow {
   transform: translateY(0) scaleY(1.3);
 }
-.intro-root[data-stage="lift"] .intro-glow {
-  transform: translateY(-140%) scaleY(1.4);
-  transition-duration: 0.42s;
+/* The colour fades back into the dark, from the top down (as on the reference). */
+.intro-root[data-stage="fade"] .intro-glow {
+  transform: translateY(18%) scaleY(1.3);
+  opacity: 0;
+}
+.intro-root[data-stage="reveal"] .intro-glow {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: none;
+}
+/* The new page comes into focus. Only its blocks, not main itself: a filter on main would move
+   the fixed layers inside it. */
+html[data-arrive] main > :not(canvas) {
+  animation: page-focus 0.42s var(--ease-out) both;
+}
+@keyframes page-focus {
+  from {
+    filter: blur(14px);
+  }
 }
 .intro-tagline {
   opacity: 0;
   transform: translateY(8px);
   transition:
-    opacity 0.2s,
-    transform 0.3s var(--ease-out);
+    opacity 0.12s,
+    transform 0.18s var(--ease-out);
 }
-.intro-root[data-stage="dim"] .intro-tagline,
 .intro-root[data-stage="rise"] .intro-tagline {
   opacity: 1;
   transform: none;
@@ -549,7 +644,7 @@ html[data-splash="on"] body {
   opacity: 0;
 }
 .intro-arrive[data-on] {
-  animation: intro-arrive 0.8s ease-out forwards;
+  animation: intro-arrive 0.5s ease-out forwards;
 }
 @keyframes intro-arrive {
   0% {
@@ -561,60 +656,25 @@ html[data-splash="on"] body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .splash-logo {
+  .marquee-track {
     animation: none;
   }
-}
-
-/* Background light strands (components/motion/background-lines.tsx). --p = page scroll 0..1. */
-.bg-lines {
-  --p: 0;
-  opacity: 0.55;
-}
-.bg-lines-svg {
-  transform: translate(-50%, -50%) translate(calc(var(--p) * -28vw), calc(var(--p) * 18vh)) rotate(calc(var(--p) * -24deg))
-    scale(calc(1 + var(--p) * 0.35));
-  will-change: transform;
-}
-.bg-line {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bg-line-sway 9s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.6s);
-}
-@keyframes bg-line-sway {
-  from {
-    transform: translateY(-6px) scaleY(0.97);
-  }
-  to {
-    transform: translateY(8px) scaleY(1.04);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bg-line {
-    animation: none;
-  }
-}
-
-/* Home closing CTA: the blue block grows with scroll (--g from ScrollGrow). */
-.finale-block {
-  --g: 1;
-  transform: scale(calc(0.55 + var(--g) * 0.45));
-  border-radius: calc(4rem - var(--g) * 1.5rem);
-}
-.finale-block > * {
-  opacity: clamp(0, calc((var(--g) - 0.6) * 3), 1);
-  transform: translateY(calc((1 - var(--g)) * 40px));
 }
 
 /* Home brand intro (components/home/brand-intro.tsx). */
-/* Scroll track: one screen of stage plus 5.3 screens of scroll (TOTAL in brand-intro.tsx). */
+/* Scroll track: one screen of stage plus 4.5 screens of scroll (TOTAL in brand-intro.tsx). */
 .brand-track {
-  height: calc(max(100svh, 40rem) * 6.3);
+  height: calc(max(100svh, 40rem) * 5.5);
 }
 .brand-track[data-still] {
   height: auto;
+}
+.brand-lines-start {
+  /* 4.5 = TOTAL in brand-intro.tsx: the strands' bright point stays in view while pinned. */
+  top: calc(max(100svh, 40rem) * 4.5);
+}
+.brand-track[data-still] .brand-lines-start {
+  top: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-track {
@@ -636,24 +696,6 @@ html[data-splash="on"] body {
 .brand-track[data-still] .brand-steps,
 .brand-track[data-still] .brand-hint {
   display: none;
-}
-/* Loader (once per session, before first paint via the boot script). */
-html[data-intro="on"] [data-intro-overlay] {
-  display: flex;
-}
-html[data-intro="on"] body {
-  overflow: hidden;
-}
-html[data-intro="on"] .site-nav {
-  opacity: 0;
-  pointer-events: none;
-}
-[data-intro-overlay] {
-  transition: opacity 0.5s ease-out;
-}
-[data-intro-overlay][data-done] {
-  opacity: 0;
-  pointer-events: none;
 }
 .brand-logo {
   opacity: 0;
@@ -691,20 +733,6 @@ html[data-intro="on"] .site-nav {
 .brand-what[data-on] .brand-what-list > :nth-child(3) {
   transition-delay: 0.16s;
 }
-.brand-what-body {
-  animation: brand-what-in 0.45s var(--ease-out);
-}
-@keyframes brand-what-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .brand-what-body {
-    animation: none;
-  }
-}
 html[data-brand-logo]:not([data-brand-docked]) .nav-logo {
   opacity: 0;
 }
@@ -740,4 +768,696 @@ html[data-nav-dark] .site-nav .nav-logo img {
     background 0.4s,
     box-shadow 0.4s,
     filter 0.4s;
+}
+
+/* Dark bands (owner points 2 and 13, ref. tibdigital.com): near-black blocks between white parts.
+   Their edges are straight; the passages to and from white are gradients (Dawn, data-line-in/out, .dusk).
+   clip-path keeps the band's own fixed light strands inside it. */
+.band-dark {
+  background: #020c13;
+  /* 1px beyond its edges: on scaled screens (125%, 150%) an edge can fall between two device
+     pixels, and the white page behind would show through as a hairline. */
+  clip-path: inset(-1px 0);
+}
+/* Two bands in a row overlap by a pixel for the same reason. */
+.band-dark + .band-dark {
+  margin-top: -1px;
+}
+/* Passages between the white page and a dark band (owner request of 2026-12-18): no block of its
+   own, the band reaches --merge beyond its edge (data-line-in above it, data-line-out below it).
+   The light strands run on unchanged behind it and are simply covered by the darkening gradient
+   (owner request of 2026-12-18: no spreading); the gradient belongs to the band itself, so no
+   white can show between the strands and the band while scrolling. */
+.band-dark[data-line-in],
+.band-dark[data-line-out] {
+  --merge: 90svh;
+}
+.band-dark[data-line-in] {
+  margin-top: var(--merge);
+  clip-path: inset(calc(-1 * var(--merge)) 0 -1px 0);
+}
+.band-dark[data-line-out] {
+  margin-bottom: var(--merge);
+  clip-path: inset(-1px 0 calc(-1 * var(--merge)) 0);
+}
+.band-dark[data-line-in][data-line-out] {
+  clip-path: inset(calc(-1 * var(--merge)) 0 calc(-1 * var(--merge)) 0);
+}
+.band-dark[data-line-in]::before,
+.band-dark[data-line-out]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--merge);
+  pointer-events: none;
+}
+/* Each passage tucks 2px under its band, so no hairline shows between them. */
+.band-dark[data-line-in]::before {
+  bottom: calc(100% - 2px);
+  background: linear-gradient(180deg, transparent, #9fd3ff 30%, #005cff 58%, #06307c 78%, #020c13);
+}
+.band-dark[data-line-out]::after {
+  top: calc(100% - 2px);
+  background: linear-gradient(0deg, transparent, #9fd3ff 30%, #005cff 58%, #06307c 78%, #020c13);
+}
+html[data-lines] .band-dark[data-line-in]::before {
+  background: linear-gradient(180deg, transparent 40%, rgb(0 52 190 / 0.45) 64%, #06307c 82%, #020c13 96%);
+}
+html[data-lines] .band-dark[data-line-out]::after {
+  background: linear-gradient(0deg, transparent 40%, rgb(0 52 190 / 0.45) 64%, #06307c 82%, #020c13 96%);
+}
+/* White into a dark band without strands: brand logos into the map (owner point 8). The gradient
+   is the band's own ::before, so there is no seam between two blocks. */
+.band-dark[data-dusk] {
+  margin-top: 55svh;
+  clip-path: inset(-55svh 0 -1px 0);
+}
+.band-dark[data-dusk]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 2px);
+  height: 55svh;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, #d9f2ff 22%, #01a2ff 48%, #005cff 62%, #06307c 80%, #020c13);
+}
+.brand-track .band-dark,
+.page-top {
+  clip-path: inset(-1px 0);
+}
+.page-top {
+  background:
+    radial-gradient(70% 34rem at 50% 0%, rgb(0 92 255 / 0.55), rgb(0 60 170 / 0.22) 55%, transparent 100%),
+    #020c13;
+}
+/* A dark band that ends the page runs straight into the footer; after white the footer begins
+   with a gradient (owner points 10 and 13). */
+main:has(> .band-dark:last-child) + .site-footer::before {
+  display: none;
+}
+
+/* Dawn: dark to white through a curved blue glow (frames background/). */
+.dawn {
+  clip-path: inset(-1px 0);
+  margin-top: -1px;
+  background:
+    linear-gradient(0deg, #fff 0%, rgb(255 255 255 / 0.9) 10%, transparent 34%),
+    radial-gradient(150% 92% at 50% 112%, #ffffff 34%, #d9f2ff 46%, #6fd6ff 55%, #00a8ff 64%, #005cff 74%, #06307c 86%, #020c13 100%);
+}
+
+/* Footer (footer.png in our palette): near-black with a glow rising from the bottom edge. */
+.site-footer {
+  background:
+    radial-gradient(62% 58% at 50% 108%, #00b8ff 0%, #005cff 34%, rgb(0 63 209 / 0.45) 62%, transparent 100%),
+    #020c13;
+}
+.site-footer::before {
+  content: "";
+  display: block;
+  height: clamp(9rem, 28svh, 16rem);
+  background: linear-gradient(180deg, #fff, #d9f2ff 18%, #01a2ff 45%, #005cff 60%, #06307c 80%, #020c13);
+}
+.footer-cta {
+  background: linear-gradient(180deg, #01a2ff, #00e0ff);
+  transition: filter 0.25s;
+}
+.footer-cta:hover {
+  filter: brightness(1.12);
+}
+.footer-word {
+  font-size: 11.6vw;
+  /* Room for the descender of the p: the light layer is masked to this box, so the box has to
+     reach below the descender, or the p is cut off. */
+  line-height: 1;
+  padding-bottom: 0.32em;
+  margin-bottom: -0.3em;
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.07);
+}
+/* Language pill in the navbar (language-switcher.tsx): tinted with its own text colour, so it reads
+   on the white and the dark navbar alike, and clearly lit on hover. */
+.lang-pill {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.lang-pill:hover,
+.lang-pill[aria-expanded="true"] {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+/* The light on the footer word (footer-word.tsx, frames footer/). */
+.footer-word-glow {
+  color: rgb(120 220 255 / 0.08);
+  -webkit-text-stroke: max(1.5px, 0.012em) #bdf0ff;
+  text-shadow:
+    0 0 0.06em rgb(0 224 255 / 0.7),
+    0 0 0.22em rgb(1 162 255 / 0.45);
+  -webkit-mask-image: radial-gradient(circle min(17vw, 19rem) at var(--mx, 50%) var(--my, 55%), #000 0 30%, transparent 72%);
+  mask-image: radial-gradient(circle min(17vw, 19rem) at var(--mx, 50%) var(--my, 55%), #000 0 30%, transparent 72%);
+}
+/* The pool of light under the word. */
+.footer-word-pool {
+  background: radial-gradient(50% 60% at 50% 85%, rgb(0 92 255 / 0.55), rgb(1 162 255 / 0.18) 55%, transparent 80%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+/* Scroll scenes (components/motion/scroll-scene.tsx) ------------------------------------------
+   --p (0..1) is the progress through a pinned scene. Without motion it stays 1: the final
+   state, not pinned. */
+.scene {
+  --p: 1;
+}
+html[data-motion="on"] .scene {
+  --p: 0;
+}
+.scene-stage {
+  position: relative;
+}
+html[data-motion="on"] .scene:not(.scene-lg) {
+  height: calc(var(--screens) * 100svh);
+}
+html[data-motion="on"] .scene:not(.scene-lg) > .scene-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+@media (min-width: 64rem) {
+  html[data-motion="on"] .scene-lg {
+    height: calc(var(--screens) * 100svh);
+  }
+  html[data-motion="on"] .scene-lg > .scene-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+html:not([data-motion="on"]) .scene-stage {
+  padding-block: 6rem;
+}
+
+/* Fireworks heading: every burst lights it up (--lit from firework-show.tsx). */
+.firework-title {
+  --on: var(--lit, 1);
+  color: color-mix(in srgb, #ffffff calc(var(--on) * 100%), #35506e);
+  text-shadow: 0 0 calc(var(--on) * 60px) rgb(0 184 255 / calc(var(--on) * 0.55));
+}
+.firework-stage > div {
+  opacity: clamp(0, calc(var(--p) * 9), 1);
+  transform: translateY(calc((1 - clamp(0, var(--p) * 5, 1)) * 8vh));
+}
+html:not([data-motion="on"]) .firework-stage > div {
+  transform: none;
+}
+
+/* Track record: a card drops into each slot in turn. */
+.record-slot {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1.5px dashed rgb(255 255 255 / 0.22);
+}
+.record-card {
+  --t: clamp(0, calc((var(--p) - 0.04 - var(--i) * 0.2) / 0.22), 1);
+  --e: calc(1 - (1 - var(--t)) * (1 - var(--t)));
+  opacity: clamp(0, calc(var(--t) * 3), 1);
+  transform: translateY(calc((1 - var(--e)) * -55svh)) scale(calc(1 + (1 - var(--e)) * 0.7)) rotate(calc((1 - var(--e)) * -16deg));
+  will-change: transform;
+}
+/* Solid cards with a crisp outline and a hard offset shadow (frames track-record/). */
+.record-card {
+  border: 2px solid #ffffff;
+  box-shadow: 7px 7px 0 var(--shade);
+}
+.record-blue {
+  background: #005cff;
+  --shade: #00e0ff;
+}
+.record-white {
+  background: #ffffff;
+  border-color: #020c13;
+  --shade: #005cff;
+}
+.record-cyan {
+  background: #00e0ff;
+  --shade: #ffffff;
+}
+.record-ink {
+  background: #0b2440;
+  --shade: #005cff;
+}
+.record-value {
+  font-size: clamp(2.3rem, 4.6vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.record-pill {
+  padding: 0.15em 0.65em;
+  border-radius: 999px;
+  background: #00e0ff;
+  color: #020c13;
+  font-weight: 800;
+  box-shadow: 4px 4px 0 #005cff;
+}
+.record-note {
+  opacity: clamp(0, calc((var(--p) - 0.84) * 9), 1);
+}
+
+/* Events arc: the cards travel up along a circle whose centre lies to their left. */
+.arc-cards {
+  display: flex;
+  gap: 1rem;
+  margin: 3rem -1.5rem 0;
+  padding-inline: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.arc-card {
+  flex: 0 0 82%;
+  scroll-snap-align: center;
+}
+.arc-line {
+  display: none;
+}
+@media (min-width: 64rem) {
+  html[data-motion="on"] :is(.arc-cards, .arc-line) {
+    --r: 74svh;
+    position: absolute;
+    left: 66%;
+    top: 50%;
+    margin: 0;
+    padding: 0;
+    display: block;
+    overflow: visible;
+  }
+  html[data-motion="on"] .arc-line {
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -2);
+    border-radius: 50%;
+    border: 1.5px dashed rgb(0 92 255 / 0.35);
+    mask-image: linear-gradient(90deg, transparent 62%, #000 82%);
+  }
+  html[data-motion="on"] .arc-card {
+    /* Offset from the middle, in cards. */
+    --o: calc(var(--i) - var(--p) * (var(--n) - 1));
+    --d: max(var(--o), calc(var(--o) * -1));
+    --a: calc(var(--o) * 46deg);
+    position: absolute;
+    width: min(44vw, 40rem, 76svh);
+    transform: translate(-50%, -50%) translate(calc(var(--r) * (cos(var(--a)) - 1)), calc(var(--r) * sin(var(--a)))) rotate(calc(var(--o) * 5deg))
+      scale(calc(1 - min(var(--d), 1.2) * 0.22));
+    filter: blur(calc(min(var(--d), 1.5) * 5px));
+    opacity: clamp(0, calc(1.7 - var(--d)), 1);
+    z-index: calc(10 - round(var(--d)));
+  }
+}
+@media (min-width: 64rem) {
+  html:not([data-motion="on"]) .arc-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+  }
+}
+
+/* Booth photos (ref. weflash.studio, owner requests of 2026-12-18): each photo comes in from the
+   top right and swings round in a closing circle into its place in the grid; later the wall
+   breaks up, every photo drifting outwards from the middle (--ox/--oy, the direction away from the
+   grid's centre), blurring as it goes. --t (moment), --sw (how far it swings round) and --fr (its
+   turn) are drawn per visit in scatter.tsx. */
+.photo-card {
+  --k: clamp(0, calc((var(--p) - 0.04 - var(--t, 0) * 0.45) / 0.3), 1);
+  --e: calc(1 - (1 - var(--k)) * (1 - var(--k)) * (1 - var(--k)));
+  /* Distance to its place and the angle on the circle (screen angles, y down): it starts at the
+     top right (-45deg) and swings clockwise by --sw while the circle closes. */
+  --r: calc((1 - var(--e)) * 90vmax);
+  --a: calc(-45deg + var(--e) * var(--e) * var(--sw, 180deg));
+  /* Breaking up at the end: outwards from the middle, slowly at first. */
+  --x: clamp(0, calc((var(--p) - 0.64 - var(--t, 0) * 0.12) / 0.2), 1);
+  --xx: calc(var(--x) * var(--x));
+  opacity: calc(clamp(0, var(--k) * 6, 1) - clamp(0, (var(--x) - 0.6) * 2.5, 1));
+  transform: translate(calc(var(--r) * cos(var(--a)) + var(--xx) * var(--ox, 0) * 70vw), calc(var(--r) * sin(var(--a)) + var(--xx) * var(--oy, 1) * 70vh))
+    rotate(calc((1 - var(--e)) * var(--fr, 24deg) + var(--xx) * var(--fr, 24deg) * 0.4)) scale(calc(1 + (1 - var(--e)) * 0.35 + var(--xx) * 0.25));
+  filter: blur(calc((1 - var(--e)) * 8px + var(--xx) * 10px));
+  will-change: transform;
+}
+.photos-title {
+  transform: translateY(-50%) scale(calc(1 - var(--p) * 0.16));
+  opacity: clamp(0, calc((0.5 - var(--p)) * 5), 1);
+}
+.photos-foot {
+  opacity: calc(clamp(0, (var(--p) - 0.5) * 8, 1) - clamp(0, (var(--p) - 0.66) * 8, 1));
+}
+html:not([data-motion="on"]) .photo-card {
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+html:not([data-motion="on"]) .photos-foot {
+  opacity: 1;
+}
+html:not([data-motion="on"]) .photos-title {
+  position: static;
+  transform: none;
+  opacity: 1;
+  margin-bottom: 3rem;
+}
+
+/* A number that rolls on with the active step (--now from StickySteps). */
+.roll {
+  height: 1lh;
+  overflow: hidden;
+}
+.roll.display {
+  line-height: 1;
+}
+.roll-track {
+  transform: translateY(calc(var(--now, 0) * -1lh));
+  transition: transform 0.7s var(--ease-out);
+}
+/* The number of "What we do" fades out towards its foot (frames first-chat/). */
+.roll-fade {
+  mask-image: linear-gradient(180deg, #000 25%, rgb(0 0 0 / 0.18) 92%);
+}
+.steps-dot {
+  transform: translateX(calc(var(--at, var(--n)) / var(--n) * 100%));
+}
+.steps-line {
+  transform: scaleX(calc(var(--at, var(--n)) / var(--n)));
+  transform-origin: left;
+}
+
+/* How we work: the drawings build up as their step is read (--s 0..1, --d when). */
+.process-panel {
+  background:
+    radial-gradient(80% 70% at 80% 10%, rgb(0 224 255 / 0.5), transparent 70%),
+    radial-gradient(90% 80% at 10% 100%, rgb(0 40 150 / 0.75), transparent 70%),
+    linear-gradient(150deg, #020c13 0%, #04307f 45%, #005cff 100%);
+}
+.process-scene {
+  opacity: 0;
+  transform: translateY(2rem) scale(0.97);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.8s var(--ease-out);
+}
+.process-scene[data-active],
+html:not([data-motion="on"]) .process-scene:nth-of-type(4) {
+  opacity: 1;
+  transform: none;
+}
+.process-scene :is(.draw, .pop, .drop) {
+  --g: clamp(0, calc((var(--s, 1) - var(--d)) * 7.2), 1);
+}
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--g));
+}
+.pop {
+  opacity: var(--g);
+  transform: translateY(calc((1 - var(--g)) * 26px));
+}
+.drop {
+  opacity: clamp(0, calc(var(--g) * 3), 1);
+  transform: translateY(calc((1 - var(--g)) * -90px));
+}
+.sway {
+  animation: beam-sway 4.6s ease-in-out infinite alternate;
+}
+@keyframes beam-sway {
+  from {
+    transform: rotate(calc(var(--r) - 7deg));
+  }
+  to {
+    transform: rotate(calc(var(--r) + 7deg));
+  }
+}
+
+/* Why brands come back: the heading parts, the mark grows, the reasons come out behind it and leave
+   again, then the mark grows further among the badges. */
+.brands-title {
+  transform: translateY(-50%);
+}
+.brands-title > span {
+  --t: clamp(0, calc((var(--p) - 0.03) / 0.18), 1);
+  transform: translateX(calc(var(--t) * var(--t) * -110vw));
+  filter: blur(calc(var(--t) * 14px));
+  opacity: calc(1 - var(--t) * 0.7);
+}
+.brands-title > span + span {
+  --t: clamp(0, calc((var(--p) - 0.07) / 0.18), 1);
+  transform: translateX(calc(var(--t) * var(--t) * 110vw));
+}
+/* The strand's points of light form the heading (home/line-word.tsx); the real letters come in
+   once the points are in place (--form 0..1). */
+.line-ink {
+  opacity: clamp(0, calc((var(--form, 1) - 0.8) / 0.2), 1);
+}
+html:not([data-motion="on"]) .brands-title {
+  position: static;
+  transform: none;
+}
+html:not([data-motion="on"]) .brands-title > span {
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+.reason-card {
+  --t: clamp(0, calc((var(--p) - 0.22 - var(--i) * 0.07) / 0.13), 1);
+  --o: clamp(0, calc((var(--p) - 0.66 - var(--i) * 0.035) / 0.1), 1);
+  --q: calc(var(--o) * var(--o));
+  --e: calc(1 - (1 - var(--t)) * (1 - var(--t)));
+  opacity: clamp(0, calc(var(--t) * 3 - var(--q) * 4), 1);
+  filter: blur(calc(var(--q) * 10px));
+  transform: translate(calc((1 - var(--e)) * var(--sx) * 24vw - var(--q) * var(--sx) * 45vw), calc((1 - var(--e)) * var(--sy) * 22svh)) scale(calc(0.55 + var(--e) * 0.45))
+    rotate(calc((1 - var(--e)) * var(--sx) * 10deg));
+}
+html:not([data-motion="on"]) .reason-card {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+html[data-logo-away] .nav-logo img {
+  opacity: 0;
+}
+html[data-nav-pin] .site-nav[data-hidden] {
+  transform: none;
+}
+
+/* Map of Medan: the street plan lies tilted; the camera moves in on the office. */
+.map-camera {
+  perspective: 1300px;
+}
+.map-plane {
+  position: absolute;
+  /* The office stays at this spot of the screen; everything turns and grows around it. */
+  left: 57%;
+  top: 70%;
+  width: max(104vw, 1050px);
+  aspect-ratio: 1240 / 1120;
+  transform-style: preserve-3d;
+  transform-origin: 60.16% 72.68%;
+  /* First the whole city from straight above (--fit from map-fit.tsx), then the camera tilts and
+     moves in on the office (--z 0..1). */
+  --z0: clamp(0, calc((var(--p) - 0.3) / 0.45), 1);
+  --z: calc(var(--z0) * var(--z0) * (3 - 2 * var(--z0)));
+  --ms: calc(var(--fit, 1) + (0.8 + var(--p) * 0.5 - var(--fit, 1)) * var(--z));
+  --mz: calc(var(--z) * (14deg - var(--p) * 8deg));
+  transform: translate(-60.16%, -72.68%) translate(calc((1 - var(--z)) * var(--fit-x, 0px)), calc((1 - var(--z)) * var(--fit-y, 0px)))
+    rotateX(calc(var(--z) * 54deg)) rotateZ(var(--mz)) scale(var(--ms));
+}
+.map-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--p) - 0.06 - var(--i) * 0.08) / 0.34, 1));
+}
+.map-comet {
+  stroke-dasharray: 0.07 1;
+  stroke-dashoffset: 0.07;
+  opacity: clamp(0, calc((var(--p) - 0.66) * 8), 1);
+  animation: map-comet 2.6s linear infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+@keyframes map-comet {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+.map-label,
+.map-pin {
+  position: absolute;
+  transform-origin: 50% 100%;
+  /* Upright towards the camera, and only half as small as the map while it is far away. */
+  transform: translate(-50%, -100%) rotateZ(calc(var(--mz) * -1)) rotateX(calc(var(--z) * -54deg)) scale(calc(0.45 + 0.55 / var(--ms)));
+}
+.map-label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 18px;
+  background: #7cc8ff;
+}
+.map-label {
+  padding-bottom: 0;
+  margin-top: -18px;
+}
+.map-pin {
+  --t: clamp(0, calc((var(--p) - 0.56) / 0.14), 1);
+  opacity: var(--t);
+  filter: drop-shadow(0 0 26px rgb(0 224 255 / 0.9));
+}
+.map-beam {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 5rem;
+  height: 60svh;
+  margin-left: -2.5rem;
+  background: linear-gradient(0deg, rgb(0 184 255 / 0.55), transparent);
+  clip-path: polygon(38% 100%, 62% 100%, 100% 0, 0 0);
+}
+/* Phones: the office card needs the bottom, so the map sits higher and smaller. */
+@media (max-width: 47.99rem) {
+  .map-plane {
+    left: 66%;
+    top: 62%;
+    width: max(104vw, 640px);
+  }
+}
+.map-shade {
+  background:
+    linear-gradient(180deg, #020c13 6%, transparent 34%),
+    linear-gradient(0deg, #020c13 0%, rgb(2 12 19 / 0.55) 12%, transparent 26%);
+}
+@media (max-width: 47.99rem) {
+  .map-shade {
+    background:
+      linear-gradient(180deg, #020c13 34%, rgb(2 12 19 / 0.7) 44%, transparent 56%),
+      linear-gradient(0deg, #020c13 0%, transparent 18%);
+  }
+}
+.map-office {
+  opacity: clamp(0, calc((var(--p) - 0.68) * 7), 1);
+}
+/* Without motion nothing rolls, so the step counters would stay on the first step. */
+html:not([data-motion="on"]) :is(.roll, .roll + div, .steps-line, .steps-ui) {
+  display: none;
+}
+html:not([data-motion="on"]) .map-comet {
+  animation: none;
+  opacity: 0;
+}
+html:not([data-motion="on"]) .scene-stage:has(.map-camera) {
+  height: 100svh;
+  padding: 0;
+}
+
+/* Top of /booths: the title floats in a turning cloud of photos (frames foto/033-044); while
+   scrolling the camera flies through it (--p from ScrollScene). */
+/* /booths intro (frames foto/, ref. weflash.studio/projekte): a ring of photos circles round the
+   title; the cards keep facing the camera. They come in one by one in a random order (--d from
+   cloud-reveal.tsx), each swinging round the ring into its place, and on scroll the ring whirls
+   on, opens up and fades while the list rises into its place (--p). */
+.cloud-view {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  opacity: clamp(0, calc(1 - (var(--p, 0) - 0.25) * 2.2), 1);
+  filter: brightness(calc(1 - clamp(0, (var(--p, 0) - 0.2) * 1.6, 0.7)));
+}
+/* The ring is tipped towards the camera: the far half runs above the title, the near half below. */
+.cloud-tilt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg);
+}
+.cloud-ring {
+  --r: clamp(13rem, 36vw, 34rem);
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  translate: 0 calc(var(--p, 0) * -12svh) calc(var(--p, 0) * 300px);
+  transform: rotateY(calc(var(--p, 0) * 220deg));
+}
+.cloud-ring > li {
+  --size: calc(var(--w) * clamp(5.5rem, 12vw, 13rem));
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 16 / 11;
+  margin: calc(var(--size) * -0.344) 0 0 calc(var(--size) / -2);
+  transform-style: preserve-3d;
+  transform: rotateY(var(--a)) translateZ(var(--r)) translateY(calc(var(--y) * min(9svh, 5rem)));
+  transition: rotate 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+}
+/* Coming in: a card starts further back round the ring and swings into its place. */
+html[data-motion="on"] .cloud-ring:not([data-shown]) > li {
+  rotate: y -150deg;
+}
+/* Turned back towards the camera, so every card shows its face wherever it is on the ring. */
+.cloud-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: clamp(0.8rem, 1.4vw, 1.25rem);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.9);
+  transform: rotateY(calc(var(--p, 0) * -220deg)) rotateY(calc(var(--a) * -1)) rotateY(var(--tilt));
+  transition:
+    opacity 0.7s var(--ease-out),
+    scale 0.9s var(--ease-out),
+    filter 0.8s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+html[data-motion="on"] .cloud-ring:not([data-shown]) .cloud-card {
+  opacity: 0;
+  scale: 0.55;
+  filter: blur(10px);
+}
+@keyframes cloud-ring {
+  to {
+    rotate: y 360deg;
+  }
+}
+@keyframes cloud-face {
+  to {
+    rotate: y -360deg;
+  }
+}
+html[data-motion="on"] .cloud-ring {
+  animation: cloud-ring 45s linear infinite;
+}
+html[data-motion="on"] .cloud-card {
+  animation: cloud-face 45s linear infinite;
+}
+.cloud-title {
+  opacity: clamp(0, calc((0.55 - var(--p, 0)) * 3.5), 1);
+  filter: blur(calc(clamp(0, var(--p, 0) - 0.15, 1) * 30px));
+  transform: scale(calc(1 - var(--p, 0) * 0.12));
+}
+html:not([data-motion="on"]) :is(.cloud-view, .cloud-ring, .cloud-title) {
+  translate: none;
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+html:not([data-motion="on"]) .cloud-stage {
+  min-height: 100svh;
+}
+
+/* Booth list (/booths): each card rises from below, tipped back, and straightens (ref. weflash). */
+html[data-motion="on"] [data-reveal="rise"]:not([data-revealed]) {
+  opacity: 0;
+  transform: perspective(1200px) translateY(12rem) rotateX(36deg) scale(0.84);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sway {
+    animation: none;
+  }
 }

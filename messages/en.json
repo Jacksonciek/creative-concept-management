@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "siteName": "Creative Concept Management",
-    "titleDefault": "Creative Concept Management | Event Organizer in Medan & Jakarta",
-    "description": "Creative Concept Management (CCM) is an event organizer from Medan, founded in 2022: education expos, travel fairs, property expos, mall booths in Medan, Batam and Jakarta, plus private and B2B events.",
+    "titleDefault": "Creative Concept Management | Event Organizer in Medan & Jakarta, Indonesia",
+    "description": "Creative Concept Management (CCM) is an Indonesian event organizer, established in Medan in 2022. Expos, mall booths, rundown and show management in Medan, Batam, Jakarta and Tangerang.",
     "events": "Events & Portfolio",
-    "eventsDescription": "Every Creative Concept Management event: Centre Point Education Expo, Astindo Travel Fair, Malaysia Property Expo, booths in dozens of malls, and private events.",
+    "eventsDescription": "The full record of Creative Concept Management: Centre Point Education Expo, Astindo Travel Fair, Malaysia Property Expo, mall booths across Indonesia, and private events.",
     "services": "Event Organizer Services",
     "servicesDescription": "Expo organizing, mall booth design and build, mall and venue partnerships, rundown and show management, private and B2B events.",
     "about": "About CCM",
@@ -12,7 +12,11 @@
     "contact": "Contact & Collaboration",
     "contactDescription": "Reach Creative Concept Management on WhatsApp, by email, or at our office in Medan.",
     "privacy": "Privacy Policy",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "booths": "Mall Booth Design & Build",
+    "boothsDescription": "Every mall booth designed, built and run by Creative Concept Management in Medan, Batam, Jakarta and Tangerang, newest first.",
+    "partners": "Brands & Partners",
+    "partnersDescription": "The brands, venues and organizers that Creative Concept Management has worked with."
   },
   "Nav": {
     "home": "Home",
@@ -39,14 +43,14 @@
     "zh-CN": "简体中文"
   },
   "Footer": {
+    "ready": "Ready when you are",
+    "title": "Let's build your",
+    "accent": "next event.",
+    "cta": "Start your event",
     "tagline": "An event organizer from Medan. Expos, mall booths and events, handled from concept to show day.",
     "explore": "Explore",
-    "contact": "Contact",
-    "office": "Office",
-    "openMaps": "Open in Google Maps",
     "privacy": "Privacy Policy",
     "rights": "© {year} Creative Concept Management. All rights reserved.",
-    "est": "Est. {year} · Medan, Indonesia",
     "emailNote": "Outside Indonesia? Reach us by email."
   },
   "WhatsApp": {
@@ -65,7 +69,9 @@
       "services": "From idea to stage.",
       "about": "Medan first, now further.",
       "contact": "Let's make the next one.",
-      "privacy": "Your data, clear rules."
+      "privacy": "Your data, clear rules.",
+      "booths": "Built to stop people.",
+      "partners": "In good company."
     }
   },
   "Phase": {
@@ -105,8 +111,7 @@
     "lead": "Our annual education expo returns to the atrium of Centre Point Mall Medan. Universities, schools and course providers under one roof, and you can pick your booth straight from the floor plan.",
     "ctaBooth": "Pick & Book a Booth",
     "ctaPlan": "See the atrium plan",
-    "tour": "3D atrium tour coming soon",
-    "scroll": "Scroll",
+    "tour": "Step inside the booth",
     "countdown": {
       "label": "Until opening day",
       "days": "days",
@@ -124,22 +129,20 @@
     "events": "events, expos & activations",
     "venues": "malls & venues",
     "cities": "cities in Indonesia",
-    "editions": "editions of Centre Point Education Expo"
+    "editions": "editions of Centre Point Education Expo",
+    "body": "It started with one expo in Medan. Since then the list has only grown, and every number below comes from events we actually ran."
   },
   "Flagship": {
-    "eyebrow": "Flagship expos",
     "title": "The events that",
     "accent": "built our name.",
     "body": "Shows we build from scratch: concept, sponsors and exhibitors, layout, production, all the way to the last visitor leaving.",
     "viewAll": "See all events"
   },
   "Activations": {
-    "eyebrow": "Mall booths",
-    "title": "Medan today,",
-    "accent": "Jakarta next week.",
+    "title": "Booths that",
+    "accent": "pull a crowd.",
     "body": "We negotiate with mall management, design and build the booth, then run it for the whole activation. Here is part of our calendar.",
-    "viewAll": "See all booths",
-    "more": "+{count} more events"
+    "viewAll": "View all {count} booths"
   },
   "Services": {
     "eyebrow": "What we do",
@@ -196,7 +199,6 @@
     }
   },
   "Why": {
-    "eyebrow": "For clients & partners",
     "title": "Why brands",
     "accent": "come back.",
     "items": {
@@ -210,17 +212,16 @@
       },
       "3": {
         "title": "Proven again and again",
-        "body": "We have run Centre Point Education Expo every year since 2023, and booth clients follow us from city to city."
+        "body": "Centre Point Education Expo keeps coming back, edition after edition, and booth clients take us with them to the next city."
       },
       "4": {
         "title": "Ready for bigger shows",
         "body": "From Medan we are moving into Jakarta for larger expos and activations."
       }
-    }
-  },
-  "Cities": {
-    "title": "Cities we have worked in",
-    "body": "Medan is home. Jakarta, Batam and Tangerang are what comes next."
+    },
+    "partners": "Brands we have worked with",
+    "partnersSoon": "Logos are on their way. The empty frames show where they will go.",
+    "partnersAll": "View all brands"
   },
   "Paths": {
     "title": "Who are you",
@@ -447,83 +448,51 @@
     "body": "The link may have changed. Head back home or browse our events.",
     "home": "Back to home"
   },
-  "Finale": {
-    "eyebrow": "Ready when you are",
-    "title": "Your next event,",
-    "accent": "built together.",
-    "cta": "Plan an Event"
-  },
   "BrandIntro": {
-    "loading": "Loading",
+    "h1": "Creative Concept Management, event organizer in Medan and Jakarta, Indonesia",
     "scroll": "Scroll",
-    "showreel": "Teaser",
     "cards": {
       "1": {
-        "top": "What if your",
-        "big": "event",
-        "bottom": "became the talk of the town?"
+        "kicker": "The problem",
+        "top": "Too many vendors,",
+        "big": "no one in charge."
       },
       "2": {
-        "top": "booths that",
-        "big": "STOP PEOPLE.",
-        "bottom": "in any mall."
+        "kicker": "The problem",
+        "top": "The booth runs late,",
+        "big": "the mall says no."
       },
       "3": {
-        "top": "Expos, mall booths,",
-        "big": "brand activations",
-        "bottom": "one team from start to finish"
+        "kicker": "The problem",
+        "top": "Then show day comes",
+        "big": "and nothing is ready."
       },
       "4": {
-        "top": "Medan · Batam",
-        "big": "Jakarta",
-        "bottom": "· Tangerang, and the next city"
+        "kicker": "The answer",
+        "top": "One team that runs it all,",
+        "big": "from idea to show day."
       }
     },
-    "stops": {
-      "1": {
-        "top": "From an empty floor plan",
-        "big": "to a full expo.",
-        "label": "Centre Point Education Expo",
-        "tag": "Expo"
-      },
-      "2": {
-        "top": "Mall booths",
-        "big": "people stop at.",
-        "label": "Mall booths",
-        "tag": "Medan · Batam · Jakarta"
-      },
-      "3": {
-        "top": "Concept, build,",
-        "big": "and the big day.",
-        "label": "Brand activations",
-        "tag": "Concept · Production"
-      }
-    },
-    "skip": "Skip",
-    "ring": [
-      "Expos",
-      "Booths",
-      "Malls",
-      "Venues",
-      "Rundown",
-      "Stage",
-      "Talent",
-      "Private",
-      "Corporate",
-      "Activations"
-    ],
-    "what": {
-      "title": "What we do",
-      "note": "Medan, Batam, Jakarta, Tangerang and the next city. From the first call to the last booth taken down.",
-      "open": "See all services",
-      "words": {
-        "expo": "EXPO",
-        "booth": "BOOTH",
-        "venue": "VENUE",
-        "rundown": "SHOW",
-        "private": "HOST",
-        "b2b": "MEET"
-      }
-    }
+    "introducing": "Introducing"
+  },
+  "Map": {
+    "title": "Three malls in Medan.",
+    "accent": "One office behind them.",
+    "body": "Centre Point Mall, Sun Plaza and Delipark Mall are a short drive from our door, so a site visit never has to wait.",
+    "office": "CCM office, Edu Creative",
+    "officeBody": "Medan, North Sumatra. Come by for a coffee and bring your idea.",
+    "open": "Open in Google Maps"
+  },
+  "BoothsPage": {
+    "eyebrow": "Mall booths",
+    "title": "Every booth",
+    "accent": "we have built.",
+    "lead": "{count} booths in malls and venues, from the newest to the first. Open one to see where and when it stood."
+  },
+  "PartnersPage": {
+    "eyebrow": "Brands & partners",
+    "title": "The brands",
+    "accent": "we work with.",
+    "lead": "Behind every expo and booth there is a brand that trusted us with it."
   }
 }

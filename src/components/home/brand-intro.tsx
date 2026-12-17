@@ -2,43 +2,39 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@/i18n/navigation";
-import { INTRO_SESSION_KEY } from "@/components/motion/boot";
-import { SERVICE_ICONS, SERVICE_KEYS, type ServiceKey } from "@/content/services";
+import { Link, useRouter } from "@/i18n/navigation";
+import { Countdown } from "@/components/motion/countdown";
+import { LineField } from "@/components/motion/line-field";
+import { splashBus } from "@/components/motion/splash-bus";
 import logoFull from "../../../public/brand/ccm-logo-white.webp";
 import markWhite from "../../../public/brand/ccm-mark-white-lg.png";
-import markNavy from "../../../public/brand/ccm-mark-navy-lg.png";
 import type { BrandField } from "./brand-field";
-import type { Corridor, Rect, Slide, Stop, WallCard } from "./intro-corridor";
-import type { MatrixCard, Poster } from "./matrix-card";
-import type { RadialLoader } from "./radial-loader";
+import type { CardText, Corridor, Rect, WallCard } from "./intro-corridor";
+import { diveIntoBooth } from "./booth-dive";
+import type { MatrixCard } from "./matrix-card";
 
 /**
- * Top of the home page, up to and including the "What we do" screen (owner request 2026-12-14:
- * the opening of skhiladze.com as in frames intro/001-065, in its colours, with our own copy):
- *  - once per session, the radial loader (radial-loader.ts, frames 001-007): an orange dot runs
- *    round a ring of ticks, labels, spokes and poster wedges appear; then the name breaks into
- *    particles that sweep into the vanishing point and the corridor takes over;
- *  - a scroll-driven corridor (intro-corridor.ts, frames 007-046): the showreel card plays
- *    teaser slides by itself; scrolling moves the camera to cards 1-3 and then card 4, the CCM
- *    logo card;
- *  - more scroll breaks card 4 into particles (brand-field.ts) that sweep over and settle on the
- *    chevron grid of the "What we do" card (matrix-card.ts, frames 047-065), while the numbered
- *    service list shows on the left and the logo flies into the navbar (frames logo-navbar/).
- * Everything after the loader follows the scroll position, so it also runs backwards.
+ * Top of the home page, up to and including the upcoming event (owner points 5, 6, 8 and 22,
+ * frames intro/007-065 of skhiladze.com with our own copy, palette and assets):
+ *  - the splash (splash.tsx) bursts into a scroll-driven corridor (intro-corridor.ts): four
+ *    hanging cards tell who we are (welcome, the problem, the solution, the CCM logo);
+ *  - more scroll breaks the logo card into particles (brand-field.ts) that sweep over and settle
+ *    on the booth card (matrix-card.ts, the slot of the future 3D booth), while the upcoming
+ *    event shows on the left over the flowing gradient, the light strands rush in
+ *    (line-field.tsx) and the logo flies into the navbar.
+ * Everything after the opening follows the scroll position, so it also runs backwards.
  * Under reduced motion (or without WebGL) the screen starts in its final state.
  */
 
-// Scroll lengths in screen heights: four card moves, the dissolve, a rest on "What we do". The
-// track height in globals.css (.brand-track) is 1 + TOTAL screens. Within the card moves the
+// Scroll lengths in screen heights: three card moves, the dissolve, a rest on the upcoming event.
+// The track height in globals.css (.brand-track) is 1 + TOTAL screens. Within the card moves the
 // scroll only picks the card: the camera glides to it on its own (GLIDE_MS) and the page snaps
 // to that card once scrolling stops, as on the reference.
-const START = 0;
 const CARD = 0.8;
 const DISSOLVE = 1.1;
 const REST = 1;
-const TOTAL = START + 4 * CARD + DISSOLVE + REST;
-const LOADER_MIN_MS = 3200;
+const LAST = 4; // index of the logo card
+const TOTAL = LAST * CARD + DISSOLVE + REST;
 const GLIDE_MS = 1300;
 // The camera follows the eased glide through a critically damped spring (rad/s), so a new pick
 // in the middle of a glide carries on from the camera's current speed instead of jerking.
@@ -61,66 +57,48 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const lerpRect = (a: Rect, b: Rect, t: number): Rect => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t) });
 const toRect = (r: DOMRect): Rect => ({ x: r.left, y: r.top, w: r.width, h: r.height });
 
-/** Scroll position in cards (0..4, unclamped above) and dissolve progress (0..1) for scroll units u. */
+/** Scroll position in cards (0..LAST, unclamped above) and dissolve progress (0..1) for scroll units u. */
 function phases(u: number) {
-  return { c: Math.max(0, u - START) / CARD, k: clamp01((u - START - 4 * CARD) / DISSOLVE) };
+  return { c: Math.max(0, u) / CARD, k: clamp01((u - LAST * CARD) / DISSOLVE) };
 }
 
-export type ServiceWork = Record<ServiceKey, { title: string; href: string }[]>;
+export type Upcoming = { href: string; name: string; edition: string; venue?: string; dates: string; startDate?: string };
 
-export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork }) {
+export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upcoming }) {
   const t = useTranslations("BrandIntro");
-  const ts = useTranslations("Services");
+  const th = useTranslations("Hero");
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const corridorRef = useRef<HTMLCanvasElement>(null);
   const fieldRef = useRef<HTMLCanvasElement>(null);
   const matrixRef = useRef<HTMLCanvasElement>(null);
-  const loaderRef = useRef<HTMLCanvasElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const logoRef = useRef<HTMLDivElement>(null);
-  const navyRef = useRef<HTMLImageElement>(null);
   const nameRef = useRef<HTMLImageElement>(null);
-  const matrixApi = useRef<MatrixCard | null>(null);
-  const skipRef = useRef<() => void>(() => {});
-  const [done, setDone] = useState(false);
   const [stop, setStop] = useState(0);
   const [landed, setLanded] = useState(false);
   const [still, setStill] = useState(false);
-  const [active, setActive] = useState(0);
-  // Read once: an unmount/remount (dev Strict Mode) must not lose the loader.
-  const playRef = useRef<boolean | null>(null);
 
-  const slides: Slide[] = ["1", "2", "3", "4"].map((k) => ({ top: t(`cards.${k}.top`), big: t(`cards.${k}.big`), bottom: t(`cards.${k}.bottom`) }));
-  const stops: Stop[] = ["1", "2", "3"].map((k) => ({ top: t(`stops.${k}.top`), big: t(`stops.${k}.big`), label: t(`stops.${k}.label`), tag: t(`stops.${k}.tag`) }));
-  const posters: Poster[] = SERVICE_KEYS.map((k) => ({ word: t(`what.words.${k}`), icon: SERVICE_ICONS[k] }));
-  const ring = t.raw("ring") as string[];
-  const showreel = t("showreel");
-  const textKey = JSON.stringify({ slides, stops, showreel, wall, posters, ring });
-
-  useEffect(() => {
-    matrixApi.current?.show(active);
-  }, [active]);
+  const text = (k: string): CardText => ({
+    kicker: t(`cards.${k}.kicker`),
+    top: t(`cards.${k}.top`),
+    big: t(`cards.${k}.big`),
+    // The problem cards carry two lines only; the rest is optional.
+    bottom: t.has(`cards.${k}.bottom`) ? t(`cards.${k}.bottom`) : "",
+    label: t.has(`cards.${k}.label`) ? t(`cards.${k}.label`) : "",
+    tag: t.has(`cards.${k}.tag`) ? t(`cards.${k}.tag`) : "",
+  });
+  const cards = [text("1"), text("2"), text("3"), text("4")];
+  const textKey = JSON.stringify({ cards, wall, intro: t("introducing") });
 
   useEffect(() => {
     const root = document.documentElement;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    playRef.current ??= root.dataset.intro === "on";
-    const playLoader = playRef.current && !sessionStorage.getItem(INTRO_SESSION_KEY);
-    if (playLoader) root.dataset.intro = "on";
     const track = trackRef.current!;
     const stage = stageRef.current!;
     const logoEl = logoRef.current!;
-    const navy = navyRef.current!;
     const name = nameRef.current!;
-    const { slides, stops, showreel, wall, posters, ring } = JSON.parse(textKey) as {
-      slides: Slide[];
-      stops: Stop[];
-      showreel: string;
-      wall: WallCard[];
-      posters: Poster[];
-      ring: string[];
-    };
+    const { cards, wall, intro } = JSON.parse(textKey) as { cards: CardText[]; wall: WallCard[]; intro: string };
     const font = getComputedStyle(document.body).fontFamily;
     root.dataset.brandLogo = "";
 
@@ -128,10 +106,8 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
     let field: BrandField | null = null;
     let corridor: Corridor | null = null;
     let matrix: MatrixCard | null = null;
-    let loader: RadialLoader | null = null;
     let cardLogo: Rect | null = null;
     let static_ = reduced;
-    let introOver = !playLoader;
     let u = 0; // smoothed scroll position in screen heights
     let raf = 0;
     let lastDocked: boolean | null = null;
@@ -169,12 +145,12 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
         snapY = null;
         base = pick;
       }
-      if (c >= 4) next = base = 4;
+      if (c >= LAST) next = base = LAST;
       else if (snapY !== null) next = pick;
-      else if (c > base + PICK) next = Math.min(4, Math.max(base + 1, Math.ceil(c - PICK)));
+      else if (c > base + PICK) next = Math.min(LAST, Math.max(base + 1, Math.ceil(c - PICK)));
       else if (c < base - PICK) next = Math.max(0, Math.min(base - 1, Math.floor(c + PICK)));
       else next = base;
-      if (static_) next = 4;
+      if (static_) next = LAST;
       if (next !== pick) {
         pick = next;
         glide.from = glide.from + (glide.to - glide.from) * easeInOut(clamp01((now - glide.at) / glide.dur));
@@ -197,27 +173,23 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
         }
       }
       // The dissolve waits until the camera has reached the logo card.
-      const kRaw = travel > 3.98 ? phases(u).k : 0;
+      const kRaw = travel > LAST - 0.02 ? phases(u).k : 0;
       kShown = static_ || Math.abs(kRaw - kShown) < 0.001 ? kRaw : kShown + (kRaw - kShown) * 0.14;
       const k = kShown;
       corridor?.set(travel, k);
       field?.setProgress(k);
 
-      const s = Math.min(4, Math.round(travel));
+      const s = Math.min(LAST, Math.round(travel));
       if (s !== lastStop) setStop((lastStop = s));
       const isLanded = k > 0.85;
       if (isLanded !== lastLanded) setLanded((lastLanded = isLanded));
-      stage.style.setProperty("--k", String(k));
+      stage.style.setProperty("--k", k.toFixed(4));
+      // The light strands rush in while the card breaks up (line-field.tsx).
+      stage.style.setProperty("--grow", smooth(0.45, 1, k).toFixed(4));
       // The navbar stays put while the intro track is on screen.
       root.dataset.navHold = String(Math.round(tg.end + innerHeight * 0.6));
-      // Transparent dark glass navbar while the dark intro is behind it (owner 2026-12-14).
-      const navDark = track.getBoundingClientRect().bottom > 72;
-      if (navDark !== ("navDark" in root.dataset)) {
-        if (navDark) root.dataset.navDark = "";
-        else delete root.dataset.navDark;
-      }
 
-      // The logo: from card 4 straight into the navbar while the card breaks up.
+      // The logo: from the last card straight into the navbar while the card breaks up.
       const nav = document.querySelector<HTMLElement>(".nav-logo img");
       const d = static_ ? 1 : ease(smooth(0.05, 0.8, k));
       if (nav) {
@@ -230,8 +202,6 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
         logoEl.style.transform = `translate3d(${r.x}px, ${r.y}px, 0) scale(${r.w / from.w})`;
       }
       logoEl.style.opacity = k > 0 ? "1" : "0";
-      // The navbar is dark glass over the intro, so the mark lands white (no navy crossfade).
-      navy.style.opacity = "0";
       name.style.opacity = String(1 - smooth(0, 0.35, d));
       const docked = d >= 0.999;
       if (docked !== lastDocked) {
@@ -244,12 +214,12 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
     };
     // Once scrolling stops among the cards, settle the page on the picked card.
     const snap = () => {
-      if (static_ || root.dataset.intro) return;
+      if (static_ || root.dataset.splash) return;
       const tg = target();
-      if (tg.u >= START + 4 * CARD) return;
+      if (tg.u >= LAST * CARD) return;
       const len = track.offsetHeight - stage.offsetHeight;
       const top = track.getBoundingClientRect().top + scrollY;
-      const y = top + ((START + pick * CARD) / TOTAL) * len;
+      const y = top + ((pick * CARD) / TOTAL) * len;
       if (Math.abs(y - scrollY) > 2) {
         snapY = Math.round(y);
         scrollTo({ top: y, behavior: "smooth" });
@@ -294,48 +264,7 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
       setStill(true);
     };
 
-    const endIntro = () => {
-      if (introOver) return;
-      introOver = true;
-      sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-      corridor?.start();
-      overlayRef.current?.style.setProperty("background", "transparent");
-      const finish = () => {
-        setDone(true);
-        delete root.dataset.intro;
-        loader?.dispose();
-      };
-      if (loader) loader.exit(finish);
-      else finish();
-    };
-
     (async () => {
-      let loaded = 0;
-      let shown = 0;
-      let skipped = false;
-      const started = performance.now();
-      if (playLoader) {
-        scrollTo(0, 0);
-        skipRef.current = () => (skipped = true);
-        const { createRadialLoader } = await import("./radial-loader");
-        if (disposed) return;
-        await document.fonts?.ready;
-        loader = createRadialLoader(loaderRef.current!, {
-          name: ["Creative", "Concept", "Management"],
-          labels: ring,
-          posters,
-          font,
-        });
-        const tick = () => {
-          if (disposed || introOver) return;
-          shown = skipped ? 1 : Math.max(shown, Math.min((performance.now() - started) / LOADER_MIN_MS, loaded));
-          loader?.setProgress(shown);
-          if (shown < 1) requestAnimationFrame(tick);
-          else endIntro();
-        };
-        requestAnimationFrame(tick);
-      }
-
       const logo = new Image();
       logo.src = logoFull.src;
       const [{ createBrandField }, corridorMod, { createMatrixCard }] = await Promise.all([
@@ -345,16 +274,13 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
         logo.decode().catch(() => {}),
         document.fonts?.ready,
       ]);
-      loaded = 0.8;
       if (disposed) return;
+      splashBus.progress = 0.7;
 
-      matrix = createMatrixCard(matrixRef.current!, posters, { font, animate: !reduced });
-      matrixApi.current = matrix;
+      matrix = createMatrixCard(matrixRef.current!, { font, animate: !reduced });
       try {
         field = createBrandField(fieldRef.current!, { animate: !reduced });
-        if (corridorMod) {
-          corridor = corridorMod.createCorridor(corridorRef.current!, { slides, stops, wall, showreel, logo, font });
-        }
+        if (corridorMod) corridor = corridorMod.createCorridor(corridorRef.current!, { cards, wall, logo, font, intro });
       } catch {
         corridor?.dispose();
         corridor = null;
@@ -362,8 +288,11 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
       if (!corridor) goStatic();
       remeasure();
       u = target().u;
-      loaded = 1;
-      if (introOver) corridor?.start();
+      // The splash opens the corridor when it has finished; without a splash it starts at once.
+      const scene = corridor;
+      if (root.dataset.splash && scene) splashBus.open = () => scene.start(true);
+      else scene?.start(false);
+      splashBus.progress = 1;
       schedule();
     })();
 
@@ -379,130 +308,99 @@ export function BrandIntro({ wall, work }: { wall: WallCard[]; work: ServiceWork
       field?.dispose();
       corridor?.dispose();
       matrix?.dispose();
-      loader?.dispose();
-      matrixApi.current = null;
+      splashBus.open = null;
+      splashBus.progress = 0;
       delete root.dataset.brandLogo;
       delete root.dataset.brandDocked;
       delete root.dataset.navHold;
-      delete root.dataset.navDark;
-      delete root.dataset.intro;
     };
   }, [textKey]);
 
-  const key = SERVICE_KEYS[active];
-
   return (
     <>
-      <section ref={trackRef} aria-labelledby="brand-what" className="brand-track relative" data-still={still ? "" : undefined}>
-        <div ref={stageRef} className="theme-dark sticky top-0 h-svh min-h-[40rem] overflow-hidden bg-[#090c12]">
+      <section ref={trackRef} data-brand-intro aria-labelledby="upcoming-title" className="brand-track relative" data-still={still ? "" : undefined}>
+        {/* Where the light strands of the page begin: the moment the upcoming event has settled. */}
+        <span aria-hidden data-lines-start className="brand-lines-start absolute" />
+        <div ref={stageRef} data-dark className="band-dark theme-dark sticky top-0 h-svh min-h-[40rem] overflow-hidden">
           <canvas ref={corridorRef} aria-hidden className="brand-corridor absolute inset-0 size-full" />
-          {/* Particles over the plain screen that replaces the corridor; the card fades in over them. */}
+          {/* The flowing gradient that replaces the corridor, with the particles over it. */}
           <canvas ref={fieldRef} aria-hidden className="pointer-events-none absolute inset-0 size-full" />
+          <LineField tone="dark" className="!z-[1]" />
 
-          <h1 className="sr-only">Creative Concept Management</h1>
-          <div className="brand-what relative z-10 mx-auto grid h-full max-w-[90rem] items-center gap-6 px-6 pb-8 pt-24 md:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] md:gap-12 max-md:content-start" data-on={landed ? "" : undefined}>
-            <div className="brand-what-list max-md:order-2">
-              <h2 id="brand-what" className="flex items-center gap-3 text-base font-semibold text-[#f2f2ef]">
-                <svg aria-hidden viewBox="0 0 40 12" className="h-3 w-10" fill="none" stroke="#fb5e28" strokeWidth="1.6" strokeLinecap="round">
-                  <path d="M1 6c3-6 5 6 8 0s5 6 8 0 5 6 8 0 5 6 8 0 4 4 6 0" />
-                </svg>
-                {t("what.title")}
+          <h1 className="sr-only">{t("h1")}</h1>
+          <div
+            className="brand-what relative z-10 mx-auto grid h-full max-w-[90rem] items-center gap-6 px-6 pb-8 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14 max-lg:content-center"
+            data-on={landed ? "" : undefined}
+            inert={!landed}
+          >
+            <div className="brand-what-list">
+              <p className="glass inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-4 py-2 text-xs font-semibold text-text-strong">
+                <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-accent-bright motion-reduce:animate-none" />
+                {th("eyebrow")}
+                {upcoming.venue && <span className="font-medium text-text/80">{upcoming.venue}</span>}
+              </p>
+              <h2 id="upcoming-title" className="display mt-5 text-[clamp(2.4rem,5.2vw,5.2rem)] text-text-strong">
+                {upcoming.name} <span className="accent-serif text-gradient pr-2">{upcoming.edition}</span>
               </h2>
-              <ol className="mt-4">
-                {SERVICE_KEYS.map((k, i) => {
-                  const on = i === active;
-                  return (
-                    <li key={k} className="border-b border-white/10">
-                      <button
-                        type="button"
-                        aria-expanded={on}
-                        tabIndex={landed ? undefined : -1}
-                        onClick={() => setActive(i)}
-                        onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
-                        className="flex w-full items-baseline gap-4 py-2 text-left"
-                      >
-                        <span className={`font-mono text-[0.65rem] tabular-nums ${on ? "text-[#fb5e28]" : "text-white/40"}`}>0{i + 1}</span>
-                        <span className={`font-semibold leading-tight transition-colors duration-300 ${on ? "text-xl text-[#f2f2ef] md:text-2xl" : "text-lg text-white/55 hover:text-white/80 md:text-xl"}`}>
-                          {ts(`items.${k}.title`)}
-                        </span>
-                      </button>
-                      {on && (
-                        <div className="brand-what-body pb-3 pl-8">
-                          <p className="text-sm leading-relaxed text-white/75">{ts(`items.${k}.body`)}</p>
-                          {work[k].length > 0 && (
-                            <p className="mt-2 text-xs leading-relaxed text-white/50">
-                              {work[k].map((w, j) => (
-                                <span key={w.href}>
-                                  {j > 0 && ", "}
-                                  <Link href={w.href} tabIndex={landed ? undefined : -1} className="font-semibold text-white/85 underline decoration-white/30 underline-offset-2 hover:decoration-[#fb5e28]">
-                                    {w.title}
-                                  </Link>
-                                </span>
-                              ))}
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="mt-4 max-w-sm text-xs leading-relaxed text-white/45">{t("what.note")}</p>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-text sm:text-base">{th("lead")}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link href={`${upcoming.href}#booking`} className="btn btn-primary">
+                  {th("ctaBooth")}
+                </Link>
+                <Link href={upcoming.href} className="btn glass text-text-strong">
+                  {th("ctaPlan")}
+                </Link>
+              </div>
+              {upcoming.startDate ? (
+                <div className="mt-6">
+                  <Countdown startDate={upcoming.startDate} />
+                </div>
+              ) : (
+                <p className="mt-5 text-sm text-muted">{upcoming.dates}</p>
+              )}
             </div>
 
-            <div className="brand-what-card relative aspect-[16/10] w-full overflow-hidden rounded-2xl max-md:order-1">
+            {/* Clicking the booth flies the camera into it, then opens the booth booking (booth-dive.ts). */}
+            <Link
+              href={`${upcoming.href}#booking`}
+              data-no-transition
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matrixRef.current) return;
+                e.preventDefault();
+                diveIntoBooth(
+                  matrixRef.current,
+                  () => router.push(`${upcoming.href}#booking`),
+                  () => !!document.getElementById("booking"),
+                );
+              }}
+              className="brand-what-card relative block aspect-[7/5] max-h-[68svh] w-full cursor-pointer overflow-hidden rounded-[1.75rem] max-lg:max-h-[34svh]"
+            >
               <canvas ref={matrixRef} aria-hidden className="absolute inset-0 size-full" />
-              <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-[#f2f2ef] px-3 py-1 text-xs font-semibold text-[#090c12]">
-                {ts(`items.${key}.title`)} <span className="font-normal text-black/45">CCM</span>
+              <span className="glass pointer-events-none absolute bottom-4 left-4 rounded-full px-4 py-2 text-xs font-semibold text-text-strong sm:text-sm">
+                {th("tour")} <span aria-hidden>→</span>
               </span>
-              <Link
-                href="/services"
-                tabIndex={landed ? undefined : -1}
-                aria-label={t("what.open")}
-                className="absolute bottom-4 right-4 flex size-9 items-center justify-center rounded-full bg-[#f2f2ef] text-[#090c12] transition-transform hover:scale-110"
-              >
-                <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="currentColor">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </Link>
-            </div>
+            </Link>
           </div>
 
-          {/* Which card the camera is at: the showreel and the four cards (as on the reference). */}
+          {/* Which card the camera is at. */}
           <div aria-hidden className="brand-steps absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className="h-0.5 w-5 rounded-full" data-on={i === stop ? "" : undefined} />
+            {Array.from({ length: LAST + 1 }, (_, i) => (
+              <span key={i} className="h-0.5 w-6 rounded-full" data-on={i === stop ? "" : undefined} />
             ))}
           </div>
-          <span aria-hidden className="brand-hint absolute bottom-12 left-1/2 z-10 -translate-x-1/2 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            {t("scroll")} ↓
+          <span aria-hidden className="brand-hint absolute bottom-12 left-1/2 z-10 -translate-x-1/2 text-xs font-medium text-muted">
+            {t("scroll")}
           </span>
         </div>
       </section>
 
-      {/* The logo that flies from card 4 into the navbar (mark only at the end). */}
+      {/* The logo that flies from the last card into the navbar (mark only at the end). */}
       <div ref={logoRef} aria-hidden className="brand-logo pointer-events-none fixed left-0 top-0 z-[60] origin-top-left">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img ref={nameRef} src={logoFull.src} alt="" width={720} height={587} className="brand-name block h-auto w-full" />
-        <span className="absolute top-0" style={{ left: `${MARK.x * 100}%`, width: `${MARK.w * 100}%` }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={markWhite.src} alt="" width={561} height={431} className="block h-auto w-full" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={navyRef} src={markNavy.src} alt="" width={561} height={431} className="absolute inset-0 h-auto w-full opacity-0" />
-        </span>
-      </div>
-
-      {/* Once per session: the radial loader. */}
-      <div ref={overlayRef} data-intro-overlay className="theme-dark fixed inset-0 z-[85] hidden bg-[#090c12]" data-done={done ? "" : undefined} role="status">
-        <canvas ref={loaderRef} aria-hidden className="absolute inset-0 size-full" />
-        <span className="sr-only">{t("loading")}</span>
-        <button
-          type="button"
-          onClick={() => skipRef.current()}
-          className="absolute bottom-6 right-6 rounded-full px-3 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
-        >
-          {t("skip")}
-        </button>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={markWhite.src} alt="" width={561} height={431} className="absolute top-0 block h-auto" style={{ left: `${MARK.x * 100}%`, width: `${MARK.w * 100}%` }} />
       </div>
     </>
   );

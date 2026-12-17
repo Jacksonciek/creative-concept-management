@@ -1,107 +1,141 @@
 /**
- * The card on the right of the home "What we do" screen (frames intro/051-065, ref. the "What I
- * make" section of skhiladze.com). The active service's poster is shown as a grid of small
- * chevrons coloured by the poster; the pointer opens a round spotlight that shows the poster
- * itself. Switching service sweeps the new poster across the grid from left to right.
+ * The card on the right of the upcoming-event screen (frames intro/051-065). The particles of the
+ * logo card settle on a grid coloured by a drawn exhibition booth, and the card shows the drawing
+ * itself, plainly and without any hover effect (owner point 12 of 2026-12-18).
  *
- * Posters are drawn here (no photos exist yet): a colour field, one big word and the service's
- * icon. The same painter fills the wedges of the radial loader (radial-loader.ts).
+ * PLACEHOLDER: this is the slot of the 3D booth the owner will model in Blender (owner point 6,
+ * done last). The booth is drawn in code until then.
  */
 
-export type Poster = { word: string; icon: string };
-
-// Card looks in the reference palette (accent #fb5e28, cream, navy, cyan, violet).
-type Look = { a: string; b: string; ink: string; icon: string };
-const LOOKS: Look[] = [
-  { a: "#fb5e28", b: "#ff7a3c", ink: "#140a06", icon: "#fff3ea" },
-  { a: "#0d1322", b: "#1b2440", ink: "#d4f53c", icon: "#f2f2ef" },
-  { a: "#ecebe6", b: "#ffffff", ink: "#101010", icon: "#fb5e28" },
-  { a: "#06202c", b: "#0b3a4a", ink: "#4fe3f0", icon: "#cfeff5" },
-  { a: "#1d0b2e", b: "#3a1460", ink: "#ffffff", icon: "#e6d4ff" },
-  { a: "#121725", b: "#1b2236", ink: "#f2f2ef", icon: "#fb5e28" },
-];
-
-export function lookCount() {
-  return LOOKS.length;
-}
-
-/** Paints poster `p` with look `i` into a w x h canvas. */
-export function paintPoster(ctx: CanvasRenderingContext2D, w: number, h: number, p: Poster, i: number, font: string) {
-  const look = LOOKS[i % LOOKS.length];
-  const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, look.a);
-  g.addColorStop(1, look.b);
-  ctx.fillStyle = g;
+/** An isometric exhibition booth: platform, two walls, header sign, screen, counter, spotlights. */
+function paintBooth(ctx: CanvasRenderingContext2D, w: number, h: number, font: string) {
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#020c13");
+  bg.addColorStop(0.55, "#04265c");
+  bg.addColorStop(1, "#005cff");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  const glow = ctx.createRadialGradient(w * 0.5, h * 0.55, 0, w * 0.5, h * 0.55, w * 0.5);
+  glow.addColorStop(0, "rgba(0,184,255,0.75)");
+  glow.addColorStop(1, "rgba(0,92,255,0)");
+  ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
-  // A soft disc behind the word, as on the reference's "BUILD" poster.
-  const disc = ctx.createRadialGradient(w * 0.62, h * 0.5, 0, w * 0.62, h * 0.5, h * 0.62);
-  disc.addColorStop(0, "rgba(255,255,255,0.22)");
-  disc.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = disc;
-  ctx.fillRect(0, 0, w, h);
-
-  // Big word, fitted to the width.
-  let size = h * 0.42;
-  ctx.font = `800 ${size}px ${font}`;
-  while (ctx.measureText(p.word).width > w * 0.74 && size > 12) {
-    size -= 4;
-    ctx.font = `800 ${size}px ${font}`;
-  }
-  ctx.fillStyle = look.ink;
+  // Isometric projection: x to the lower right, y to the lower left, z up. 1 unit = 1 m.
+  const s = h * 0.088;
+  const pt = (x: number, y: number, z: number) => [w * 0.5 + (x - y) * s * 0.9, h * 0.63 + (x + y) * s * 0.46 - z * s] as const;
+  const face = (fill: string | CanvasGradient, ...pts: (readonly [number, number])[]) => {
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+  /** A box from (x, y, z) with size (a, b, c): top, right-facing and left-facing sides. */
+  const box = (x: number, y: number, z: number, a: number, b: number, c: number, top: string, right: string, left: string) => {
+    face(right, pt(x + a, y, z), pt(x + a, y + b, z), pt(x + a, y + b, z + c), pt(x + a, y, z + c));
+    face(left, pt(x, y + b, z), pt(x + a, y + b, z), pt(x + a, y + b, z + c), pt(x, y + b, z + c));
+    face(top, pt(x, y, z + c), pt(x + a, y, z + c), pt(x + a, y + b, z + c), pt(x, y + b, z + c));
+  };
+  box(-3, -3, -0.3, 6, 6, 0.3, "#0b3b86", "#0a6cff", "#005cff");
+  box(-3, -3, 0, 6, 0.2, 4, "#e6f4ff", "#1b6fe0", "#2f8cff"); // back wall, right side
+  box(-3, -3, 0, 0.2, 6, 4, "#e6f4ff", "#0c3f96", "#0f56c4"); // back wall, left side
+  // Blue panels and a screen on the walls.
+  face("#dff2ff", pt(-2.4, -2.8, 0.5), pt(0.2, -2.8, 0.5), pt(0.2, -2.8, 3), pt(-2.4, -2.8, 3));
+  face("#00d0ff", pt(-2.8, -2.2, 0.5), pt(-2.8, 2.4, 0.5), pt(-2.8, 2.4, 2.8), pt(-2.8, -2.2, 2.8));
+  face("#020c13", pt(0.7, -2.8, 1.2), pt(2.6, -2.8, 1.2), pt(2.6, -2.8, 2.6), pt(0.7, -2.8, 2.6));
+  // Header sign across the front of the platform, on two posts.
+  box(2.7, 2.7, 0, 0.16, 0.16, 4, "#fff", "#8fc4ff", "#cfe6ff");
+  box(2.7, -2.8, 4, 0.2, 5.7, 0.8, "#ffffff", "#005cff", "#003fd1");
+  box(-2.8, 2.7, 4, 5.7, 0.2, 0.8, "#ffffff", "#0a4fd6", "#0a6cff");
+  // Counter with a plant, two stools.
+  box(0.6, 0.8, 0, 1.6, 0.7, 1.1, "#ffffff", "#01a2ff", "#eaf5ff");
+  box(-1.6, 0.2, 0, 0.5, 0.5, 0.7, "#00e0ff", "#0090d0", "#00b8ff");
+  box(-1.4, 1.5, 0, 0.5, 0.5, 0.7, "#00e0ff", "#0090d0", "#00b8ff");
+  // Sign lettering, sheared along the front edge.
+  const [tx, ty] = pt(0, 2.9, 4.36);
+  ctx.save();
+  ctx.transform(0.9, 0.46, 0, 1, tx, ty);
+  ctx.font = `800 ${s * 0.62}px ${font}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(p.word, w * 0.5, h * 0.52);
-
-  // Service icon (24 x 24 path) in the top right corner.
-  const s = h * 0.2;
-  ctx.save();
-  ctx.translate(w - s * 1.6, s * 0.5);
-  ctx.scale(s / 24, s / 24);
-  ctx.strokeStyle = look.icon;
-  ctx.lineWidth = 1.8;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.stroke(new Path2D(p.icon));
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("YOUR BRAND", 0, 0);
   ctx.restore();
+  // Light cones from the header.
+  for (const x of [-1.8, 0, 1.8]) {
+    const [lx, ly] = pt(x, 2.6, 4);
+    const cone = ctx.createLinearGradient(lx, ly, lx, ly + s * 4);
+    cone.addColorStop(0, "rgba(255,255,255,0.4)");
+    cone.addColorStop(1, "rgba(255,255,255,0)");
+    face(cone, [lx, ly], [lx + s * 1.1, ly + s * 4], [lx - s * 1.1, ly + s * 4]);
+  }
 }
 
 export type MatrixCard = {
-  /** Shows poster i (sweeps from the current one). */
-  show(i: number): void;
-  /** Cell centres (screen px) and colours (0..1) of the current poster, for the particles. */
+  /** Cell centres (screen px) and colours (0..1), for the particles. */
   cells(): { points: Float32Array; colors: Float32Array };
   dispose(): void;
 };
 
-const CELL = 11;
-const SWEEP_MS = 700;
-const SPOT_R = 0.42; // spotlight radius, share of the card height
+const CELL = 9;
+// Size of the drawing; read back once for the cell colours.
+const PW = 1120;
+const PH = 800;
 
-export function createMatrixCard(canvas: HTMLCanvasElement, posters: Poster[], opts: { font: string; animate: boolean }): MatrixCard {
+export function createMatrixCard(canvas: HTMLCanvasElement, opts: { font: string; animate: boolean }): MatrixCard {
   const ctx = canvas.getContext("2d")!;
-  // Posters at a fixed size, read back once for the cell colours.
-  const PW = 640;
-  const PH = 400;
-  const art = posters.map((p, i) => {
-    const c = document.createElement("canvas");
-    c.width = PW;
-    c.height = PH;
-    const cx = c.getContext("2d", { willReadFrequently: true })!;
-    paintPoster(cx, PW, PH, p, i, opts.font);
-    return { canvas: c, data: cx.getImageData(0, 0, PW, PH).data };
-  });
+  const art = document.createElement("canvas");
+  art.width = PW;
+  art.height = PH;
+  const artCtx = art.getContext("2d", { willReadFrequently: true })!;
+  paintBooth(artCtx, PW, PH, opts.font);
+  const data = artCtx.getImageData(0, 0, PW, PH).data;
 
   let w = 1;
   let h = 1;
   let dpr = 1;
-  let cur = 0;
-  let prev = 0;
-  let sweepAt = -1e9;
-  let spot = 0; // spotlight radius 0..1
-  let spotOn = false;
-  const mouse = { x: 0, y: 0 };
   let raf = 0;
+
+  // The drawing covers the card (like object-fit: cover).
+  const cover = () => {
+    const k = Math.max(w / PW, h / PH);
+    return { k, x: (w - PW * k) / 2, y: (h - PH * k) / 2 };
+  };
+
+  /** Runs fn for every cell with its position and colour (0..255) and strength (0..1). */
+  const eachCell = (fn: (x: number, y: number, r: number, g: number, b: number, a: number) => void) => {
+    const cols = Math.floor(w / CELL);
+    const rows = Math.floor(h / CELL);
+    const ox = (w - cols * CELL) / 2 + CELL / 2;
+    const oy = (h - rows * CELL) / 2 + CELL / 2;
+    const c = cover();
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const x = ox + col * CELL;
+        const y = oy + row * CELL;
+        const px = Math.min(PW - 1, Math.max(0, Math.round((x - c.x) / c.k)));
+        const py = Math.min(PH - 1, Math.max(0, Math.round((y - c.y) / c.k)));
+        const i = (py * PW + px) * 4;
+        const l = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+        // Dim accent blue where the drawing is dark, its own colour where it is lit.
+        const m = Math.min(1, l * 1.3);
+        fn(x, y, data[i] * m, 92 + (data[i + 1] - 92) * m, 255 + (data[i + 2] - 255) * m, 0.22 + 0.78 * m);
+      }
+    }
+  };
+
+  const draw = () => {
+    raf = 0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#020c13";
+    ctx.fillRect(0, 0, w, h);
+    const at = cover();
+    ctx.drawImage(art, at.x, at.y, PW * at.k, PH * at.k);
+  };
+  const kick = () => {
+    if (!raf) raf = requestAnimationFrame(draw);
+  };
 
   const resize = () => {
     dpr = Math.min(2, devicePixelRatio || 1);
@@ -111,125 +145,24 @@ export function createMatrixCard(canvas: HTMLCanvasElement, posters: Poster[], o
     canvas.height = Math.round(h * dpr);
     kick();
   };
-
-  /** Colour of poster p at card point (x, y), as [r, g, b] 0..255. */
-  const sample = (p: number, x: number, y: number) => {
-    const px = Math.min(PW - 1, Math.max(0, Math.round((x / w) * PW)));
-    const py = Math.min(PH - 1, Math.max(0, Math.round((y / h) * PH)));
-    const d = art[p].data;
-    const i = (py * PW + px) * 4;
-    return [d[i], d[i + 1], d[i + 2]];
-  };
-
-  // The chevron colour: dim accent where the poster is dark, the poster colour where it is lit.
-  const glyph = (rgb: number[]) => {
-    const l = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
-    const m = Math.min(1, l * 1.25);
-    return [251 + (rgb[0] - 251) * m, 94 + (rgb[1] - 94) * m, 40 + (rgb[2] - 40) * m, 0.35 + 0.65 * m];
-  };
-
-  const draw = (now: number) => {
-    raf = 0;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#140b09";
-    ctx.fillRect(0, 0, w, h);
-
-    const sweep = opts.animate ? Math.min(1, (now - sweepAt) / SWEEP_MS) : 1;
-    const front = sweep * (w + 80) - 40;
-    const cols = Math.floor(w / CELL);
-    const rows = Math.floor(h / CELL);
-    const ox = (w - cols * CELL) / 2 + CELL / 2;
-    const oy = (h - rows * CELL) / 2 + CELL / 2;
-    ctx.lineWidth = 1.2;
-    ctx.lineCap = "round";
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x = ox + c * CELL;
-        const y = oy + r * CELL;
-        const near = Math.abs(x - front) < 40;
-        const p = x < front ? cur : prev;
-        const [cr, cg, cb, a] = glyph(sample(p, x, y));
-        ctx.strokeStyle = `rgba(${cr | 0},${cg | 0},${cb | 0},${near ? Math.random() : a})`;
-        ctx.beginPath();
-        ctx.moveTo(x - 3, y - 1.5);
-        ctx.lineTo(x, y + 2);
-        ctx.lineTo(x + 3, y - 1.5);
-        ctx.stroke();
-      }
-    }
-
-    // Spotlight: the poster itself inside a soft circle around the pointer.
-    const target = spotOn ? 1 : 0;
-    spot += (target - spot) * (opts.animate ? 0.16 : 1);
-    if (Math.abs(target - spot) < 0.004) spot = target;
-    if (spot > 0.01) {
-      const R = h * SPOT_R * spot;
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(mouse.x, mouse.y, R, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.drawImage(art[cur].canvas, 0, 0, w, h);
-      ctx.restore();
-    }
-    if (sweep < 1 || spot !== target) kick();
-  };
-  const kick = () => {
-    if (!raf) raf = requestAnimationFrame(draw);
-  };
-
-  const onMove = (e: PointerEvent) => {
-    const r = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - r.left;
-    mouse.y = e.clientY - r.top;
-    spotOn = e.pointerType === "mouse";
-    kick();
-  };
-  const onLeave = () => {
-    spotOn = false;
-    kick();
-  };
-  canvas.addEventListener("pointermove", onMove);
-  canvas.addEventListener("pointerleave", onLeave);
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   resize();
 
   return {
-    show(i) {
-      if (i === cur) return;
-      prev = cur;
-      cur = i;
-      sweepAt = performance.now();
-      kick();
-    },
     cells() {
       const r = canvas.getBoundingClientRect();
-      const cols = Math.floor(w / CELL);
-      const rows = Math.floor(h / CELL);
-      const ox = (w - cols * CELL) / 2 + CELL / 2;
-      const oy = (h - rows * CELL) / 2 + CELL / 2;
-      const pts = new Float32Array(cols * rows * 2);
-      const out = new Float32Array(cols * rows * 3);
-      let n = 0;
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++, n++) {
-          const px = ox + x * CELL;
-          const py = oy + y * CELL;
-          pts[n * 2] = r.left + px;
-          pts[n * 2 + 1] = r.top + py;
-          const [cr, cg, cb] = glyph(sample(cur, px, py));
-          out[n * 3] = cr / 255;
-          out[n * 3 + 1] = cg / 255;
-          out[n * 3 + 2] = cb / 255;
-        }
-      }
-      return { points: pts, colors: out };
+      const points: number[] = [];
+      const colors: number[] = [];
+      eachCell((x, y, cr, cg, cb) => {
+        points.push(r.left + x, r.top + y);
+        colors.push(cr / 255, cg / 255, cb / 255);
+      });
+      return { points: new Float32Array(points), colors: new Float32Array(colors) };
     },
     dispose() {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      canvas.removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("pointerleave", onLeave);
     },
   };
 }

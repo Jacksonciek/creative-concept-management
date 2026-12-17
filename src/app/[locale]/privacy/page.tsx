@@ -15,7 +15,7 @@ export default async function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl px-6 pb-24 pt-36 sm:pt-44">
       <h1 className="display text-5xl text-text-strong sm:text-6xl">{t("title")}</h1>
-      <p className="mt-8 rounded-2xl border border-amber-300/40 p-4 text-sm text-amber-200">{t("draft")}</p>
+      <p className="mt-8 rounded-2xl border border-amber-600/40 p-4 text-sm text-amber-800">{t("draft")}</p>
       {SECTIONS.map((k) => (
         <section key={k} className="mt-10">
           <h2 className="text-xl font-semibold text-text-strong">{t(`sections.${k}.title`)}</h2>

@@ -4,7 +4,7 @@ import { locales, routing } from "@/i18n/routing";
 import { events } from "@/content/events";
 import { publicEnv } from "@/lib/env";
 
-const STATIC_PATHS = ["/", "/events", "/services", "/about", "/contact", "/privacy"];
+const STATIC_PATHS = ["/", "/events", "/booths", "/services", "/about", "/partners", "/contact", "/privacy"];
 
 /** One entry per path with hreflang alternates for every locale (CLAUDE.md 6.9). */
 export default function sitemap(): MetadataRoute.Sitemap {

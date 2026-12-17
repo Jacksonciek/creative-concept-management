@@ -19,6 +19,7 @@ import { PhaseBadge } from "@/components/events/phase-badge";
 import { MasonryGallery } from "@/components/events/masonry-gallery";
 import { BoothPlanner } from "@/components/events/booth-planner";
 import { EventCard } from "@/components/events/event-card";
+import { PageTop } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function generateStaticParams() {
@@ -93,10 +94,7 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
     <article>
       <EventJsonLd event={event} url={url} description={text.summary} />
 
-      <header className="relative overflow-hidden pb-14 pt-36 sm:pt-44">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(60%_60%_at_50%_0%,rgb(0_92_255/0.35),transparent_70%)]" />
-        <div aria-hidden className="grain absolute inset-0" />
-        <div className="relative mx-auto max-w-[90rem] px-6">
+      <PageTop>
           <Link href="/events" className="text-sm text-muted transition-colors hover:text-text-strong">
             ← {t("back")}
           </Link>
@@ -110,7 +108,7 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
             </span>
           </h1>
           {event.subtitle && <p className="accent-serif text-gradient mt-3 text-3xl sm:text-4xl">{event.subtitle}</p>}
-          <dl data-reveal="up" className="mt-10 grid gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <dl data-reveal="up" className="mt-10 grid gap-px overflow-hidden rounded-[1.75rem] border border-border bg-border sm:auto-cols-fr sm:grid-flow-col">
             {facts.map((f) => (
               <div key={f.label} className="bg-canvas/90 p-5">
                 <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{f.label}</dt>
@@ -128,8 +126,7 @@ async function EventContent({ params }: { params: PageProps<"/[locale]/events/[s
               </a>
             </div>
           )}
-        </div>
-      </header>
+      </PageTop>
 
       <section aria-labelledby="about-heading" className="mx-auto max-w-[90rem] px-6 py-16">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">

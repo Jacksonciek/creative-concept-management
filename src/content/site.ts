@@ -21,7 +21,7 @@ export const site = {
     country: "ID",
     lat: 3.576326,
     lng: 98.682053,
-    mapsUrl: "https://maps.app.goo.gl/YybEJf1SQb2w1ymR8",
+    mapsUrl: "https://maps.app.goo.gl/JAQktV7MXemDpMaQA",
   },
   /** PLACEHOLDER: add real profiles when the EO provides them. Empty values are hidden. */
   socials: {

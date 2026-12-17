@@ -4,235 +4,283 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
+import { FLOW_GLSL } from "./flow-glsl";
 
 /**
- * Home corridor (owner points 1 and 2026-12-14 follow-ups, frames intro/007-050, ref. the opening
- * of skhiladze.com): a long dark corridor whose walls are shelves packed with upright cards
- * facing the camera, lit from the far end and by a lamp over each hanging card. The light is
- * blue and white (owner decision 2026-12-14, instead of the reference's orange), with a faint
- * tint of the card in front. Small motes float in the air, and the pointer carries a small light
- * that brightens the wall cards near it. The pointer acts like a hover: the wall cards under it
- * lean out and wobble as it moves, and the hanging card swings from its top edge only while the
- * pointer moves over it; the rest of the view stays almost still.
+ * Home corridor (owner points 6 and 22, frames intro/007-050, ref. the opening of skhiladze.com):
+ * a long dark corridor whose walls are racks of large hanging cards, lit from the far end and by
+ * a lamp over each of the four hanging cards in the middle. Every middle card has its own light
+ * colour from the palette (expandmarketing.io blues), which takes over the whole corridor as the
+ * camera reaches it. The middle cards are static: text over the flowing, grainy gradient of
+ * flow-glsl.ts. Small motes float in the air.
  *
- * After `start()` the first card glides in from the far end while the lights come up. The
- * camera then rests in front of card 0 (the showreel, whose teaser slides change by themselves)
- * and `set` moves it to cards 1-4 (brand-intro.tsx glides it there card by card); a passed card
- * lifts out over the camera. Card 4 carries the CCM logo and is the one that breaks into
- * particles (brand-field.ts). The eye sits a little below the line it aims along, so the card
- * sits a little above the middle of the screen.
+ * The pointer acts like a hover: the wall cards under it lean out and sway as it moves, and the
+ * middle card swings from its top edge while the pointer moves over it or while the camera
+ * glides.
+ *
+ * `start()` opens the scene out of the splash: the picture bursts from the middle of the black
+ * screen through an expanding, rippling lens (frames splash/016-020) while the camera flies in
+ * from far down the corridor. `set` then moves the camera to cards 1-4 (brand-intro.tsx glides
+ * it there card by card); a passed card lifts out over the camera. The last card carries the CCM
+ * logo and is the one that breaks into particles (brand-field.ts).
  */
 
-export type Slide = { top: string; big: string; bottom: string };
-export type Stop = { top: string; big: string; label: string; tag: string };
+export type CardText = { kicker: string; top: string; big: string; bottom: string; label: string; tag: string };
 export type WallCard = { title: string; tag: string };
 export type Rect = { x: number; y: number; w: number; h: number };
 
-// Reference colours: page #090c12, text #f2f2ef, accent #fb5e28 (used in the card looks).
-const BG = "#090c12";
-// The corridor's light (linear): blue and white instead of the reference's orange (owner
-// decision 2026-12-14).
-const COOL = new THREE.Color(0.3, 0.52, 1.0);
-const COOL_HOT = new THREE.Color(0.72, 0.84, 1.0);
+const BG = "#020c13";
 
 const CARD_W = 4;
 const CARD_H = 2.4;
-const TEX_W = 1024;
+const TEX_W = 2048;
 const TEX_H = Math.round((TEX_W * CARD_H) / CARD_W);
-const RADIUS = 34;
 const SPACING = 15;
 const CARD_Y = 0.35;
 export const CARD_COUNT = 5;
 
-// Card looks in the reference's card palette: background stops, small text, big text, accent,
-// and the colour the card throws onto the walls.
-type Look = { a: string; b: string; small: string; big: string; deco: string; light: string };
-const LOOKS: Look[] = [
-  { a: "#0d1322", b: "#161d31", small: "#f2f2ef", big: "#d4f53c", deco: "#2a3350", light: "#ff8a3d" },
-  { a: "#fb5e28", b: "#ff7a3c", small: "#1a0d08", big: "#140a06", deco: "#ffb48c", light: "#ff6a2a" },
-  { a: "#06202c", b: "#0b3a4a", small: "#cfeff5", big: "#4fe3f0", deco: "#13566a", light: "#3fd0e6" },
-  { a: "#121725", b: "#1b2236", small: "#9aa6c2", big: "#f2f2ef", deco: "#2d3756", light: "#8ea6ff" },
-  { a: "#1d0b2e", b: "#3a1460", small: "#e6d4ff", big: "#ffffff", deco: "#7b3cc4", light: "#b45cff" },
-  { a: "#ecebe6", b: "#ffffff", small: "#3a3a3a", big: "#101010", deco: "#d2d0c8", light: "#fff1dc" },
-];
-const LOGO_LOOK: Look = { a: "#0b0f19", b: "#151b2a", small: "#f2f2ef", big: "#f2f2ef", deco: "#252d42", light: "#fb5e28" };
+// Per middle card: its light on the corridor (sRGB, from the palette), and where in the flowing
+// gradient its background sits.
+const CARD_LIGHT = ["#0a80ff", "#00d8ff", "#a8d8ff", "#00b8ff", "#1496ff"];
+const CARD_SEED = [3.1, 11.4, 24.2, 30.8, 37.5];
 
-function canvas2d(w = TEX_W, h = TEX_H) {
+// Wall card looks, all from the palette: background, big text, small text.
+const WALL_LOOKS = [
+  ["#06182b", "#0b2f5c", "#00e0ff", "#b9d8f5"],
+  ["#003fd1", "#005cff", "#ffffff", "#cfe4ff"],
+  ["#eaf2fb", "#ffffff", "#020c13", "#3b5675"],
+  ["#005cff", "#01a2ff", "#020c13", "#e6f4ff"],
+  ["#020c13", "#0a1f33", "#ffffff", "#7cc8ff"],
+  ["#00b8ff", "#00e0ff", "#02203a", "#02365f"],
+] as const;
+
+function canvas2d(w: number, h: number) {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
   return [c, c.getContext("2d")!] as const;
 }
 
-function base(ctx: CanvasRenderingContext2D, look: Look) {
-  const g = ctx.createLinearGradient(0, 0, TEX_W, TEX_H);
-  g.addColorStop(0, look.a);
-  g.addColorStop(1, look.b);
-  ctx.beginPath();
-  ctx.roundRect(2, 2, TEX_W - 4, TEX_H - 4, RADIUS);
-  ctx.fillStyle = g;
-  ctx.fill();
-  ctx.save();
-  ctx.clip();
-}
-
+/** Sets the largest font up to `size` at which `text` fits `max`. */
 function fit(ctx: CanvasRenderingContext2D, text: string, weight: number, size: number, max: number, font: string) {
-  let s = size;
-  do {
-    ctx.font = `${weight} ${s}px ${font}`;
-    s -= 4;
-  } while (ctx.measureText(text).width > max && s > 20);
+  ctx.font = `${weight} ${size}px ${font}`;
+  const w = ctx.measureText(text).width;
+  if (w > max) ctx.font = `${weight} ${Math.floor((size * max) / w)}px ${font}`;
 }
 
-/** The white label pill (bottom left) and play button (bottom right) of every card. */
-function chrome(ctx: CanvasRenderingContext2D, label: string, tag: string, font: string) {
-  const y = TEX_H - 96;
-  ctx.font = `600 30px ${font}`;
+/** The white label pill (bottom left) and round arrow button (bottom right) of every card. */
+function chrome(ctx: CanvasRenderingContext2D, w: number, h: number, u: number, label: string, tag: string, font: string) {
+  const y = h - 92 * u;
+  if (!label) return;
+  const size = 30 * u;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.font = `600 ${size}px ${font}`;
   const lw = ctx.measureText(label).width;
-  ctx.font = `500 30px ${font}`;
-  const tw = tag ? ctx.measureText(tag).width + 14 : 0;
+  ctx.font = `500 ${size}px ${font}`;
+  const tw = tag ? ctx.measureText(tag).width + 14 * u : 0;
   ctx.beginPath();
-  ctx.roundRect(36, y, lw + tw + 52, 60, 30);
-  ctx.fillStyle = "#f2f2ef";
+  ctx.roundRect(34 * u, y, lw + tw + 52 * u, 60 * u, 30 * u);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.font = `600 ${size}px ${font}`;
+  ctx.fillStyle = "#020c13";
+  ctx.fillText(label, 60 * u, y + 32 * u);
+  if (tag) {
+    ctx.font = `500 ${size}px ${font}`;
+    ctx.fillStyle = "#7b8794";
+    ctx.fillText(tag, 60 * u + lw + 14 * u, y + 32 * u);
+  }
+  const cx = w - 66 * u;
+  const cy = y + 30 * u;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 31 * u, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(cx - 8 * u, cy + 8 * u);
+  ctx.lineTo(cx + 8 * u, cy - 8 * u);
+  ctx.moveTo(cx - 5 * u, cy - 8 * u);
+  ctx.lineTo(cx + 8 * u, cy - 8 * u);
+  ctx.lineTo(cx + 8 * u, cy + 5 * u);
+  ctx.lineWidth = 4 * u;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#020c13";
+  ctx.stroke();
+}
+
+/** A small outlined pill, as on the reference's cards ("02 - Launches"). */
+function pill(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, right: boolean, font: string) {
+  ctx.font = `600 26px ${font}`;
+  const w = ctx.measureText(text).width + 76;
+  const x0 = right ? x - w : x;
+  ctx.beginPath();
+  ctx.roundRect(x0, y, w, 52, 26);
+  ctx.fillStyle = "rgba(2,12,19,0.42)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.3)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x0 + 28, y + 26, 6, 0, Math.PI * 2);
+  ctx.fillStyle = "#00e0ff";
   ctx.fill();
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.font = `600 30px ${font}`;
-  ctx.fillStyle = "#0b0d12";
-  ctx.fillText(label, 62, y + 31);
-  if (tag) {
-    ctx.font = `500 30px ${font}`;
-    ctx.fillStyle = "#8a8d96";
-    ctx.fillText(tag, 62 + lw + 14, y + 31);
-  }
-  ctx.beginPath();
-  ctx.arc(TEX_W - 70, y + 30, 31, 0, Math.PI * 2);
-  ctx.fillStyle = "#f2f2ef";
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(TEX_W - 79, y + 17);
-  ctx.lineTo(TEX_W - 57, y + 30);
-  ctx.lineTo(TEX_W - 79, y + 43);
-  ctx.closePath();
-  ctx.fillStyle = "#0b0d12";
-  ctx.fill();
+  ctx.fillStyle = "#eaf5ff";
+  ctx.fillText(text, x0 + 48, y + 28);
 }
 
-/** Small window bar along the top, like a screen recording inside the card. */
-function topBar(ctx: CanvasRenderingContext2D, look: Look) {
-  ctx.fillStyle = look.deco;
-  for (let i = 0; i < 3; i++) {
-    ctx.beginPath();
-    ctx.arc(44 + i * 22, 40, 7, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.fillRect(TEX_W - 190, 35, 140, 10);
-}
-
-function drawSlide(s: Slide, look: Look, label: string, font: string) {
-  const [c, ctx] = canvas2d();
-  base(ctx, look);
-  topBar(ctx, look);
+/** Text layer of a middle card, on transparent: the gradient behind it is drawn by the shader. */
+function drawCard(c: CardText, index: number, font: string) {
+  const [canvas, ctx] = canvas2d(TEX_W, TEX_H);
+  pill(ctx, `0${index + 1}  ${c.kicker}`, 64, 60, false, font);
+  pill(ctx, "Creative Concept Management", TEX_W - 64, 60, true, font);
+  const max = TEX_W - 300;
+  const cy = TEX_H / 2 - 20;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  const max = TEX_W - 160;
-  const cy = TEX_H / 2 - 24 + (s.bottom ? 0 : 30);
-  ctx.fillStyle = look.small;
-  fit(ctx, s.top, 600, 52, max, font);
-  ctx.fillText(s.top, TEX_W / 2, cy - 104);
-  ctx.fillStyle = look.big;
-  fit(ctx, s.big, 800, 150, max, font);
-  ctx.fillText(s.big, TEX_W / 2, cy);
-  if (s.bottom) {
-    ctx.fillStyle = look.small;
-    fit(ctx, s.bottom, 600, 48, max, font);
-    ctx.fillText(s.bottom, TEX_W / 2, cy + 104);
+  ctx.shadowColor = "rgba(2,12,19,0.55)";
+  ctx.shadowBlur = 46;
+  ctx.fillStyle = "#ffffff";
+  // Two lines (the problem in short) sit a little lower than three.
+  const dy = c.bottom ? 0 : 90;
+  fit(ctx, c.top, 600, 110, max, font);
+  ctx.fillText(c.top, TEX_W / 2, cy - 210 + dy);
+  fit(ctx, c.big, 800, 300, max, font);
+  ctx.fillText(c.big, TEX_W / 2, cy + dy);
+  if (c.bottom) {
+    fit(ctx, c.bottom, 600, 88, max, font);
+    ctx.fillText(c.bottom, TEX_W / 2, cy + 205);
   }
-  ctx.restore();
-  chrome(ctx, label, "CCM", font);
-  return c;
+  ctx.shadowBlur = 0;
+  chrome(ctx, TEX_W, TEX_H, 1.9, c.label, c.tag, font);
+  return canvas;
 }
 
-function drawStop(s: Stop, look: Look, pattern: number, font: string) {
-  const [c, ctx] = canvas2d();
-  base(ctx, look);
-  topBar(ctx, look);
-  ctx.strokeStyle = look.deco;
-  ctx.fillStyle = look.deco;
-  ctx.globalAlpha = 0.8;
-  if (pattern % 3 === 0) {
-    // A floor plan: rows of booth squares.
-    for (let y = 80; y < TEX_H - 150; y += 56) {
-      for (let x = TEX_W * 0.55; x < TEX_W - 40; x += 56) {
-        if ((x * 7 + y * 3) % 11 < 3) ctx.fillRect(x, y, 44, 44);
-        else ctx.strokeRect(x + 1, y + 1, 42, 42);
+/** The logo card. LOGO_W is the logo's width as a fraction of the card width. */
+const LOGO_W = 0.36;
+function drawLogoCard(logo: HTMLImageElement, intro: string, font: string) {
+  const [canvas, ctx] = canvas2d(TEX_W, TEX_H);
+  const lw = TEX_W * LOGO_W;
+  const lh = (lw * logo.naturalHeight) / logo.naturalWidth;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(logo, (TEX_W - lw) / 2, (TEX_H - lh) / 2, lw, lh);
+  // "Introducing" above the mark: after the problems, CCM is the answer.
+  if (intro) {
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `500 72px ${font}`;
+    ctx.fillStyle = "rgba(255,255,255,0.86)";
+    ctx.fillText(intro, TEX_W / 2, (TEX_H - lh) / 2 - 110);
+  }
+  return canvas;
+}
+
+/** A wall card: one of CCM's events as a poster. */
+function drawWall(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, card: WallCard, i: number, font: string) {
+  const [a, b, big, small] = WALL_LOOKS[i % WALL_LOOKS.length];
+  const u = w / 1024;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h);
+  ctx.clip();
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, a);
+  g.addColorStop(1, b);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  // One drawn motif per poster: a floor plan, a dot screen or rings.
+  ctx.strokeStyle = ctx.fillStyle = small;
+  ctx.globalAlpha = 0.3;
+  if (i % 3 === 0) {
+    for (let yy = 0; yy < 5; yy++)
+      for (let xx = 0; xx < 6; xx++) {
+        const r = [w * 0.46 + xx * 92 * u, 60 * u + yy * 92 * u, 74 * u, 74 * u] as const;
+        if ((xx * 5 + yy * 3 + i) % 7 < 2) ctx.fillRect(...r);
+        else ctx.strokeRect(...r);
       }
-    }
-  } else if (pattern % 3 === 1) {
-    for (let y = 60; y < TEX_H; y += 32) {
-      for (let x = TEX_W * 0.5; x < TEX_W; x += 32) {
-        const r = 2 + 9 * Math.max(0, 1 - Math.hypot(x - TEX_W * 0.8, y - TEX_H * 0.42) / 300);
+  } else if (i % 3 === 1) {
+    for (let yy = 30 * u; yy < h; yy += 34 * u)
+      for (let xx = w * 0.42; xx < w; xx += 34 * u) {
         ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.arc(xx, yy, (2 + 12 * Math.max(0, 1 - Math.hypot(xx - w * 0.78, yy - h * 0.36) / (w * 0.36))) * u, 0, Math.PI * 2);
         ctx.fill();
       }
-    }
   } else {
-    ctx.lineWidth = 5;
-    for (let r = 40; r < 520; r += 50) {
+    ctx.lineWidth = 7 * u;
+    for (let r = 50; r < 620; r += 62) {
       ctx.beginPath();
-      ctx.arc(TEX_W * 0.8, TEX_H * 0.42, r, 0, Math.PI * 2);
+      ctx.arc(w * 0.8, h * 0.34, r * u, 0, Math.PI * 2);
       ctx.stroke();
     }
   }
   ctx.globalAlpha = 1;
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  const max = TEX_W * 0.6;
-  ctx.fillStyle = look.small;
-  fit(ctx, s.top, 600, 44, max, font);
-  ctx.fillText(s.top, 60, 170);
-  ctx.fillStyle = look.big;
-  fit(ctx, s.big, 800, 100, max, font);
-  ctx.fillText(s.big, 60, 280);
-  ctx.restore();
-  chrome(ctx, s.label, s.tag, font);
-  return c;
-}
-
-/** The logo card. LOGO_W is the logo's width as a fraction of the card width. */
-const LOGO_W = 0.36;
-function drawLogoCard(logo: HTMLImageElement | null) {
-  const [c, ctx] = canvas2d();
-  base(ctx, LOGO_LOOK);
-  const glow = ctx.createRadialGradient(TEX_W / 2, TEX_H / 2, 0, TEX_W / 2, TEX_H / 2, TEX_W * 0.5);
-  glow.addColorStop(0, "rgba(90,150,255,0.3)");
-  glow.addColorStop(1, "rgba(90,150,255,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, TEX_W, TEX_H);
-  topBar(ctx, LOGO_LOOK);
-  ctx.restore();
-  if (logo) {
-    const lw = TEX_W * LOGO_W;
-    const lh = (lw * logo.naturalHeight) / logo.naturalWidth;
-    ctx.drawImage(logo, (TEX_W - lw) / 2, (TEX_H - lh) / 2, lw, lh);
+  ctx.fillStyle = small;
+  ctx.font = `600 ${40 * u}px ${font}`;
+  ctx.fillText(card.tag, 54 * u, 100 * u);
+  ctx.fillStyle = big;
+  // Title in lines of one or two words, so it fills the poster.
+  const words = card.title.split(" ");
+  const lines: string[] = [];
+  for (const word of words) {
+    const last = lines[lines.length - 1];
+    if (last && (last + word).length < 11) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
   }
-  return c;
+  lines.slice(0, 5).forEach((line, n) => {
+    fit(ctx, line, 800, 124 * u, w * 0.84, font);
+    ctx.fillText(line, 50 * u, (236 + n * 122) * u);
+  });
+  chrome(ctx, w, h, 1.15 * u, card.title.split(" ").slice(0, 2).join(" "), "", font);
+  ctx.restore();
 }
 
 const vertexCard = /* glsl */ `
 varying vec2 vUv;
 void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+// The gradient behind a card's text does not move, so it is drawn once into a texture.
+const fragmentCardBg = /* glsl */ `
+uniform float uSeed;
+varying vec2 vUv;
+${FLOW_GLSL}
+void main() {
+  vec2 p = vUv * vec2(${(CARD_W / CARD_H).toFixed(4)}, 1.0);
+  float v = clamp(flowField(p * 1.05 + uSeed, uSeed) * 1.0 + 0.24, 0.0, 1.0);
+  // The middle stays calm enough for white text.
+  vec2 c = (vUv - 0.5) * vec2(1.5, 2.1);
+  v *= 0.97 - 0.36 * exp(-dot(c, c) * 3.0);
+  gl_FragColor = vec4(flowGrain(flowRamp(v), floor(vUv * vec2(1500.0, 900.0)), v, uSeed), 1.0);
+}`;
 const fragmentCard = /* glsl */ `
-uniform sampler2D uA;
-uniform sampler2D uB;
-uniform float uMix;
+uniform sampler2D uBg;
+uniform sampler2D uText;
+uniform float uTextOn;
+uniform vec3 uGlow;
 uniform float uOpacity;
 uniform float uBright;
+uniform vec2 uTilt;
 varying vec2 vUv;
+vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
 void main() {
-  vec4 c = mix(texture2D(uA, vUv), texture2D(uB, vUv), uMix);
-  gl_FragColor = vec4(c.rgb * uBright, c.a * uOpacity);
+  vec2 size = vec2(${CARD_W.toFixed(2)}, ${CARD_H.toFixed(2)});
+  // Rounded corners from a distance field, so the edge stays sharp at any size.
+  vec2 q = abs(vUv - 0.5) * size - size * 0.5 + 0.13;
+  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.13;
+  float aa = fwidth(d);
+  float shape = 1.0 - smoothstep(-aa, aa, d);
+  vec3 col = toLinear(texture2D(uBg, vUv).rgb) * uBright;
+  vec4 text = texture2D(uText, vUv);
+  col = mix(col, text.rgb / max(text.a, 0.001) * 0.93 * uBright, text.a * uTextOn);
+  // A soft sheen that slides over the glossy face as the card swings, and a lit rim.
+  float sheen = exp(-pow((vUv.x + vUv.y * 0.35 - 0.62 + uTilt.x * 5.0 + uTilt.y * 4.0) * 7.0, 2.0));
+  col += uGlow * sheen * 0.05 * uBright;
+  col += uGlow * smoothstep(0.03, 0.0, -d) * 0.7 * uBright;
+  gl_FragColor = vec4(col, shape * uOpacity);
 }`;
 
 const smooth = (a: number, b: number, t: number) => {
@@ -241,27 +289,27 @@ const smooth = (a: number, b: number, t: number) => {
 };
 
 export type Corridor = {
-  /** Plays the entry: the camera flies in from far down the corridor while the lights come up. */
-  start(): void;
-  /** travel: camera position in cards (0 = showreel, 4 = logo card); fade: 0..1 dissolve. */
+  /** Plays the entry: the camera flies in from far down the corridor, out of the opening ripple if asked. */
+  start(ripple: boolean): void;
+  /** travel: camera position in cards (0 = first card, 3 = logo card); fade: 0..1 dissolve. */
   set(travel: number, fade: number): void;
-  /** Screen rectangle of the logo on card 4 when the camera rests in front of it. */
+  /** Screen rectangle of the logo on the last card when the camera rests in front of it. */
   logoRect(): Rect;
-  /** Screen points (x, y) and colours (r, g, b) sampled from card 4, for the particles. */
+  /** Screen points (x, y) and colours (r, g, b) sampled from the last card, for the particles. */
   sample(): { points: Float32Array; colors: Float32Array };
   dispose(): void;
 };
 
-// Corridor geometry, matched to the reference framing: the hanging card spans ~40% of the width,
-// the walls start just outside its edges, the floor sits just under it, the vanishing point is
-// well above the card (camera above the card, looking slightly down).
-const HALF = 2.25; // corridor half width (inner edge of the wall cards)
-const WALL_CARD_D = 1.7; // wall card size across the shelf (x)
-const WALL_CARD_H = 1.12;
-const ROW_STEP = 1.26;
-const FLOOR_Y = -1.5;
-const ROWS_Y = [0, 1, 2, 3, 4].map((r) => FLOOR_Y + 0.66 + r * ROW_STEP);
-const CEIL_Y = FLOOR_Y + 5 * ROW_STEP + 0.3;
+// Corridor geometry, matched to the reference framing: the middle card spans ~40% of the width,
+// the walls start just outside its edges and hold three rows of cards about as tall as it.
+const HALF = 2.3; // corridor half width (inner edge of the wall cards)
+const WALL_CARD_D = 2.6; // wall card width across the rack (x)
+const WALL_CARD_H = 2.2;
+const ROW_STEP = 2.52;
+const ROWS = 3;
+const FLOOR_Y = -3.35;
+const ROWS_Y = Array.from({ length: ROWS }, (_, r) => FLOOR_Y + 0.22 + WALL_CARD_H / 2 + r * ROW_STEP);
+const CEIL_Y = FLOOR_Y + ROWS * ROW_STEP + 0.45;
 const CAM_UP = 1.15; // the height the camera aims from: keeps the corridor's perspective
 // The eye sits lower than that while looking the same way, so the cards sit a little above the
 // middle of the screen (owner 2026-12-14: "my point of view goes down, the things stay").
@@ -271,16 +319,16 @@ const ATLAS_ROWS = 4;
 const LAMPS = CARD_COUNT + 3;
 // After the loader the camera flies in from this far behind its first stop (owner 2026-12-14,
 // intro frames 007-018: the corridor approaches from the distance).
-const FLY = 34;
-const ENTRY_MS = 3400;
+const FLY = 52;
+const ENTRY_MS = 4200;
+const RIPPLE_MS = 2300;
 
 // Shared lighting for the wall, floor and rig: the warm far end, a lamp under the ceiling rig at
-// each card, and the pointer's light. Hand-tuned rather than physical, like the reference.
+// each card and a light behind each card. The racks are dark on their own:
+// the light sits behind the card in front and dies away towards the screen's edges. Hand-tuned rather than physical, like the reference.
 const LIGHT_GLSL = /* glsl */ `
 uniform vec3 uLamps[${LAMPS}];
 uniform float uLampOn[${LAMPS}];
-uniform vec3 uCursor;
-uniform float uCursorOn;
 uniform float uEndZ;
 uniform float uLevel;
 uniform vec3 uFogColor;
@@ -297,16 +345,13 @@ vec3 lightAt(vec3 p, vec3 n, float rim) {
     vec3 d = uLamps[i] - p;
     float dist = length(d);
     float ndl = max(dot(n, d / dist), 0.0);
-    float a = uLampOn[i] / (1.0 + dist * dist * 0.8);
-    acc += WARM * a * (0.25 + 0.75 * ndl) * (1.0 + rim * 2.5);
+    float a = uLampOn[i] / (1.0 + dist * dist * 0.2 + dist * dist * dist * dist * 0.006);
+    acc += WARM * a * (0.1 + 0.9 * ndl) * (1.0 + rim * 2.2);
   }
   // The far end: a wall of warm light that brightens everything near it.
-  float far = exp(-max(p.z - uEndZ, 0.0) * 0.032);
+  float far = exp(-max(p.z - uEndZ, 0.0) * 0.06);
   vec3 toEnd = normalize(vec3(-p.x * 0.6, 0.4 - p.y * 0.2, uEndZ - p.z));
   acc += HOT * far * (0.1 + 1.1 * max(dot(n, toEnd), 0.0)) * (1.0 + rim * 6.0);
-  vec3 dc = uCursor - p;
-  float dcl = length(dc);
-  acc += vec3(0.5, 0.7, 1.0) * uCursorOn * max(dot(n, dc / dcl), 0.0) * 1.4 / (1.0 + dcl * dcl * 2.5);
   return acc * uLevel;
 }
 vec3 fogged(vec3 c, vec3 p) {
@@ -331,6 +376,8 @@ uniform float uHoverOn;
 uniform float uWobble;
 uniform float uScroll;
 uniform vec3 uCamAt;
+${LIGHT_GLSL}
+varying vec3 vLight;
 varying vec2 vUv;
 varying vec3 vPos;
 varying vec3 vNormal;
@@ -341,8 +388,8 @@ void main() {
   vec3 at = m[3].xyz;
   float ph = fract(sin(dot(at.xz, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831;
   vec3 dh = at - uHover;
-  float near = uHoverOn * exp(-dot(dh, dh) * 0.8);
-  float a = -near * (0.08 + uWobble * 0.12 * sin(uTime * 7.0 + ph)) * sign(at.x);
+  float near = uHoverOn * exp(-dot(dh, dh) * 0.42);
+  float a = -near * (0.15 + uWobble * 0.14 * sin(uTime * 7.0 + ph)) * sign(at.x);
   float b = near * uWobble * 0.08 * sin(uTime * 5.3 + ph * 1.7);
   float dz = at.z - uCamAt.z;
   float rock = uScroll * exp(-dz * dz * 0.012);
@@ -361,11 +408,14 @@ void main() {
   vec2 fuv = position.xy / vec2(${WALL_CARD_D.toFixed(3)}, ${WALL_CARD_H.toFixed(3)}) + 0.5;
   vUv = fuv * vec2(${(1 / ATLAS_COLS).toFixed(5)}, ${(1 / ATLAS_ROWS).toFixed(5)}) + aTile;
   vShade = aShade;
+  // Lit per corner: the walls are too many pixels to light one by one on a laptop GPU.
+  vLight = lightAt(vPos, vNormal, abs(normal.z) < 0.5 ? 1.0 : 0.0);
   gl_Position = projectionMatrix * viewMatrix * wp;
 }`;
 const wallFragment = /* glsl */ `
 uniform sampler2D uAtlas;
 ${LIGHT_GLSL}
+varying vec3 vLight;
 varying vec2 vUv;
 varying vec3 vPos;
 varying vec3 vNormal;
@@ -378,15 +428,17 @@ void main() {
     // Card face: its picture, kept dark, lifted by nearby light.
     vec3 tex = texture2D(uAtlas, vUv).rgb;
     tex = pow(tex, vec3(2.2));
-    tex = mix(vec3(dot(tex, vec3(0.3, 0.55, 0.15))), tex, 0.55);
-    vec3 l = lightAt(vPos, n, 0.0);
-    col = tex * vShade * (0.018 + l * 0.06) + vec3(0.003, 0.004, 0.006);
+    tex = mix(vec3(dot(tex, vec3(0.3, 0.55, 0.15))), tex, 0.8);
+    vec3 l = vLight;
+    // A glossy coat: the face picks up the corridor's light at grazing angles.
+    float gloss = pow(1.0 - abs(dot(normalize(uCamPos - vPos), n)), 3.0);
+    col = tex * vShade * (vec3(0.012, 0.022, 0.045) + l * 0.62) + l * gloss * 0.03 + vec3(0.001, 0.003, 0.005);
   } else if (vObjN.z < -0.5) {
-    col = vec3(0.01, 0.011, 0.014) + lightAt(vPos, n, 0.0) * 0.03;
+    col = vec3(0.01, 0.011, 0.014) + vLight * 0.03;
   } else {
-    // Card edges: thin glossy rims that catch the warm light.
+    // Card edges: thin glossy rims that catch the light.
     float inner = step(0.5, -sign(vPos.x) * n.x) + step(0.5, n.y);
-    col = vec3(0.014, 0.018, 0.026) + lightAt(vPos, n, 1.0) * (0.09 + 0.3 * inner);
+    col = vec3(0.014, 0.018, 0.026) + vLight * (0.1 + 0.42 * inner);
   }
   gl_FragColor = vec4(fogged(col, vPos), 1.0);
 }`;
@@ -412,7 +464,7 @@ void main() {
   vec3 col = uColor * (0.25 + lightAt(vPos, n, 0.0)) + uColor * uEmit;
   // Floor sheen: a soft warm streak down the middle towards the far end.
   float streak = exp(-vPos.x * vPos.x * 0.9) * exp(-max(vPos.z - uEndZ, 0.0) * 0.03);
-  col += HOT * streak * uGloss * uLevel * 0.22;
+  col += HOT * streak * uGloss * uLevel * 0.4;
   // Floor marks: small faint chevrons scattered in a loose grid (intro frames 016-020).
   if (uGloss > 0.5) {
     vec2 g = vPos.xz / 0.34;
@@ -430,10 +482,13 @@ void main() {
 
 export function createCorridor(
   canvas: HTMLCanvasElement,
-  opts: { slides: Slide[]; stops: Stop[]; wall: WallCard[]; showreel: string; logo: HTMLImageElement; font: string },
+  opts: { cards: CardText[]; wall: WallCard[]; logo: HTMLImageElement; font: string; intro: string },
 ): Corridor {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+  // Sharp by default; the frame loop lowers it on machines that cannot keep up.
+  const small = innerWidth < 900;
+  let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
+  renderer.setPixelRatio(ratio);
   const bg = new THREE.Color(BG);
   renderer.setClearColor(bg);
 
@@ -443,31 +498,36 @@ export function createCorridor(
   const tex = (c: HTMLCanvasElement) => {
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
+    t.anisotropy = 8;
     return t;
   };
 
-  // Hanging card textures.
-  const slideTex = opts.slides.map((s, i) => tex(drawSlide(s, LOOKS[i % 4], opts.showreel, opts.font)));
-  const stopLooks = [3, 1, 2];
-  const stopTex = opts.stops.map((s, i) => tex(drawStop(s, LOOKS[stopLooks[i % 3]], i, opts.font)));
-  const logoCanvas = drawLogoCard(opts.logo);
+  // Middle card text layers.
+  const cardTex = opts.cards.map((c, i) => tex(drawCard(c, i, opts.font)));
+  const logoCanvas = drawLogoCard(opts.logo, opts.intro, opts.font);
   const logoTex = tex(logoCanvas);
-  const logoBareTex = tex(drawLogoCard(null));
+  const cardBg = CARD_SEED.map((seed) => {
+    const target = new THREE.WebGLRenderTarget(small ? 1024 : TEX_W, small ? 614 : TEX_H, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8, depthBuffer: false });
+    const quad = new FullScreenQuad(new THREE.ShaderMaterial({ vertexShader: vertexCard, fragmentShader: fragmentCardBg, uniforms: { uSeed: { value: seed } } }));
+    renderer.setRenderTarget(target);
+    quad.render(renderer);
+    renderer.setRenderTarget(null);
+    (quad.material as THREE.Material).dispose();
+    quad.dispose();
+    return target;
+  });
 
-  // Wall atlas: the teaser cards and CCM's events, 4 x 4 tiles at half size. Read raw in the
-  // wall shader (it linearises itself), so no colour-space conversion here.
-  const TILE_W = TEX_W / 2;
-  const TILE_H = TEX_H / 2;
+  // Wall atlas: CCM's events as posters, 4 x 4 tiles. Read raw in the wall shader (it linearises
+  // itself), so no colour-space conversion here.
+  const TILES = ATLAS_COLS * ATLAS_ROWS;
+  const TILE_W = small ? 512 : 1024;
+  const TILE_H = Math.round((TILE_W * WALL_CARD_H) / WALL_CARD_D);
   const [atlasCanvas, atlasCtx] = canvas2d(TILE_W * ATLAS_COLS, TILE_H * ATLAS_ROWS);
-  const tiles: HTMLCanvasElement[] = [
-    ...opts.slides.map((s, i) => drawSlide(s, LOOKS[i % 4], opts.showreel, opts.font)),
-    ...opts.stops.map((s, i) => drawStop(s, LOOKS[stopLooks[i % 3]], i, opts.font)),
-    ...opts.wall.map((w, i) => drawStop({ top: w.tag, big: w.title, label: w.title, tag: w.tag }, LOOKS[(i + 3) % LOOKS.length], i, opts.font)),
-  ].slice(0, ATLAS_COLS * ATLAS_ROWS);
-  tiles.forEach((t, i) => atlasCtx.drawImage(t, (i % ATLAS_COLS) * TILE_W, Math.floor(i / ATLAS_COLS) * TILE_H, TILE_W, TILE_H));
+  for (let i = 0; i < TILES; i++) {
+    drawWall(atlasCtx, (i % ATLAS_COLS) * TILE_W, Math.floor(i / ATLAS_COLS) * TILE_H, TILE_W, TILE_H, opts.wall[i % opts.wall.length], i, opts.font);
+  }
   const atlas = new THREE.CanvasTexture(atlasCanvas);
-  atlas.anisotropy = 4;
+  atlas.anisotropy = 8;
 
   const zStart = 12 + FLY;
   const zEnd = -(SPACING * (CARD_COUNT - 1) + 34);
@@ -477,15 +537,13 @@ export function createCorridor(
   const shared = {
     uLamps: { value: lampPos },
     uLampOn: { value: lampOn },
-    uCursor: { value: new THREE.Vector3() },
-    uCursorOn: { value: 0 },
     uEndZ: { value: endZ },
     uLevel: { value: 0 },
     uFogColor: { value: new THREE.Color(BG).convertSRGBToLinear() },
     uFog: { value: 0.024 },
     uCamPos: { value: new THREE.Vector3() },
-    uWarm: { value: COOL.clone() },
-    uHot: { value: COOL_HOT.clone() },
+    uWarm: { value: new THREE.Color(CARD_LIGHT[0]).convertSRGBToLinear() },
+    uHot: { value: new THREE.Color(CARD_LIGHT[0]).convertSRGBToLinear() },
   };
 
   // Wall cards: upright cards hanging from a rail per row, faces towards the camera, packed
@@ -494,16 +552,16 @@ export function createCorridor(
   const instances: Inst[] = [];
   for (const side of [-1, 1]) {
     for (const ry of ROWS_Y) {
-      for (let z = zStart; z > zEnd; z -= 0.3 + Math.random() * 0.16) {
-        if (Math.random() < 0.05) continue;
-        const proud = Math.random() < 0.18 ? 0.08 + Math.random() * 0.2 : Math.random() * 0.05;
+      for (let z = zStart; z > zEnd; z -= 0.5 + Math.random() * 0.22) {
+        if (Math.random() < 0.04) continue;
+        const proud = Math.random() < 0.2 ? 0.1 + Math.random() * 0.24 : Math.random() * 0.06;
         instances.push({
           x: side * (HALF + WALL_CARD_D / 2 - proud),
           y: ry + (Math.random() - 0.5) * 0.012,
           z,
           ry: side * (Math.random() < 0.15 ? 0.05 + Math.random() * 0.08 : Math.random() * 0.02),
           rz: (Math.random() - 0.5) * 0.02,
-          tile: Math.floor(Math.random() * tiles.length),
+          tile: Math.floor(Math.random() * TILES),
           shade: 0.45 + Math.random() * 0.6,
         });
       }
@@ -525,8 +583,8 @@ export function createCorridor(
     sh.quadraticCurveTo(x, y, x + r, y);
     return sh;
   };
-  const cardGeo = new THREE.ExtrudeGeometry(roundRect(WALL_CARD_D, WALL_CARD_H, 0.11), { depth: 0.035, bevelEnabled: false, curveSegments: 5 });
-  cardGeo.translate(0, 0, -0.0175);
+  const cardGeo = new THREE.ExtrudeGeometry(roundRect(WALL_CARD_D - 0.024, WALL_CARD_H - 0.024, 0.17), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2, curveSegments: 8 });
+  cardGeo.translate(0, 0, -0.02);
   const tileAttr = new Float32Array(instances.length * 2);
   const shadeAttr = new Float32Array(instances.length);
   instances.forEach((p, i) => {
@@ -555,7 +613,7 @@ export function createCorridor(
   wall.frustumCulled = false;
   scene.add(wall);
   // Hooks: a short hanger from the rail to the top of each wall card.
-  const hookGeo = new THREE.BoxGeometry(0.03, 0.1, 0.03);
+  const hookGeo = new THREE.BoxGeometry(0.05, 0.12, 0.04);
   hookGeo.translate(0, WALL_CARD_H / 2 + 0.045, 0);
   const hooks = new THREE.InstancedMesh(hookGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color("#262a31") }), instances.length);
   instances.forEach((p, i) => {
@@ -564,7 +622,6 @@ export function createCorridor(
   });
   hooks.frustumCulled = false;
   scene.add(hooks);
-
 
   const solid = (color: string, gloss = 0, emit = 0) =>
     new THREE.ShaderMaterial({
@@ -581,7 +638,7 @@ export function createCorridor(
   const RAIL_UP = WALL_CARD_H / 2 + 0.09;
   for (const side of [-1, 1]) {
     for (const ry of ROWS_Y) {
-      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, len, 8), railMat);
+      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, len, 10), railMat);
       rail.rotation.x = Math.PI / 2;
       rail.position.set(side * (HALF + WALL_CARD_D / 2), ry + RAIL_UP, midZ);
       scene.add(rail);
@@ -615,14 +672,14 @@ export function createCorridor(
     scene.add(rail);
   }
 
-  // The far end: a bright warm opening that blooms.
+  // The far end: a bright opening in the colour of the card in front; it blooms.
   const glowTex = (() => {
     const [c, ctx] = canvas2d(256, 256);
     const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, "rgba(240,246,255,1)");
-    g.addColorStop(0.18, "rgba(150,190,255,0.9)");
-    g.addColorStop(0.5, "rgba(50,110,255,0.35)");
-    g.addColorStop(1, "rgba(50,110,255,0)");
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(0.2, "rgba(255,255,255,0.7)");
+    g.addColorStop(0.5, "rgba(255,255,255,0.22)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
     return tex(c);
@@ -703,41 +760,52 @@ export function createCorridor(
     scene.add(f);
     fixtures.push(f);
   }
-  const cards: { group: THREE.Group; mat: THREE.ShaderMaterial; z: number }[] = [];
+  type Hanging = { group: THREE.Group; mat: THREE.ShaderMaterial; slab: THREE.Mesh; z: number };
+  const cards: Hanging[] = [];
+  const cardLight = CARD_LIGHT.map((c) => new THREE.Color(c).convertSRGBToLinear());
+  const slabGeo = new THREE.ExtrudeGeometry(roundRect(CARD_W, CARD_H, 0.13), { depth: 0.05, bevelEnabled: false, curveSegments: 10 });
   for (let i = 0; i < CARD_COUNT; i++) {
-    const first = i === 0 ? slideTex[0] : i === CARD_COUNT - 1 ? logoTex : stopTex[i - 1];
     const mat = new THREE.ShaderMaterial({
       vertexShader: vertexCard,
       fragmentShader: fragmentCard,
       transparent: true,
-      side: THREE.DoubleSide,
-      uniforms: { uA: { value: first }, uB: { value: first }, uMix: { value: 0 }, uOpacity: { value: 1 }, uBright: { value: 1 } },
+      uniforms: {
+        uText: { value: cardTex[i] ?? logoTex },
+        uTextOn: { value: 1 },
+        uBg: { value: cardBg[i].texture },
+        uGlow: { value: cardLight[i] },
+        uOpacity: { value: 1 },
+        uBright: { value: 1 },
+        uTilt: { value: new THREE.Vector2() },
+      },
     });
     // The group's origin is the card's top edge, where it hangs, so it swings from there.
     const group = new THREE.Group();
     const face = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), mat);
     face.position.y = -CARD_H / 2;
     group.add(face);
+    // The card's body behind the face: gives it thickness when it swings.
+    const slab = new THREE.Mesh(slabGeo, metalMat);
+    slab.position.set(0, -CARD_H / 2, -0.056);
+    group.add(slab);
     // The clamp: a block over the top edge and a jaw on each face, swinging with the card.
-    group.add(box(0.34, 0.12, 0.1, darkMat, 0, 0.13));
-    for (const jz of [-1, 1]) group.add(box(0.3, 0.13, 0.014, metalMat, 0, 0.01, jz * 0.014));
+    group.add(box(0.34, 0.12, 0.12, darkMat, 0, 0.13));
+    group.add(box(0.3, 0.13, 0.014, metalMat, 0, 0.01, 0.014));
     const z = -i * SPACING;
     group.position.set(0, CARD_Y + CARD_H / 2, z);
     scene.add(group);
-    cards.push({ group, mat, z });
+    cards.push({ group, mat, slab, z });
   }
 
-  // Light colour per hanging card (linear): blue and white throughout (owner 2026-12-14),
-  // with a faint tint of the card in front.
-  const cardLight = [LOOKS[0].light, ...stopLooks.map((i) => LOOKS[i].light), LOGO_LOOK.light].map((c) =>
-    new THREE.Color(c).convertSRGBToLinear().lerp(COOL, 0.82),
-  );
-  const lightA = new THREE.Color();
-  const WHITE = new THREE.Color(1, 1, 1);
+  // The light behind each card spills out round its edges.
+  const halos = cardLight.map((color) => {
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W * 1.75, CARD_H * 2.3), new THREE.MeshBasicMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(halo);
+    return halo;
+  });
 
-  // The pointer's light: a small blue-white dot that lights the wall cards near it.
-  const cursorDot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.7, 2.6) }));
-  scene.add(cursorDot);
+  const lightA = new THREE.Color();
+  const ICE = new THREE.Color(0.25, 0.75, 1);
 
   // A few embers in the air, as on the reference.
   const EMBERS = 46;
@@ -756,9 +824,10 @@ export function createCorridor(
   scene.add(embers);
 
   // Bloom, so the far end, the lamps and the rims glow as on the reference.
-  const composer = new EffectComposer(renderer);
+  // Rendered with multisampling, so card edges and cables stay clean.
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.7, 0.8, 0.82);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.75, 1.0);
   composer.addPass(bloom);
   // Dark vignette towards the edges and corners, as on the reference.
   composer.addPass(
@@ -766,10 +835,39 @@ export function createCorridor(
       uniforms: { tDiffuse: { value: null } },
       vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader:
-        "uniform sampler2D tDiffuse; varying vec2 vUv; void main() { vec4 c = texture2D(tDiffuse, vUv); vec2 d = (vUv - 0.5) * vec2(1.25, 1.0); float v = smoothstep(0.78, 0.16, length(d)); gl_FragColor = vec4(c.rgb * mix(0.06, 1.0, v * v), c.a); }",
+        "uniform sampler2D tDiffuse; varying vec2 vUv; void main() { vec4 c = texture2D(tDiffuse, vUv); vec2 d = (vUv - 0.5) * vec2(1.25, 1.0); float v = smoothstep(0.86, 0.16, length(d)); gl_FragColor = vec4(c.rgb * mix(0.1, 1.0, v), c.a); }",
     }),
   );
   composer.addPass(new OutputPass());
+  // The opening ripple (frames splash/016-020): the picture bursts out of the middle as a bulging
+  // lens whose edge throws rings through it, until it fills the screen.
+  const ripple = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uOpen: { value: 0 }, uAspect: { value: 1 } },
+    vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: /* glsl */ `
+uniform sampler2D tDiffuse;
+uniform float uOpen;
+uniform float uAspect;
+varying vec2 vUv;
+void main() {
+  vec2 d = (vUv - 0.5) * vec2(uAspect, 1.0);
+  float r = length(d);
+  float full = length(vec2(uAspect, 1.0)) * 0.5;
+  float edge = uOpen * full * 1.9;
+  float calm = 1.0 - uOpen;
+  float x = clamp(r / max(edge, 0.001), 0.0, 1.0);
+  // Inside the lens the picture is squeezed towards its rim, then relaxes to normal.
+  float bent = mix(r, r * (0.35 + 1.1 * x * x), calm);
+  float ring = sin((r - edge) * 34.0) * exp(-abs(r - edge * 0.86) * 5.0);
+  bent += ring * 0.075 * smoothstep(0.0, 0.12, uOpen) * calm * 1.6;
+  vec2 at = 0.5 + (d / max(r, 0.0001)) * bent / vec2(uAspect, 1.0);
+  vec3 c = texture2D(tDiffuse, clamp(at, 0.001, 0.999)).rgb;
+  c *= 1.0 + ring * 0.5 * calm;
+  float mask = 1.0 - smoothstep(edge * 0.72, edge, r);
+  gl_FragColor = vec4(mix(vec3(0.008, 0.047, 0.075), c, uOpen >= 1.0 ? 1.0 : mask), 1.0);
+}`,
+  });
+  composer.addPass(ripple);
 
   let w = 1;
   let h = 1;
@@ -779,9 +877,11 @@ export function createCorridor(
     w = canvas.clientWidth || innerWidth;
     h = canvas.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
+    composer.setPixelRatio(ratio);
     composer.setSize(w, h);
     bloom.resolution.set(w / 2, h / 2);
     camera.aspect = w / h;
+    ripple.uniforms.uAspect.value = w / h;
     camera.updateProjectionMatrix();
     const k = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     // As on the reference: the hanging card takes ~40% of the width (more on narrow screens).
@@ -806,6 +906,7 @@ export function createCorridor(
   let fade = 0;
   let visible = true;
   let started = 0; // time of start(), 0 = not yet
+  let rippleMs = 0;
   const cam = { x: 0, y: 0 };
   // Pointer motion: a wobble that the wall cards share, and the hanging card's swing (a damped
   // pendulum pushed by the pointer's speed).
@@ -819,9 +920,7 @@ export function createCorridor(
   let prevTravel = travel;
   let rock = 0;
 
-  // Showreel: the slide changes every SLIDE_MS with a short crossfade.
-  const SLIDE_MS = 2600;
-  const XFADE_MS = 450;
+  let calm = 1; // 1 = the middle card may swing; 0 once it starts to dissolve
   let fly = 0; // 0..1: how far the entry flight still has to go
   const t0 = performance.now();
   const ray = new THREE.Vector3();
@@ -841,6 +940,21 @@ export function createCorridor(
     camera.updateMatrixWorld();
   };
 
+  // Lowers the resolution a step whenever frames stay slow for a while.
+  let slow = 0;
+  let lastFrame = 0;
+  const watchSpeed = (now: number) => {
+    const ms = now - lastFrame;
+    lastFrame = now;
+    if (ms > 300) return; // a pause or a throttled background page, not a slow frame
+    slow = Math.max(0, slow + (ms > 26 ? ms / 33 : -0.5));
+    if (slow < 30 || ratio <= 0.7) return;
+    slow = 0;
+    ratio = Math.max(0.7, ratio * 0.8);
+    renderer.setPixelRatio(ratio);
+    resize();
+  };
+
   let raf = 0;
   const frame = (now: number) => {
     raf = 0;
@@ -852,8 +966,14 @@ export function createCorridor(
     prevPointer.x = pointer.x;
     prevPointer.y = pointer.y;
     // Entry: the camera flies in from far down the corridor while the lights come up.
+    ripple.enabled = !started || now - started < rippleMs;
+    if (ripple.enabled) {
+      const r = started ? (now - started) / rippleMs : 0;
+      ripple.uniforms.uOpen.value = 1 - Math.pow(1 - r, 2.6);
+    }
     const entry = started ? Math.min(1, (now - started) / ENTRY_MS) : 0;
-    fly = 1 - (1 - Math.pow(1 - entry, 4));
+    fly = Math.pow(1 - entry, 4);
+    watchSpeed(now);
     pose(travel, false);
 
     // What the pointer is over: the hanging card in front, or a spot on the left or right wall.
@@ -903,7 +1023,9 @@ export function createCorridor(
     const cf = smooth(0.2, 0.8, travel - ci);
     lightA.copy(cardLight[ci]).lerp(cardLight[Math.min(CARD_COUNT - 1, ci + 1)], cf);
     shared.uWarm.value.copy(lightA);
-    shared.uHot.value.copy(lightA).lerp(WHITE, 0.4);
+    shared.uHot.value.copy(lightA).lerp(ICE, 0.3);
+    endGlow.material.color.copy(lightA).lerp(ICE, 0.35).multiplyScalar(1.5);
+    calm += ((fade > 0 ? 0 : 1) - calm) * 0.35;
     shared.uCamPos.value.copy(camera.position);
 
     for (let i = 0; i < CARD_COUNT; i++) {
@@ -914,35 +1036,26 @@ export function createCorridor(
       // The card in front leans with the pointer.
       const near = 1 - Math.min(1, Math.abs(travel - i));
       c.group.quaternion.identity().slerp(orbit, near);
-      // The swing fades out on the logo card, whose screen rectangle must stay exact.
-      const sw = near * (1 - smooth(CARD_COUNT - 1.6, CARD_COUNT - 1, travel));
+      // The logo card comes to rest before it dissolves: the particles start from its pixels.
+      const sw = near * calm;
+      c.mat.uniforms.uTilt.value.set(swing.a * sw, swing.b * sw);
+      c.slab.visible = fade === 0 || i < CARD_COUNT - 1;
       c.group.rotateZ(-swing.a * sw);
       c.group.rotateX(swing.b * sw);
       if (lift > 0) c.group.rotateX(lift * 0.5);
       const dist = c.z - (camera.position.z - front);
-      c.mat.uniforms.uBright.value = 0.8 * (1 - Math.min(0.85, Math.max(0, -dist - 2) / 40)) * (0.3 + 0.7 * lights);
-      lampPos[i].set(0, CARD_Y + lift * 4 + CARD_H / 2 + 0.05, c.z + 0.5);
-      lampOn[i] = 2.2 * (1 - lift);
+      c.mat.uniforms.uBright.value = 1 * (1 - Math.min(0.85, Math.max(0, -dist - 2) / 40)) * (0.3 + 0.7 * lights);
+      lampPos[i].set(0, CARD_Y + lift * 4 + 0.2, c.z - 1.1);
+      lampOn[i] = 3.4 * (1 - lift);
+      halos[i].position.set(0, CARD_Y + lift * 4, c.z - 0.5);
+      (halos[i].material as THREE.MeshBasicMaterial).opacity = 0.62 * lights * (1 - lift) * (1 - smooth(0, 0.5, fade));
     }
-    for (let i = CARD_COUNT; i < LAMPS; i++) lampOn[i] = 2.2;
+    for (let i = CARD_COUNT; i < LAMPS; i++) lampOn[i] = 1.6;
 
-    // Showreel slides.
-    const idx = Math.floor(t / SLIDE_MS);
-    const local = t - idx * SLIDE_MS;
-    const s0 = cards[0].mat.uniforms;
-    s0.uA.value = slideTex[idx % slideTex.length];
-    s0.uB.value = slideTex[(idx + 1) % slideTex.length];
-    s0.uMix.value = smooth(SLIDE_MS - XFADE_MS, SLIDE_MS, local);
     // Logo card: hand the logo to the HTML logo as soon as the dissolve starts, then fade out.
     const last = cards[CARD_COUNT - 1].mat.uniforms;
-    last.uA.value = last.uB.value = fade > 0 ? logoBareTex : logoTex;
+    last.uTextOn.value = fade > 0 ? 0 : 1;
     last.uOpacity.value = 1 - smooth(0, 0.3, fade);
-
-    // Pointer light: a point ~3 units in front of the camera, under the pointer (ray from above).
-    cursorDot.position.copy(camera.position).addScaledVector(ray, 3);
-    shared.uCursor.value.copy(cursorDot.position);
-    shared.uCursorOn.value = pointer.in ? lights : 0;
-    cursorDot.visible = pointer.in;
 
     // Embers drift slowly.
     for (let i = 0; i < EMBERS; i++) {
@@ -957,7 +1070,7 @@ export function createCorridor(
     endGlow.material.opacity = lights;
 
     composer.render();
-    // Everything here moves (showreel, embers, pointer), so keep going while on screen.
+    // Everything here moves (embers, pointer, sway), so keep going while on screen.
     if (visible && fade < 1 && !document.hidden) raf = requestAnimationFrame(frame);
   };
   const kick = () => {
@@ -980,7 +1093,7 @@ export function createCorridor(
   io.observe(canvas);
   kick();
 
-  // Projects card 4's corners with the camera at rest in front of it.
+  // Projects the last card's corners with the camera at rest in front of it.
   const lastRect = (): Rect => {
     const savedP = camera.position.clone();
     const savedR = camera.rotation.clone();
@@ -998,11 +1111,14 @@ export function createCorridor(
     return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   };
 
-  const textures = [...slideTex, ...stopTex, logoTex, logoBareTex, atlas, glowTex];
+  const textures = [...cardTex, logoTex, atlas, glowTex, ...cardBg];
 
   return {
-    start() {
-      if (!started) started = performance.now();
+    start(withRipple) {
+      if (!started) {
+        started = performance.now();
+        rippleMs = withRipple ? RIPPLE_MS : 0;
+      }
       kick();
     },
     set(tr, f) {
@@ -1022,15 +1138,16 @@ export function createCorridor(
       const data = logoCanvas.getContext("2d")!.getImageData(0, 0, TEX_W, TEX_H).data;
       const pts: number[] = [];
       const cols: number[] = [];
-      const step = 9;
+      const step = 18;
       for (let y = 0; y < TEX_H; y += step) {
         for (let x = 0; x < TEX_W; x += step) {
-          const i = (y * TEX_W + x) * 4;
-          if (data[i + 3] < 128) continue;
-          const bright = data[i] > 200 && data[i + 1] > 200;
-          if (!bright && Math.random() > 0.4) continue;
+          const logoHere = data[(y * TEX_W + x) * 4 + 3] > 128;
+          if (!logoHere && Math.random() > 0.45) continue;
           pts.push(r.x + (x / TEX_W) * r.w, r.y + (y / TEX_H) * r.h);
-          cols.push(data[i] / 255, data[i + 1] / 255, data[i + 2] / 255);
+          // White from the logo, the palette's blues from the gradient around it.
+          const b = Math.random();
+          if (logoHere) cols.push(1, 1, 1);
+          else cols.push(0.05 * b, 0.36 + 0.5 * b * b, 1);
         }
       }
       return { points: new Float32Array(pts), colors: new Float32Array(cols) };
