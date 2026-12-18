@@ -58,7 +58,7 @@ export async function MedanMap() {
         <div aria-hidden className="map-shade absolute inset-0" />
 
         <div className="relative mx-auto flex h-full max-w-[90rem] flex-col px-6 pb-10 pt-28 sm:pb-14">
-          <h2 id="map-title" className="display max-w-xl text-[clamp(2.2rem,4.2vw,4rem)] text-text-strong">
+          <h2 id="map-title" className="display max-w-xl text-[clamp(2rem,3.6vw,3.6rem)] text-text-strong">
             {t("title")} <span className="accent-serif text-gradient">{t("accent")}</span>
           </h2>
           <div className="mt-4 flex flex-1 flex-col justify-between gap-6 lg:flex-row lg:items-end">

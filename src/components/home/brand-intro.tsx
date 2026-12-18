@@ -12,6 +12,7 @@ import type { BrandField } from "./brand-field";
 import type { CardText, Corridor, Rect, WallCard } from "./intro-corridor";
 import { diveIntoBooth } from "./booth-dive";
 import type { MatrixCard } from "./matrix-card";
+import { schedule as scheduleFrame, unschedule } from "@/components/motion/frame";
 
 /**
  * Top of the home page, up to and including the upcoming event (owner points 5, 6, 8 and 22,
@@ -31,10 +32,13 @@ import type { MatrixCard } from "./matrix-card";
 // scroll only picks the card: the camera glides to it on its own (GLIDE_MS) and the page snaps
 // to that card once scrolling stops, as on the reference.
 const CARD = 0.8;
-const DISSOLVE = 1.1;
+// A pause on the logo card before it breaks up (owner 2026-12-19: the particles came too
+// suddenly), and a longer dissolve so the front visibly sweeps over the card.
+const HOLD = 0.4;
+const DISSOLVE = 1.4;
 const REST = 1;
 const LAST = 4; // index of the logo card
-const TOTAL = LAST * CARD + DISSOLVE + REST;
+const TOTAL = LAST * CARD + HOLD + DISSOLVE + REST;
 const GLIDE_MS = 1300;
 // The camera follows the eased glide through a critically damped spring (rad/s), so a new pick
 // in the middle of a glide carries on from the camera's current speed instead of jerking.
@@ -59,7 +63,7 @@ const toRect = (r: DOMRect): Rect => ({ x: r.left, y: r.top, w: r.width, h: r.he
 
 /** Scroll position in cards (0..LAST, unclamped above) and dissolve progress (0..1) for scroll units u. */
 function phases(u: number) {
-  return { c: Math.max(0, u) / CARD, k: clamp01((u - LAST * CARD) / DISSOLVE) };
+  return { c: Math.max(0, u) / CARD, k: clamp01((u - LAST * CARD - HOLD) / DISSOLVE) };
 }
 
 export type Upcoming = { href: string; name: string; edition: string; venue?: string; dates: string; startDate?: string };
@@ -131,12 +135,18 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
       return { u: static_ ? TOTAL : p * TOTAL, end: top + len };
     };
 
+    // Layout reads for the next frame, done in the shared frame's read phase (frame.ts).
+    let tg = { u: 0, end: 0 };
+    let navRect: DOMRect | null = null;
+    const measure = () => {
+      tg = target();
+      navRect = document.querySelector<HTMLElement>(".nav-logo img")?.getBoundingClientRect() ?? null;
+    };
     const place = () => {
       raf = 0;
       const now = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
       lastNow = now;
-      const tg = target();
       u = Math.abs(tg.u - u) < 0.0008 ? tg.u : u + (tg.u - u) * 0.12;
       // Pick a card from the scroll position (with a little slack), then glide to it.
       const c = phases(tg.u).c;
@@ -174,7 +184,8 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
       }
       // The dissolve waits until the camera has reached the logo card.
       const kRaw = travel > LAST - 0.02 ? phases(u).k : 0;
-      kShown = static_ || Math.abs(kRaw - kShown) < 0.001 ? kRaw : kShown + (kRaw - kShown) * 0.14;
+      // Eased towards the scroll, frame-rate independent, so a fast flick still plays as a sweep.
+      kShown = static_ || Math.abs(kRaw - kShown) < 0.001 ? kRaw : kShown + (kRaw - kShown) * (1 - Math.exp(-dt * 4.5));
       const k = kShown;
       corridor?.set(travel, k);
       field?.setProgress(k);
@@ -190,10 +201,9 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
       root.dataset.navHold = String(Math.round(tg.end + innerHeight * 0.6));
 
       // The logo: from the last card straight into the navbar while the card breaks up.
-      const nav = document.querySelector<HTMLElement>(".nav-logo img");
       const d = static_ ? 1 : ease(smooth(0.05, 0.8, k));
-      if (nav) {
-        const n = toRect(nav.getBoundingClientRect());
+      if (navRect) {
+        const n = toRect(navRect);
         const w = n.w / MARK.w;
         const dock: Rect = { x: n.x - MARK.x * w, y: n.y, w, h: 0 };
         const from = cardLogo ?? dock;
@@ -210,8 +220,9 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
         if (docked) root.dataset.brandDocked = "";
         else delete root.dataset.brandDocked;
       }
-      if (Math.abs(tg.u - u) > 0.0008 || gp < 1 || travelV !== 0 || kShown !== kRaw) raf = requestAnimationFrame(place);
+      if (Math.abs(tg.u - u) > 0.0008 || gp < 1 || travelV !== 0 || kShown !== kRaw) schedule();
     };
+    const job = { read: measure, write: place };
     // Once scrolling stops among the cards, settle the page on the picked card.
     const snap = () => {
       if (static_ || root.dataset.splash) return;
@@ -238,7 +249,9 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
       snapTimer = window.setTimeout(snap, 160);
     };
     const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(place);
+      if (raf) return;
+      raf = 1;
+      scheduleFrame(job);
     };
     const remeasure = () => {
       if (corridor) {
@@ -252,7 +265,7 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
         const c = matrix.cells();
         const top = stage.getBoundingClientRect().top;
         for (let i = 1; i < c.points.length; i += 2) c.points[i] -= top;
-        field.setTarget(c.points, c.colors);
+        field.setTarget(c.points, c.colors, c.cell);
       }
       schedule();
     };
@@ -286,6 +299,12 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
         corridor = null;
       }
       if (!corridor) goStatic();
+      // Let the shaders compile in the background while the splash plays (at most 2.5 s).
+      if (corridor) {
+        splashBus.progress = 0.85;
+        await Promise.race([corridor.ready(), new Promise((r) => setTimeout(r, 2500))]);
+        if (disposed) return;
+      }
       remeasure();
       u = target().u;
       // The splash opens the corridor when it has finished; without a splash it starts at once.
@@ -298,7 +317,7 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(raf);
+      unschedule(job);
       removeEventListener("scroll", onScroll);
       removeEventListener("wheel", userInput);
       removeEventListener("touchstart", userInput);
@@ -339,8 +358,8 @@ export function BrandIntro({ wall, upcoming }: { wall: WallCard[]; upcoming: Upc
                 {th("eyebrow")}
                 {upcoming.venue && <span className="font-medium text-text/80">{upcoming.venue}</span>}
               </p>
-              <h2 id="upcoming-title" className="display mt-5 text-[clamp(2.4rem,5.2vw,5.2rem)] text-text-strong">
-                {upcoming.name} <span className="accent-serif text-gradient pr-2">{upcoming.edition}</span>
+              <h2 id="upcoming-title" className="display mt-5 text-[clamp(2.2rem,4.4vw,4.6rem)] text-text-strong">
+                {upcoming.name} <span className="accent-serif text-gradient block pr-2">{upcoming.edition}</span>
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-text sm:text-base">{th("lead")}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">

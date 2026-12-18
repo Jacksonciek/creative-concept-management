@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { FLOW_GLSL } from "./flow-glsl";
+import { DISSOLVE_SCATTER, DISSOLVE_SWEEP } from "./intro-corridor";
 
 /**
  * Background of the upcoming-event screen (owner points 5 and 8, frames bg/001-055, ref.
@@ -15,7 +16,8 @@ import { FLOW_GLSL } from "./flow-glsl";
  * Works in screen pixels (y down).
  */
 
-const COUNT = 2600;
+// Enough to give every cell of the booth card a particle (matrix-card.ts, MAX_CELLS).
+const COUNT = 5000;
 
 const vertexQuad = /* glsl */ `
 varying vec2 vUv;
@@ -78,13 +80,16 @@ void main() {
 const vertexPts = /* glsl */ `
 attribute vec3 aColor;
 attribute float aAlpha;
-uniform float uSize;
+attribute float aSize;
 varying vec3 vColor;
 varying float vAlpha;
+varying float vSquare;
 void main() {
   vColor = aColor;
   vAlpha = aAlpha;
-  gl_PointSize = uSize;
+  // Round grains in flight; square tiles once they have grown into the booth card's cells.
+  vSquare = smoothstep(3.0, 6.0, aSize);
+  gl_PointSize = aSize;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }`;
 
@@ -92,9 +97,12 @@ const fragmentPts = /* glsl */ `
 precision mediump float;
 varying vec3 vColor;
 varying float vAlpha;
+varying float vSquare;
 void main() {
   vec2 c = gl_PointCoord - 0.5;
-  if (dot(c, c) > 0.25) discard;
+  float round_ = dot(c, c) - 0.25;
+  float square = max(abs(c.x), abs(c.y)) - 0.46;
+  if (mix(round_, square, vSquare) > 0.0) discard;
   gl_FragColor = vec4(vColor, vAlpha);
 }`;
 
@@ -102,11 +110,14 @@ export type BrandField = {
   /** Card points (x, y) and colours (r, g, b) the particles start from. */
   setSource(points: Float32Array, colors: Float32Array): void;
   /** Cell points and colours the particles settle on at progress 1 (the matrix card). */
-  setTarget(points: Float32Array, colors: Float32Array): void;
+  setTarget(points: Float32Array, colors: Float32Array, cell: number): void;
   /** 0 = particles on the card, background hidden; 1 = settled on the booth card. */
   setProgress(k: number): void;
   dispose(): void;
 };
+
+/** How long (in dissolve progress) a particle takes from the card to its cell. */
+const FLIGHT = 0.36;
 
 const smooth = (a: number, b: number, t: number) => {
   const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -169,12 +180,15 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
   // Particles.
   const pos = new Float32Array(COUNT * 3);
   const src = new Float32Array(COUNT * 2);
+  const leave = new Float32Array(COUNT); // the progress at which particle i leaves the card
   const srcCol = new Float32Array(COUNT * 3);
   const off = new Float32Array(COUNT * 2); // pointer push
   const seed = new Float32Array(COUNT * 5); // home offset (unit disc), phase, delay, arc
   const color = new Float32Array(COUNT * 3);
   const dst = new Float32Array(COUNT * 2);
   const dstCol = new Float32Array(COUNT * 3);
+  const size = new Float32Array(COUNT).fill(2.2);
+  let cell = 9;
   let hasTarget = false;
   const alpha = new Float32Array(COUNT);
   const baseAlpha = new Float32Array(COUNT);
@@ -192,12 +206,12 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   geo.setAttribute("aColor", new THREE.BufferAttribute(color, 3));
   geo.setAttribute("aAlpha", new THREE.BufferAttribute(alpha, 1));
+  geo.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
   const ptsMat = new THREE.ShaderMaterial({
     vertexShader: vertexPts,
     fragmentShader: fragmentPts,
     transparent: true,
     depthTest: false,
-    uniforms: { uSize: { value: 2.2 } },
   });
   const points = new THREE.Points(geo, ptsMat);
   points.frustumCulled = false;
@@ -265,10 +279,13 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
   const updateParticles = (t: number) => {
     const k = progress;
     for (let i = 0; i < COUNT; i++) {
-      // Staggered: each particle leaves the card at its own moment (left side first, as a
-      // wave, when there is a target card) and arcs to the right.
-      const delay = hasTarget ? (src[i * 2] / w) * 0.25 + seed[i * 5 + 3] * 0.15 : seed[i * 5 + 3] * 0.4;
-      const e = easeInOut(Math.min(1, Math.max(0, (k - delay) / 0.6)));
+      // Each particle leaves the card at the moment the card's dissolve front passes its grain
+      // (left side first, intro-corridor.ts), and arcs over to the right. Until then the card
+      // itself shows there, so the particle is not drawn.
+      const delay = leave[i];
+      const free = k > delay;
+      // Every particle has landed by FLIGHT past the last departure, before the card shows.
+      const e = easeInOut(Math.min(1, Math.max(0, (k - delay) / FLIGHT)));
       home(i, t, tmp);
       const arc = Math.sin(e * Math.PI) * seed[i * 5 + 4];
       let x = src[i * 2] + (tmp[0] - src[i * 2]) * e + arc * w * 0.04;
@@ -298,17 +315,36 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
         const to = hasTarget ? dstCol[i * 3 + c] : [0.75, 0.92, 1][c];
         color[i * 3 + c] = srcCol[i * 3 + c] + (to - srcCol[i * 3 + c]) * e;
       }
-      alpha[i] = k > 0 ? baseAlpha[i] * (0.6 + 0.4 * e) + (1 - e) * 0.4 : 0;
-      // Settled on the card: hand over to the matrix card, which fades in meanwhile.
-      if (hasTarget) alpha[i] *= 1 - smooth(0.9, 1, k);
+      // A freshly freed grain flares, then settles to its own brightness.
+      alpha[i] = free ? baseAlpha[i] * (0.6 + 0.4 * e) + (1 - e) * 0.4 * smooth(0, 0.04, k - delay) : 0;
+      if (hasTarget) {
+        // Landing, the grains grow into the card's cells and turn solid, so together they build
+        // the booth card as a mosaic; then the card itself takes over (globals.css,
+        // .brand-what-card) and they fade.
+        const land = smooth(0.7, 1, e);
+        size[i] = 2.2 + (cell * 0.94 - 2.2) * land;
+        alpha[i] = (alpha[i] + (1 - alpha[i]) * land) * (1 - smooth(0.93, 1, k));
+      } else size[i] = 2.2;
     }
     geo.attributes.position.needsUpdate = true;
     geo.attributes.aColor.needsUpdate = true;
     geo.attributes.aAlpha.needsUpdate = true;
+    geo.attributes.aSize.needsUpdate = true;
   };
+
+  // Compile both scenes' shaders in the background (KHR_parallel_shader_compile where supported):
+  // compiled on first use they stalled the page just as the logo card broke up.
+  let compiled = false;
+  Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(trailScene, ortho)])
+    .catch(() => {})
+    .then(() => {
+      compiled = true;
+      kick();
+    });
 
   const frame = () => {
     raf = 0;
+    if (!compiled) return;
     const t = animate ? (performance.now() - start) / 1000 : 0;
     bgMat.uniforms.uTime.value = t;
     bgMat.uniforms.uAlpha.value = smooth(0.15, 0.65, progress);
@@ -358,6 +394,12 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
     setSource(p, c) {
       const n = p.length / 2;
       if (!n) return;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      for (let j = 0; j < n; j++) {
+        minX = Math.min(minX, p[j * 2]);
+        maxX = Math.max(maxX, p[j * 2]);
+      }
       for (let i = 0; i < COUNT; i++) {
         // Spread the particles evenly over the samples, so the whole card is covered.
         const j = Math.floor((i * n) / COUNT);
@@ -366,11 +408,13 @@ export function createBrandField(canvas: HTMLCanvasElement, { animate }: { anima
         srcCol[i * 3] = c[j * 3];
         srcCol[i * 3 + 1] = c[j * 3 + 1];
         srcCol[i * 3 + 2] = c[j * 3 + 2];
+        leave[i] = ((p[j * 2] - minX) / Math.max(1, maxX - minX)) * DISSOLVE_SWEEP + seed[i * 5 + 3] * DISSOLVE_SCATTER;
       }
       hasSource = true;
       kick();
     },
-    setTarget(p, c) {
+    setTarget(p, c, cellSize) {
+      cell = cellSize;
       const n = p.length / 2;
       if (!n) return;
       for (let i = 0; i < COUNT; i++) {

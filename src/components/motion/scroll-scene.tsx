@@ -1,28 +1,43 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { nearScreen, schedule, unschedule } from "./frame";
 
 export const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
-/** Calls `update` on every scroll-smoothed frame while `el` is near the screen. */
+/**
+ * Calls `update` on every scroll-smoothed frame while `el` is near the screen. Reading the
+ * progress and writing the update happen in the shared frame's read and write phases (frame.ts).
+ */
 export function follow(el: HTMLElement, progress: () => number, update: (p: number) => void) {
   let shown = progress();
-  let raf = 0;
-  const frame = () => {
-    raf = 0;
-    const to = progress();
-    shown = Math.abs(to - shown) < 0.0004 ? to : shown + (to - shown) * 0.14;
-    update(shown);
-    if (shown !== to) raf = requestAnimationFrame(frame);
+  let to = shown;
+  let queued = false;
+  const near = nearScreen(el, 1, (n) => n && kick());
+  const job = {
+    read: () => {
+      to = progress();
+    },
+    write: () => {
+      queued = false;
+      const next = Math.abs(to - shown) < 0.0004 ? to : shown + (to - shown) * 0.14;
+      if (next === shown) return;
+      shown = next;
+      update(shown);
+      if (shown !== to) kick();
+    },
   };
-  const kick = () => {
-    if (!raf) raf = requestAnimationFrame(frame);
-  };
+  function kick() {
+    if (queued || !near.near) return;
+    queued = true;
+    schedule(job);
+  }
   update(shown);
   addEventListener("scroll", kick, { passive: true });
   addEventListener("resize", kick);
   return () => {
-    cancelAnimationFrame(raf);
+    unschedule(job);
+    near.stop();
     removeEventListener("scroll", kick);
     removeEventListener("resize", kick);
   };

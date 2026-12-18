@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
+import { schedule, unschedule } from "@/components/motion/frame";
 
 const FEATURED_HREF = "/events/centre-point-education-expo-2027";
 
@@ -48,24 +49,32 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
   // Dark glass with light text while a dark band ([data-dark]) is behind the navbar.
   useEffect(() => {
     const root = document.documentElement;
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      const dark = [...document.querySelectorAll("[data-dark]")].some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top < 44 && r.bottom > 44;
-      });
-      root.toggleAttribute("data-nav-dark", dark);
+    let queued = false;
+    let dark = false;
+    // Read in the shared frame's read phase, so it never forces an extra layout (frame.ts).
+    const job = {
+      read: () => {
+        dark = [...document.querySelectorAll("[data-dark]")].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top < 44 && r.bottom > 44;
+        });
+      },
+      write: () => {
+        queued = false;
+        if (root.hasAttribute("data-nav-dark") !== dark) root.toggleAttribute("data-nav-dark", dark);
+      },
     };
     const kick = () => {
-      if (!raf) raf = requestAnimationFrame(check);
+      if (queued) return;
+      queued = true;
+      schedule(job);
     };
-    check();
+    kick();
     const ro = new ResizeObserver(kick);
     ro.observe(document.body);
     addEventListener("scroll", kick, { passive: true });
     return () => {
-      cancelAnimationFrame(raf);
+      unschedule(job);
       ro.disconnect();
       removeEventListener("scroll", kick);
     };
@@ -91,6 +100,8 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
   }, [menuOpen, eventsOpen]);
 
   const links = [
+    { href: "/booths", label: t("booths") },
+    { href: "/partners", label: t("partners") },
     { href: "/services", label: t("services") },
     { href: "/about", label: t("about") },
     { href: "/contact", label: t("contact") },
@@ -98,13 +109,12 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
   const eventLinks = [
     { href: FEATURED_HREF, label: t("upcomingLabel"), note: "Centre Point Education Expo 2027" },
     { href: "/events?kind=expo", label: t("flagship") },
-    { href: "/booths", label: t("boothsLink") },
     { href: "/events?kind=managed", label: t("privateLink") },
     { href: "/events", label: t("allEvents") },
   ];
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const linkClass = (active: boolean) =>
-    `rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+    `rounded-full px-3 py-2 text-sm xl:px-3.5 font-medium transition-colors ${
       active ? "bg-ink/[0.07] text-text-strong" : "text-text/80 hover:bg-ink/[0.05] hover:text-text-strong"
     }`;
 
@@ -122,7 +132,7 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
             {logo}
           </Link>
 
-          <div className="mx-auto hidden items-center gap-1 md:flex">
+          <div className="mx-auto hidden items-center gap-0.5 lg:flex xl:gap-1">
             <div ref={eventsRef} className="relative">
               <button
                 type="button"
@@ -160,7 +170,7 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
             ))}
           </div>
 
-          <div className="ml-auto flex items-center gap-1.5 md:ml-0">
+          <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
             <div className="hidden sm:block">
               <LanguageSwitcher />
             </div>
@@ -169,7 +179,7 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
             </Link>
             <button
               type="button"
-              className="flex size-10 items-center justify-center rounded-full bg-ink/[0.05] text-text-strong md:hidden"
+              className="flex size-10 items-center justify-center rounded-full bg-ink/[0.05] text-text-strong lg:hidden"
               aria-expanded={menuOpen}
               aria-controls={menuId}
               aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
@@ -190,12 +200,12 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
         <div
           id={menuId}
           data-open={menuOpen ? "" : undefined}
-          className="nav-menu glass absolute inset-x-0 top-[calc(100%+10px)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.75rem] p-5 md:hidden"
+          className="nav-menu glass absolute inset-x-0 top-[calc(100%+10px)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.75rem] p-5 lg:hidden"
         >
           <ul className="divide-y divide-border">
-            {[{ href: "/events", label: t("events") }, ...links].map((l) => (
+            {[{ href: "/", label: t("home") }, { href: "/events", label: t("events") }, ...links].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="flex items-center justify-between py-3.5 text-2xl font-semibold text-text-strong">
+                <Link href={l.href} className="flex items-center justify-between py-3 text-xl font-semibold sm:text-2xl text-text-strong">
                   {l.label}
                   <span aria-hidden className="text-muted">→</span>
                 </Link>
@@ -203,7 +213,7 @@ export function SiteHeader({ logo }: { logo: React.ReactNode }) {
             ))}
           </ul>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4 text-sm text-muted">
-            {eventLinks.slice(1, 4).map((l) => (
+            {eventLinks.slice(1, 3).map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-text-strong">
                   {l.label}

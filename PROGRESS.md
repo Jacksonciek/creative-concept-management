@@ -11,6 +11,12 @@ Assumptions to confirm:
 - The folder `map` named in point 19 does not exist; the live reference site was used instead.
 - On phones the events arc becomes a swipe row.
 
+Changed on 2026-12-19 (splash): rebuilt after alche.studio: construction lines, traced mark, typed tagline, glowing light, burst with colour split and flash into the corridor. Verified: lint, typecheck, 18 unit tests, `npm run build`; frames captured in headless Edge at 1440x810 (home) and 390x844 (/about).
+
+Changed on 2026-12-19 (follow-up, 5 points): "2027" on its own line; logo card particles fly into the booth card as a tile mosaic; no strand seam between bands; "Why brands" filled by swaying lines; /booths ring spins until two booths land in the two columns (as on weflash.studio/projekte). Verified: lint, typecheck, 18 unit tests, `npm run build`; motion checked frame by frame in headless Edge with Playwright.
+
+Changed on 2026-12-19 (owner's 7 points, see CLAUDE.md section 0): strand outlines "Why brands"; clean footer word; smaller type on laptops; logo card dissolves along a sweeping front after a pause; Booths and Partners in the navbar; /booths flies through the ring into the columns. Verified: lint, typecheck, 18 unit tests, `npm run build`, no horizontal overflow at 375/768/1024/1366 px on every page. Motion quality (corridor dissolve, /booths flight) could not be judged in the throttled preview pane: check on a real browser.
+
 Changed on 2026-12-18 (third follow-up): no hairline between dark bands on scaled screens (bands overlap by a pixel); footer p fully visible; the strands gather into one line that opens into the "Why brands come back" heading; strands sway and run faster while scrolling; home booth photos swirl in from the top right and drop away; /booths rebuilt after weflash.studio/projekte; grey map streets with blue routes.
 
 Changed on 2026-12-18 (second follow-up): strands trail the scroll and fuse into the dark bands without separate passage blocks (no white seam); footer word with glass outlines (ref. jacksonciek.my.id), p no longer cut; page intro rebuilt after tibdigital.com.

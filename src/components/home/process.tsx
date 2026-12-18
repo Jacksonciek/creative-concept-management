@@ -22,7 +22,7 @@ export async function Process() {
             <ProcessDrawings />
             <div aria-hidden className="steps-ui absolute inset-x-6 top-5 flex items-start justify-between gap-6 text-text-strong sm:inset-x-9 sm:top-8">
               <div className="flex items-start gap-2">
-                <div className="roll display text-[clamp(3rem,6vw,6rem)] tabular-nums">
+                <div className="roll display text-[clamp(2.6rem,5vw,5.2rem)] tabular-nums">
                   <div className="roll-track">
                     {STEPS.map((s) => (
                       <span key={s} className="block">

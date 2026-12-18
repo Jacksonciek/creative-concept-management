@@ -74,11 +74,15 @@ function paintBooth(ctx: CanvasRenderingContext2D, w: number, h: number, font: s
 
 export type MatrixCard = {
   /** Cell centres (screen px) and colours (0..1), for the particles. */
-  cells(): { points: Float32Array; colors: Float32Array };
+  /** Cell centres and colours, and the cell size in px: the particles tile the card with them. */
+  cells(): { points: Float32Array; colors: Float32Array; cell: number };
   dispose(): void;
 };
 
-const CELL = 9;
+// Cells are at least MIN_CELL px; on large cards they grow, so there are never more cells than
+// particles (brand-field.ts, COUNT) and every cell gets one.
+const MIN_CELL = 9;
+const MAX_CELLS = 4600;
 // Size of the drawing; read back once for the cell colours.
 const PW = 1120;
 const PH = 800;
@@ -96,6 +100,7 @@ export function createMatrixCard(canvas: HTMLCanvasElement, opts: { font: string
   let h = 1;
   let dpr = 1;
   let raf = 0;
+  let CELL = MIN_CELL;
 
   // The drawing covers the card (like object-fit: cover).
   const cover = () => {
@@ -141,6 +146,7 @@ export function createMatrixCard(canvas: HTMLCanvasElement, opts: { font: string
     dpr = Math.min(2, devicePixelRatio || 1);
     w = canvas.clientWidth || 1;
     h = canvas.clientHeight || 1;
+    CELL = Math.max(MIN_CELL, Math.sqrt((w * h) / MAX_CELLS));
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     kick();
@@ -158,7 +164,7 @@ export function createMatrixCard(canvas: HTMLCanvasElement, opts: { font: string
         points.push(r.left + x, r.top + y);
         colors.push(cr / 255, cg / 255, cb / 255);
       });
-      return { points: new Float32Array(points), colors: new Float32Array(colors) };
+      return { points: new Float32Array(points), colors: new Float32Array(colors), cell: CELL };
     },
     dispose() {
       cancelAnimationFrame(raf);

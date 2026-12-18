@@ -25,7 +25,7 @@ export async function TrackRecord() {
       <ScrollScene screens={1.9} aria-labelledby="record-title" innerClassName="firework-stage flex items-center justify-center overflow-hidden px-6 text-center">
         <FireworkShow />
         <div className="relative max-w-5xl">
-          <h2 id="record-title" className="display firework-title text-[clamp(3rem,9vw,8.5rem)]">
+          <h2 id="record-title" className="display firework-title text-[clamp(3rem,min(7.5vw,15svh),7.5rem)]">
             {n("title")} <span className="accent-serif">{n("accent")}</span>
           </h2>
           <p className="firework-body mx-auto mt-8 max-w-xl text-lg leading-relaxed text-text">{n("body")}</p>

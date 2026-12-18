@@ -5,6 +5,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { FLOW_GLSL } from "./flow-glsl";
 
 /**
@@ -35,6 +36,10 @@ const BG = "#020c13";
 const CARD_W = 4;
 const CARD_H = 2.4;
 const TEX_W = 2048;
+/** Timing of the logo card's dissolve, shared with brand-field.ts: a grain at card x (0..1)
+ * leaves at progress x * SWEEP + SCATTER * random. */
+export const DISSOLVE_SWEEP = 0.38;
+export const DISSOLVE_SCATTER = 0.12;
 const TEX_H = Math.round((TEX_W * CARD_H) / CARD_W);
 const SPACING = 15;
 const CARD_Y = 0.35;
@@ -264,9 +269,18 @@ uniform vec3 uGlow;
 uniform float uOpacity;
 uniform float uBright;
 uniform vec2 uTilt;
+uniform float uDissolve;
+uniform vec4 uLogoBox;
 varying vec2 vUv;
 vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
+float cellHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
+  // The logo card breaks into particles (brand-field.ts) along a front that sweeps from left to
+  // right: each grain of the card disappears at the moment its particle leaves (same timing:
+  // DISSOLVE_SWEEP + DISSOLVE_SCATTER * random), with a bright rim on the front.
+  float grain = cellHash(floor(vUv * vec2(${(TEX_W / 18).toFixed(1)}, ${(TEX_H / 18).toFixed(1)})));
+  float front = vUv.x * ${DISSOLVE_SWEEP.toFixed(3)} + grain * ${DISSOLVE_SCATTER.toFixed(3)} - uDissolve;
+  if (uDissolve > 0.0 && front < 0.0) discard;
   vec2 size = vec2(${CARD_W.toFixed(2)}, ${CARD_H.toFixed(2)});
   // Rounded corners from a distance field, so the edge stays sharp at any size.
   vec2 q = abs(vUv - 0.5) * size - size * 0.5 + 0.13;
@@ -275,11 +289,15 @@ void main() {
   float shape = 1.0 - smoothstep(-aa, aa, d);
   vec3 col = toLinear(texture2D(uBg, vUv).rgb) * uBright;
   vec4 text = texture2D(uText, vUv);
-  col = mix(col, text.rgb / max(text.a, 0.001) * 0.93 * uBright, text.a * uTextOn);
+  // uTextOn only switches off the logo (uLogoBox, centred, so the texture's flip does not
+  // matter); "Introducing" stays on the card until the dissolve takes it.
+  float inLogo = step(uLogoBox.x, vUv.x) * step(vUv.x, uLogoBox.z) * step(uLogoBox.y, vUv.y) * step(vUv.y, uLogoBox.w);
+  col = mix(col, text.rgb / max(text.a, 0.001) * 0.93 * uBright, text.a * mix(1.0, uTextOn, inLogo));
   // A soft sheen that slides over the glossy face as the card swings, and a lit rim.
   float sheen = exp(-pow((vUv.x + vUv.y * 0.35 - 0.62 + uTilt.x * 5.0 + uTilt.y * 4.0) * 7.0, 2.0));
   col += uGlow * sheen * 0.05 * uBright;
   col += uGlow * smoothstep(0.03, 0.0, -d) * 0.7 * uBright;
+  if (uDissolve > 0.0) col += vec3(0.55, 0.85, 1.0) * smoothstep(0.035, 0.0, front) * 1.6;
   gl_FragColor = vec4(col, shape * uOpacity);
 }`;
 
@@ -289,6 +307,9 @@ const smooth = (a: number, b: number, t: number) => {
 };
 
 export type Corridor = {
+  /** Resolves once every shader is compiled (in parallel where the browser can), so the first
+   * frames do not stall the page. */
+  ready(): Promise<void>;
   /** Plays the entry: the camera flies in from far down the corridor, out of the opening ripple if asked. */
   start(ripple: boolean): void;
   /** travel: camera position in cards (0 = first card, 3 = logo card); fade: 0..1 dissolve. */
@@ -485,9 +506,14 @@ export function createCorridor(
   opts: { cards: CardText[]; wall: WallCard[]; logo: HTMLImageElement; font: string; intro: string },
 ): Corridor {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
-  // Sharp by default; the frame loop lowers it on machines that cannot keep up.
+  // Sharp by default; the frame loop lowers it on machines that cannot keep up. Integrated
+  // laptop and phone GPUs start a step lower, so the resolution rarely has to change mid-scroll.
   const small = innerWidth < 900;
-  let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
+  const gl = renderer.getContext();
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpu = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  const weak = /intel|uhd|iris|mali|adreno|powervr|swiftshader|llvmpipe/i.test(gpu);
+  let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5, weak ? 0.85 : 2);
   renderer.setPixelRatio(ratio);
   const bg = new THREE.Color(BG);
   renderer.setClearColor(bg);
@@ -506,6 +532,11 @@ export function createCorridor(
   const cardTex = opts.cards.map((c, i) => tex(drawCard(c, i, opts.font)));
   const logoCanvas = drawLogoCard(opts.logo, opts.intro, opts.font);
   const logoTex = tex(logoCanvas);
+  // The logo's box on the logo card in texture coordinates (drawLogoCard), with a small margin.
+  const logoBox = () => {
+    const lh = (LOGO_W * TEX_W * opts.logo.naturalHeight) / opts.logo.naturalWidth / TEX_H;
+    return new THREE.Vector4((1 - LOGO_W) / 2 - 0.01, (1 - lh) / 2 - 0.01, (1 + LOGO_W) / 2 + 0.01, (1 + lh) / 2 + 0.01);
+  };
   const cardBg = CARD_SEED.map((seed) => {
     const target = new THREE.WebGLRenderTarget(small ? 1024 : TEX_W, small ? 614 : TEX_H, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8, depthBuffer: false });
     const quad = new FullScreenQuad(new THREE.ShaderMaterial({ vertexShader: vertexCard, fragmentShader: fragmentCardBg, uniforms: { uSeed: { value: seed } } }));
@@ -630,6 +661,27 @@ export function createCorridor(
       uniforms: { ...shared, uColor: { value: new THREE.Color(color).convertSRGBToLinear() }, uGloss: { value: gloss }, uEmit: { value: emit } },
     });
 
+  /**
+   * Bakes meshes into one mesh per material, in their parent's space: the corridor is drawn
+   * with a few dozen draw calls instead of several hundred (owner 2026-12-19: scrolling stutters
+   * on laptops, where the CPU cost of each draw call was what held the frame back).
+   */
+  const merged = (meshes: THREE.Mesh[]) => {
+    const byMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
+    for (const m of meshes) {
+      m.updateMatrix();
+      const g = m.geometry.clone().applyMatrix4(m.matrix);
+      const mat = m.material as THREE.Material;
+      byMat.set(mat, [...(byMat.get(mat) ?? []), g]);
+    }
+    return [...byMat].map(([mat, geos]) => {
+      const mesh = new THREE.Mesh(mergeGeometries(geos), mat);
+      geos.forEach((g) => g.dispose());
+      return mesh;
+    });
+  };
+  const statics: THREE.Mesh[] = [];
+
   // Hanging racks: a rail over each row of wall cards and a hook from the rail to each card,
   // then the back walls, floor, ceiling and the central ceiling beam.
   const len = zStart - zEnd;
@@ -641,12 +693,12 @@ export function createCorridor(
       const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, len, 10), railMat);
       rail.rotation.x = Math.PI / 2;
       rail.position.set(side * (HALF + WALL_CARD_D / 2), ry + RAIL_UP, midZ);
-      scene.add(rail);
+      statics.push(rail);
       // Brackets that hold the rail to the back wall, every few metres.
       for (let z = zStart; z > zEnd; z -= 3.2) {
         const arm = new THREE.Mesh(new THREE.BoxGeometry(WALL_CARD_D / 2 + 0.16, 0.035, 0.05), railMat);
         arm.position.set(side * (HALF + WALL_CARD_D * 0.75 + 0.08), ry + RAIL_UP + 0.03, z);
-        scene.add(arm);
+        statics.push(arm);
       }
     }
     const back = new THREE.Mesh(new THREE.PlaneGeometry(len, CEIL_Y - FLOOR_Y), solid("#08090c"));
@@ -665,12 +717,13 @@ export function createCorridor(
   const rigMat = solid("#2a2826");
   const beam = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.22, len), rigMat);
   beam.position.set(0, CEIL_Y - 0.11, midZ);
-  scene.add(beam);
+  statics.push(beam);
   for (const side of [-1, 1]) {
     const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, len), rigMat);
     rail.position.set(side * 0.3, CEIL_Y - 0.26, midZ);
-    scene.add(rail);
+    statics.push(rail);
   }
+  for (const m of merged(statics)) scene.add(m);
 
   // The far end: a bright opening in the colour of the card in front; it blooms.
   const glowTex = (() => {
@@ -756,6 +809,10 @@ export function createCorridor(
     cable.position.set(0, top + 0.5, 0);
     f.add(cable);
     f.add(box(0.2, 0.06, 0.14, metalMat, 0, top + 0.22));
+    // One mesh per material for the whole trolley; it still moves as one group.
+    const parts = [...f.children] as THREE.Mesh[];
+    f.clear();
+    f.add(...merged(parts));
     f.position.set(0, CARD_Y, -i * SPACING);
     scene.add(f);
     fixtures.push(f);
@@ -775,6 +832,8 @@ export function createCorridor(
         uBg: { value: cardBg[i].texture },
         uGlow: { value: cardLight[i] },
         uOpacity: { value: 1 },
+        uDissolve: { value: 0 },
+        uLogoBox: { value: cardTex[i] ? new THREE.Vector4(1, 1, 0, 0) : logoBox() },
         uBright: { value: 1 },
         uTilt: { value: new THREE.Vector2() },
       },
@@ -824,8 +883,10 @@ export function createCorridor(
   scene.add(embers);
 
   // Bloom, so the far end, the lamps and the rims glow as on the reference.
-  // Rendered with multisampling, so card edges and cables stay clean.
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+  // Rendered with multisampling where the GPU can afford it, so card edges and cables stay clean.
+  // Integrated GPUs skip the multisampling: on an Intel UHD laptop it alone took the corridor
+  // from about 68 down to 40 frames a second (measured 2026-12-19).
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: weak ? 0 : 4 }));
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.75, 1.0);
   composer.addPass(bloom);
@@ -860,9 +921,18 @@ void main() {
   float bent = mix(r, r * (0.35 + 1.1 * x * x), calm);
   float ring = sin((r - edge) * 34.0) * exp(-abs(r - edge * 0.86) * 5.0);
   bent += ring * 0.075 * smoothstep(0.0, 0.12, uOpen) * calm * 1.6;
-  vec2 at = 0.5 + (d / max(r, 0.0001)) * bent / vec2(uAspect, 1.0);
-  vec3 c = texture2D(tDiffuse, clamp(at, 0.001, 0.999)).rgb;
+  // The lens splits the colours towards its rim, like the glassy burst of the reference.
+  vec2 dir = d / max(r, 0.0001) / vec2(uAspect, 1.0);
+  float split = 0.035 * calm * x * x;
+  vec3 c = vec3(
+    texture2D(tDiffuse, clamp(0.5 + dir * bent * (1.0 + split), 0.001, 0.999)).r,
+    texture2D(tDiffuse, clamp(0.5 + dir * bent, 0.001, 0.999)).g,
+    texture2D(tDiffuse, clamp(0.5 + dir * bent * (1.0 - split), 0.001, 0.999)).b
+  );
   c *= 1.0 + ring * 0.5 * calm;
+  // A bright cyan-white rim runs along the edge of the opening.
+  float rim = exp(-pow((r - edge * 0.86) / (0.02 + 0.05 * uOpen), 2.0)) * calm;
+  c += vec3(0.55, 0.92, 1.0) * rim * 0.9;
   float mask = 1.0 - smoothstep(edge * 0.72, edge, r);
   gl_FragColor = vec4(mix(vec3(0.008, 0.047, 0.075), c, uOpen >= 1.0 ? 1.0 : mask), 1.0);
 }`,
@@ -940,17 +1010,20 @@ void main() {
     camera.updateMatrixWorld();
   };
 
-  // Lowers the resolution a step whenever frames stay slow for a while.
+  // Lowers the resolution a step whenever frames stay slow for a while. The step itself
+  // reallocates every render target (a visible hitch), so it waits until the page is still and
+  // the entry has finished; frames during the first seconds (shader warm-up) do not count.
   let slow = 0;
   let lastFrame = 0;
+  let lastMove = 0;
   const watchSpeed = (now: number) => {
     const ms = now - lastFrame;
     lastFrame = now;
-    if (ms > 300) return; // a pause or a throttled background page, not a slow frame
+    if (ms > 300 || !started || now - started < ENTRY_MS) return; // a pause, or still warming up
     slow = Math.max(0, slow + (ms > 26 ? ms / 33 : -0.5));
-    if (slow < 30 || ratio <= 0.7) return;
+    if (slow < 30 || ratio <= 0.7 || now - lastMove < 600) return;
     slow = 0;
-    ratio = Math.max(0.7, ratio * 0.8);
+    ratio = Math.max(0.7, ratio * 0.85);
     renderer.setPixelRatio(ratio);
     resize();
   };
@@ -1054,8 +1127,10 @@ void main() {
 
     // Logo card: hand the logo to the HTML logo as soon as the dissolve starts, then fade out.
     const last = cards[CARD_COUNT - 1].mat.uniforms;
-    last.uTextOn.value = fade > 0 ? 0 : 1;
-    last.uOpacity.value = 1 - smooth(0, 0.3, fade);
+    // The card itself stays whole and is eaten by the dissolve front; only its logo is handed to
+    // the HTML logo (which flies to the navbar) as the dissolve starts.
+    last.uTextOn.value = 1 - smooth(0, 0.06, fade);
+    last.uDissolve.value = fade;
 
     // Embers drift slowly.
     for (let i = 0; i < EMBERS; i++) {
@@ -1069,7 +1144,8 @@ void main() {
     emberMat.opacity = 0.9 * lights;
     endGlow.material.opacity = lights;
 
-    composer.render();
+    // Until the shaders are compiled (compileAsync below) a draw would block on them.
+    if (compiled) composer.render();
     // Everything here moves (embers, pointer, sway), so keep going while on screen.
     if (visible && fade < 1 && !document.hidden) raf = requestAnimationFrame(frame);
   };
@@ -1113,7 +1189,37 @@ void main() {
 
   const textures = [...cardTex, logoTex, atlas, glowTex, ...cardBg];
 
+  // Compile every shader before the first frame, off the main thread where the browser supports
+  // it (KHR_parallel_shader_compile): a blocking compile used to freeze the splash for a second.
+  // The post-processing passes are tiny; they compile on the first frame.
+  let compiled = false;
+  // The post-processing passes' materials (bloom, vignette, output, ripple) as well, on quads in
+  // a scene of their own: compiled on the first frame they used to block for half a second.
+  const passScene = new THREE.Scene();
+  const passQuad = new THREE.PlaneGeometry(2, 2);
+  for (const pass of composer.passes) {
+    for (const v of Object.values(pass)) {
+      for (const m of Array.isArray(v) ? v : [v]) {
+        if (m instanceof THREE.ShaderMaterial) passScene.add(new THREE.Mesh(passQuad, m));
+      }
+    }
+  }
+  // The scene is drawn into the composer's buffer, not the screen, and three.js builds a
+  // different program for each (colour space, tone mapping): compile for the buffer, and the
+  // passes for both, or the first frame compiles everything again and blocks.
+  renderer.setRenderTarget(composer.renderTarget1);
+  const jobs = [renderer.compileAsync(scene, camera), renderer.compileAsync(passScene, camera)];
+  renderer.setRenderTarget(null);
+  jobs.push(renderer.compileAsync(passScene, camera));
+  const compiling = Promise.all(jobs)
+    .catch(() => {})
+    .then(() => {
+      compiled = true;
+      kick();
+    });
+
   return {
+    ready: () => compiling,
     start(withRipple) {
       if (!started) {
         started = performance.now();
@@ -1123,6 +1229,7 @@ void main() {
     },
     set(tr, f) {
       if (tr === travel && f === fade) return;
+      lastMove = performance.now();
       travel = tr;
       fade = f;
       kick();

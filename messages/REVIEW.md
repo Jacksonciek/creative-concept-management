@@ -21,3 +21,4 @@ Facts in the copy that the EO should confirm:
 - `Map.*`: says the three malls are a short drive from the office; confirm.
 - CPEE is described as an "annual" expo: confirmed by the owner on 2026-12-16.
 - `Footer.*`, `BoothsPage.*`, `PartnersPage.*`, `Numbers.*`: proposed by Claude.
+- `Nav.booths`/`Nav.partners` (Booths/Partners, Booth/Partner, 展位/合作伙伴): proposed by Claude on 2026-12-19; Chinese needs native review.

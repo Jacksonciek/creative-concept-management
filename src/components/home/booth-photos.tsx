@@ -38,7 +38,7 @@ export async function BoothPhotos() {
     <div className="relative">
       <ScrollScene screens={3.4} aria-labelledby="booths-title" innerClassName="photos flex flex-col justify-center overflow-hidden px-4 sm:px-6">
         <div className="photos-title pointer-events-none absolute inset-x-0 top-1/2 px-6">
-          <h2 id="booths-title" className="display mx-auto w-fit text-[clamp(3rem,10.5vw,10.5rem)] text-text-strong">
+          <h2 id="booths-title" className="display mx-auto w-fit text-[clamp(3rem,min(8.5vw,17svh),9rem)] text-text-strong">
             <span className="block">{t("title")}</span>
             <span className="accent-serif text-gradient block pl-[0.9em]">{t("accent")}</span>
           </h2>

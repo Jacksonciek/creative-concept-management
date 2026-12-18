@@ -57,6 +57,11 @@
 
 html {
   color-scheme: light;
+  /* Laptops (owner 2026-12-19: desktop felt too big): from 1024px the rem scales from 14px on a
+     1366px screen up to the full 16px at about 1840px. Phones and tablets keep 16px. */
+  @media (min-width: 64rem) {
+    font-size: clamp(14px, 0.42vw + 8.3px, 16px);
+  }
   background: var(--color-base);
   color: var(--color-text);
   scroll-behavior: smooth;
@@ -477,18 +482,35 @@ html[data-splash="on"] .wa-float {
   opacity: 0;
   pointer-events: none;
 }
+/* 1. Hairline construction lines run in, staggered, then fade away in the "clean" phase. */
 .splash-guides > * {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  opacity: 0.34;
-  animation: splash-draw 1.5s var(--ease-in-out) forwards;
-  animation-delay: calc(var(--i) * 45ms);
+  opacity: 0.45;
+  animation: splash-draw 1.3s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 70ms);
+  transition: opacity 0.6s ease-out;
 }
+.splash-guides circle {
+  opacity: 0.24;
+}
+.splash:is([data-phase="clean"], [data-phase="orb"], [data-phase="burst"]) .splash-guides > * {
+  opacity: 0;
+}
+/* 2. The outline of the mark is traced over them; once clean it glows faintly. */
 .splash-outline path {
+  stroke: #fff;
+  stroke-width: 2.2;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: splash-draw 1.5s var(--ease-in-out) forwards;
-  animation-delay: calc(650ms + var(--i) * 40ms);
+  animation: splash-draw 1.5s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+  animation-delay: calc(600ms + var(--i) * 45ms);
+}
+.splash-outline {
+  transition: filter 0.6s ease-out;
+}
+.splash:is([data-phase="clean"], [data-phase="orb"]) .splash-outline {
+  filter: drop-shadow(0 0 6px rgb(0 224 255 / 0.55));
 }
 @keyframes splash-draw {
   to {
@@ -499,21 +521,156 @@ html[data-splash="on"] .wa-float {
   background: linear-gradient(90deg, #005cff, #00e0ff);
   transform: scaleX(var(--load, 0));
 }
-.splash-mark,
+/* 4. A small light wakes up in the middle of the mark and pulses. */
+.splash-orb {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--orb-y, 0.5) * 100%);
+  width: 5.5rem;
+  aspect-ratio: 1;
+  margin: -2.75rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 6%, rgb(0 224 255 / 0.9) 14%, rgb(0 92 255 / 0.45) 34%, transparent 66%);
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+  pointer-events: none;
+}
+.splash-stage {
+  --orb-y: 0.36;
+}
+.splash[data-phase="orb"] .splash-orb {
+  opacity: 1;
+  transform: scale(1);
+  animation: splash-orb 1.1s ease-in-out 0.6s infinite alternate;
+}
+@keyframes splash-orb {
+  to {
+    transform: scale(1.25) rotate(40deg);
+    filter: brightness(1.3);
+  }
+}
+/* 5. The burst: the mark splits into blue and cyan copies and rushes at the camera, the light
+   floods the screen, then the page opens out of it. */
+.splash-split path {
+  stroke-dasharray: none;
+  opacity: 0;
+}
+.splash-split-a path {
+  stroke: #00e0ff;
+}
+.splash-split-b path {
+  stroke: #005cff;
+}
+.splash-split-a,
+.splash-split-b {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  mix-blend-mode: screen;
+}
+.splash[data-phase="burst"] .splash-split path {
+  opacity: 1;
+  transition: opacity 0.1s;
+}
+.splash[data-phase="burst"] .splash-split-a {
+  animation: splash-split-a 0.52s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+.splash[data-phase="burst"] .splash-split-b {
+  animation: splash-split-b 0.52s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+@keyframes splash-split-a {
+  to {
+    transform: translate(-14px, 3px) scale(1.06);
+  }
+}
+@keyframes splash-split-b {
+  to {
+    transform: translate(14px, -3px) scale(1.06);
+  }
+}
+.splash-mark {
+  transform-origin: 50% 46%;
+}
+.splash[data-phase="burst"] .splash-mark {
+  animation: splash-rush 0.9s cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+}
+@keyframes splash-rush {
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.5);
+    filter: blur(6px);
+  }
+}
+.splash[data-phase="burst"] .splash-orb {
+  opacity: 1;
+  animation: splash-orb-burst 0.52s cubic-bezier(0.7, 0, 0.9, 0.5) forwards;
+}
+@keyframes splash-orb-burst {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(9);
+  }
+}
+.splash-flash {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 150vmax;
+  aspect-ratio: 1;
+  margin: -75vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0 18%,
+    #bdf6ff 26%,
+    rgb(0 224 255 / 0.85) 36%,
+    rgb(0 92 255 / 0.55) 50%,
+    rgb(0 63 209 / 0) 70%
+  );
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+}
+.splash[data-phase="burst"] .splash-flash {
+  animation: splash-flash 0.52s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+.splash[data-leave] .splash-flash {
+  opacity: 1;
+  transform: scale(1);
+  animation: splash-flash-out 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes splash-flash {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes splash-flash-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
 .splash-bar,
 .splash-skip {
-  transition:
-    opacity 0.35s ease-out,
-    transform 0.7s var(--ease-out);
+  transition: opacity 0.3s ease-out;
 }
-.splash[data-leave] .splash-mark {
-  opacity: 0;
-  transform: scale(1.35);
-}
-.splash[data-leave] :is(.splash-bar, .splash-skip) {
+.splash[data-phase="burst"] :is(.splash-bar, .splash-skip) {
   opacity: 0;
 }
-/* On the home page the corridor draws its own ripple from the same black. */
+/* On the home page the corridor draws its own ripple out of the flash. */
 .splash[data-leave="scene"] .splash-bg {
   opacity: 0;
 }
@@ -542,12 +699,12 @@ html[data-splash="on"] .wa-float {
 .splash-ring {
   position: absolute;
   left: 50%;
-  top: 46%;
+  top: 44%;
   width: 40vmax;
   aspect-ratio: 1;
   margin: -20vmax;
   border-radius: 50%;
-  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border: 1.5px solid rgb(189 246 255 / 0.7);
   opacity: 0;
   transform: scale(0.1);
 }
@@ -664,14 +821,15 @@ html[data-arrive] main > :not(canvas) {
 /* Home brand intro (components/home/brand-intro.tsx). */
 /* Scroll track: one screen of stage plus 4.5 screens of scroll (TOTAL in brand-intro.tsx). */
 .brand-track {
-  height: calc(max(100svh, 40rem) * 5.5);
+  height: calc(max(100svh, 40rem) * 6.2);
 }
 .brand-track[data-still] {
   height: auto;
 }
 .brand-lines-start {
-  /* 4.5 = TOTAL in brand-intro.tsx: the strands' bright point stays in view while pinned. */
-  top: calc(max(100svh, 40rem) * 4.5);
+  /* Track height minus one screen (see .brand-track): the strands' bright point stays in view
+     while pinned. */
+  top: calc(max(100svh, 40rem) * 5.2);
 }
 .brand-track[data-still] .brand-lines-start {
   top: 0;
@@ -713,8 +871,9 @@ html[data-arrive] main > :not(canvas) {
 .brand-what[data-on] {
   pointer-events: auto;
 }
+/* The particles build this card as a mosaic first (brand-field.ts); it shows over them at the end. */
 .brand-what-card {
-  opacity: clamp(0, calc((var(--k, 0) - 0.88) * 8.4), 1);
+  opacity: clamp(0, calc((var(--k, 0) - 0.9) * 10), 1);
 }
 .brand-what-list > * {
   opacity: 0;
@@ -758,6 +917,21 @@ html[data-nav-dark] .site-nav nav.glass {
 }
 html[data-nav-dark] .site-nav .glass::before {
   opacity: 0.45;
+}
+/* Over a dark band the glass drops its blur and lens: the corridor and the other dark scenes
+   below it are WebGL canvases that change every frame, so the blur had to be redone every frame
+   and cost laptops a large share of their GPU while scrolling (owner 2026-12-19: not smooth).
+   A darker tint keeps the text readable; over the near-black bands it looks the same. */
+html[data-nav-dark] .site-nav .glass,
+html[data-nav-dark] .wa-float {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-nav-dark] .site-nav nav.glass {
+  background: rgb(8 14 22 / 0.5);
+}
+html[data-nav-dark] .site-nav .glass:not(nav) {
+  background: rgb(10 16 26 / 0.82);
 }
 html[data-nav-dark] .site-nav .nav-logo img {
   filter: brightness(0) invert(1);
@@ -911,12 +1085,13 @@ main:has(> .band-dark:last-child) + .site-footer::before {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
 }
 /* The light on the footer word (footer-word.tsx, frames footer/). */
+/* Plain lit letters, no outline: a text stroke also traces the overlapping contours inside the
+   glyphs (the bar of the e, the cross of the t) and makes the word look scrambled. */
 .footer-word-glow {
-  color: rgb(120 220 255 / 0.08);
-  -webkit-text-stroke: max(1.5px, 0.012em) #bdf0ff;
+  color: #bdf0ff;
   text-shadow:
-    0 0 0.06em rgb(0 224 255 / 0.7),
-    0 0 0.22em rgb(1 162 255 / 0.45);
+    0 0 0.04em rgb(0 224 255 / 0.85),
+    0 0 0.18em rgb(1 162 255 / 0.5);
   -webkit-mask-image: radial-gradient(circle min(17vw, 19rem) at var(--mx, 50%) var(--my, 55%), #000 0 30%, transparent 72%);
   mask-image: radial-gradient(circle min(17vw, 19rem) at var(--mx, 50%) var(--my, 55%), #000 0 30%, transparent 72%);
 }
@@ -1011,7 +1186,7 @@ html:not([data-motion="on"]) .firework-stage > div {
   --shade: #005cff;
 }
 .record-value {
-  font-size: clamp(2.3rem, 4.6vw, 4.4rem);
+  font-size: clamp(2.1rem, 3.9vw, 4rem);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.9;
@@ -1358,103 +1533,33 @@ html:not([data-motion="on"]) .scene-stage:has(.map-camera) {
   padding: 0;
 }
 
-/* Top of /booths: the title floats in a turning cloud of photos (frames foto/033-044); while
-   scrolling the camera flies through it (--p from ScrollScene). */
-/* /booths intro (frames foto/, ref. weflash.studio/projekte): a ring of photos circles round the
-   title; the cards keep facing the camera. They come in one by one in a random order (--d from
-   cloud-reveal.tsx), each swinging round the ring into its place, and on scroll the ring whirls
-   on, opens up and fades while the list rises into its place (--p). */
-.cloud-view {
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  opacity: clamp(0, calc(1 - (var(--p, 0) - 0.25) * 2.2), 1);
-  filter: brightness(calc(1 - clamp(0, (var(--p, 0) - 0.2) * 1.6, 0.7)));
-}
-/* The ring is tipped towards the camera: the far half runs above the title, the near half below. */
-.cloud-tilt {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform-style: preserve-3d;
-  transform: rotateX(-20deg);
-}
-.cloud-ring {
-  --r: clamp(13rem, 36vw, 34rem);
+/* Top of /booths (frames foto/, ref. weflash.studio/projekte): the title in a turning ring of
+   photos, placed card by card in booths/booth-ring.tsx. The title sinks into the dark as the
+   ring spins on (--p of the scene). */
+.booth-ring > li {
   position: absolute;
   left: 0;
   top: 0;
-  transform-style: preserve-3d;
-  translate: 0 calc(var(--p, 0) * -12svh) calc(var(--p, 0) * 300px);
-  transform: rotateY(calc(var(--p, 0) * 220deg));
-}
-.cloud-ring > li {
-  --size: calc(var(--w) * clamp(5.5rem, 12vw, 13rem));
-  position: absolute;
-  width: var(--size);
   aspect-ratio: 16 / 11;
-  margin: calc(var(--size) * -0.344) 0 0 calc(var(--size) / -2);
-  transform-style: preserve-3d;
-  transform: rotateY(var(--a)) translateZ(var(--r)) translateY(calc(var(--y) * min(9svh, 5rem)));
-  transition: rotate 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
-}
-/* Coming in: a card starts further back round the ring and swings into its place. */
-html[data-motion="on"] .cloud-ring:not([data-shown]) > li {
-  rotate: y -150deg;
-}
-/* Turned back towards the camera, so every card shows its face wherever it is on the ring. */
-.cloud-card {
-  position: absolute;
-  inset: 0;
   overflow: hidden;
   border-radius: clamp(0.8rem, 1.4vw, 1.25rem);
   box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.9);
-  transform: rotateY(calc(var(--p, 0) * -220deg)) rotateY(calc(var(--a) * -1)) rotateY(var(--tilt));
-  transition:
-    opacity 0.7s var(--ease-out),
-    scale 0.9s var(--ease-out),
-    filter 0.8s var(--ease-out);
-  transition-delay: var(--d, 0s);
+  will-change: transform, opacity;
 }
-html[data-motion="on"] .cloud-ring:not([data-shown]) .cloud-card {
-  opacity: 0;
-  scale: 0.55;
-  filter: blur(10px);
-}
-@keyframes cloud-ring {
-  to {
-    rotate: y 360deg;
-  }
-}
-@keyframes cloud-face {
-  to {
-    rotate: y -360deg;
-  }
-}
-html[data-motion="on"] .cloud-ring {
-  animation: cloud-ring 45s linear infinite;
-}
-html[data-motion="on"] .cloud-card {
-  animation: cloud-face 45s linear infinite;
+/* Until the ring has placed its cards they would all sit in the corner. */
+.booth-ring:not([data-ready]) {
+  visibility: hidden;
 }
 .cloud-title {
-  opacity: clamp(0, calc((0.55 - var(--p, 0)) * 3.5), 1);
-  filter: blur(calc(clamp(0, var(--p, 0) - 0.15, 1) * 30px));
-  transform: scale(calc(1 - var(--p, 0) * 0.12));
+  opacity: clamp(0, calc((0.5 - var(--p, 0)) * 3.2), 1);
+  filter: blur(calc(clamp(0, var(--p, 0) - 0.1, 1) * 26px));
 }
-html:not([data-motion="on"]) :is(.cloud-view, .cloud-ring, .cloud-title) {
-  translate: none;
-  transform: none;
+html:not([data-motion="on"]) .cloud-title {
   filter: none;
   opacity: 1;
 }
 html:not([data-motion="on"]) .cloud-stage {
   min-height: 100svh;
-}
-
-/* Booth list (/booths): each card rises from below, tipped back, and straightens (ref. weflash). */
-html[data-motion="on"] [data-reveal="rise"]:not([data-revealed]) {
-  opacity: 0;
-  transform: perspective(1200px) translateY(12rem) rotateX(36deg) scale(0.84);
 }
 @media (prefers-reduced-motion: reduce) {
   .sway {

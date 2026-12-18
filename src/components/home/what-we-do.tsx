@@ -17,7 +17,7 @@ export async function WhatWeDo() {
           <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:self-start">
             <SectionHeading id="services-title" eyebrow={t("eyebrow")} title={t("title")} accent={t("accent")} />
             <div aria-hidden className="mt-10 hidden items-end gap-6 lg:flex">
-              <div className="roll roll-fade display text-[clamp(9rem,19vw,19rem)] text-text-strong">
+              <div className="roll roll-fade display text-[clamp(8rem,min(16vw,30svh),16rem)] text-text-strong">
                 <div className="roll-track">
                   {SERVICE_KEYS.map((k, i) => (
                     <span key={k} className="block">

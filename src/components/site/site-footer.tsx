@@ -13,6 +13,7 @@ export async function SiteFooter() {
   const links = [
     ["/events", nav("events")],
     ["/booths", nav("boothsLink")],
+    ["/partners", nav("partners")],
     ["/services", nav("services")],
     ["/about", nav("about")],
     ["/contact", nav("contact")],
@@ -23,7 +24,7 @@ export async function SiteFooter() {
       <div className="relative mx-auto flex max-w-[112rem] flex-wrap items-start justify-between gap-10 px-6 pt-24 sm:px-10 lg:pt-32">
         <div>
           <p className="text-sm font-semibold text-text">{t("ready")}</p>
-          <h2 className="display mt-5 max-w-3xl text-[clamp(2.8rem,6.4vw,6.2rem)] text-text-strong">
+          <h2 className="display mt-5 max-w-3xl text-[clamp(2.6rem,5.4vw,5.6rem)] text-text-strong">
             {t("title")} <span className="accent-serif text-gradient pr-2">{t("accent")}</span>
           </h2>
         </div>

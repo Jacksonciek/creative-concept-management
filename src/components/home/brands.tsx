@@ -31,7 +31,7 @@ export async function Brands() {
   return (
     <>
       <ScrollScene screens={4} aria-labelledby="why-title" innerClassName="overflow-hidden px-4 sm:px-6">
-        <h2 id="why-title" data-line-stop className="brands-title line-ink display pointer-events-none absolute inset-x-0 top-1/2 text-center text-[clamp(3.4rem,12.5vw,13rem)] text-text-strong">
+        <h2 id="why-title" data-line-stop className="brands-title line-ink display pointer-events-none absolute inset-x-0 top-1/2 text-center text-[clamp(3.4rem,min(10vw,19svh),11rem)] text-text-strong">
           <span className="block">{t("title")}</span>
           <span className="accent-serif text-gradient block">{t("accent")}</span>
         </h2>

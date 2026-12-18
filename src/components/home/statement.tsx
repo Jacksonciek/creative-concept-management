@@ -9,7 +9,7 @@ export async function Statement() {
   const [t, n, locale] = await Promise.all([getTranslations("Statement"), getTranslations("Numbers"), getLocale()]);
   return (
     <section aria-label={n("title")} className="relative mx-auto max-w-[90rem] px-6 pb-40 pt-10">
-      <ScrollWords text={t("text")} lang={locale} className="display max-w-6xl text-[clamp(2rem,5vw,4.4rem)] !font-bold !leading-[1.1] text-text-strong" />
+      <ScrollWords text={t("text")} lang={locale} className="display max-w-6xl text-[clamp(1.9rem,4.2vw,4rem)] !font-bold !leading-[1.1] text-text-strong" />
     </section>
   );
 }
@@ -36,7 +36,7 @@ export async function Numbers() {
         {stats.map((s, i) => (
           <div key={s.label} data-reveal="up" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="flex flex-col-reverse border-t border-border pt-5">
             <dt className="mt-2 text-sm text-muted">{s.label}</dt>
-            <dd className="display text-[clamp(3.2rem,7vw,5.5rem)] tabular-nums text-text-strong">{s.value}</dd>
+            <dd className="display text-[clamp(2.8rem,6vw,5rem)] tabular-nums text-text-strong">{s.value}</dd>
           </div>
         ))}
       </dl>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { nearScreen, schedule, unschedule } from "./frame";
 
 /**
  * Statement that lights up word by word as it scrolls through the viewport (owner point 6,
@@ -16,26 +17,43 @@ export function ScrollWords({ text, className, lang }: { text: string; className
     const el = ref.current;
     if (!el || document.documentElement.dataset.motion !== "on") return;
     const words = [...el.querySelectorAll<HTMLElement>(".scroll-word")];
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // 0 when the top of the block is at 85% of the viewport, 1 when its bottom reaches 40%.
-      const start = vh * 0.85;
-      const end = vh * 0.4;
-      const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height)));
-      const lit = progress * words.length;
-      words.forEach((w, i) => w.style.setProperty("--p", String(Math.min(1, Math.max(0, lit - i)))));
+    const lit = words.map(() => "1");
+    let progress = 0;
+    let queued = false;
+    // Read and write in the shared frame's phases, and only while the block is near the screen.
+    const near = nearScreen(el, 0.5, (n) => n && onScroll());
+    const job = {
+      read: () => {
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 when the top of the block is at 85% of the viewport, 1 when its bottom reaches 40%.
+        const start = vh * 0.85;
+        const end = vh * 0.4;
+        progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height)));
+      },
+      write: () => {
+        queued = false;
+        const n = progress * words.length;
+        words.forEach((w, i) => {
+          const v = Math.min(1, Math.max(0, n - i)).toFixed(3);
+          // Only the words whose value changed: every write restyles the word.
+          if (v === lit[i]) return;
+          lit[i] = v;
+          w.style.setProperty("--p", v);
+        });
+      },
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
+    function onScroll() {
+      if (queued || !near.near) return;
+      queued = true;
+      schedule(job);
+    }
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
-      cancelAnimationFrame(frame);
+      unschedule(job);
+      near.stop();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };

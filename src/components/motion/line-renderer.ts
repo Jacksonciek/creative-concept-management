@@ -138,7 +138,7 @@ export type LineFrame = {
   stop: number[] | null;
 };
 
-type Renderer = { draw(f: LineFrame): ImageBitmap };
+type Renderer = { draw(f: LineFrame): ImageBitmap | null };
 let shared: Renderer | null | undefined;
 
 /** The shared renderer, or null when WebGL is unavailable (the page then has no strands). */
@@ -159,20 +159,42 @@ export function lineRenderer(): Renderer | null {
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
   gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    console.warn("[lines]", gl.getProgramInfoLog(prog));
-    return shared;
-  }
-  gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, "p");
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const u = (n: string) => gl.getUniformLocation(prog, n);
-  const at = { res: u("uRes"), y: u("uY"), time: u("uTime"), grow: u("uGrow"), dark: u("uDark"), lead: u("uLead"), stop: u("uStop") };
+  // Where the browser compiles in parallel (KHR_parallel_shader_compile), wait for it instead of
+  // blocking the page on the link status: until then draw() returns null and nothing is drawn.
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  let ready = false;
+  let broken = false;
+  const setup = () => {
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn("[lines]", gl.getProgramInfoLog(prog));
+      broken = true;
+      return;
+    }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const u = (n: string) => gl.getUniformLocation(prog, n);
+    at = { res: u("uRes"), y: u("uY"), time: u("uTime"), grow: u("uGrow"), dark: u("uDark"), lead: u("uLead"), stop: u("uStop") };
+    ready = true;
+    // One tiny draw now, so the GPU finishes the shader here rather than with a stall in the
+    // middle of a scroll, where the strands are first seen.
+    shared?.draw({ width: 2, height: 2, y: 0, time: 0, grow: 1, dark: false, lead: 1, stop: null })?.close();
+  };
+  let at: Record<"res" | "y" | "time" | "grow" | "dark" | "lead" | "stop", WebGLUniformLocation | null>;
+  if (parallel) {
+    const poll = () => {
+      if (gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) setup();
+      else setTimeout(poll, 50);
+    };
+    poll();
+  } else setup();
+  if (broken) return shared;
   shared = {
     draw(f) {
+      if (!ready || broken) return null;
       if (canvas.width !== f.width || canvas.height !== f.height) {
         canvas.width = f.width;
         canvas.height = f.height;

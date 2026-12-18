@@ -21,6 +21,8 @@
   "Nav": {
     "home": "Home",
     "events": "Events",
+    "booths": "Booths",
+    "partners": "Partners",
     "services": "Services",
     "about": "About",
     "contact": "Contact",
