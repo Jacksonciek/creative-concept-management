@@ -1,14 +1,13 @@
 // Inline <head> scripts that run before first paint. Kept out of "use client" modules: a
 // client module's exports reach Server Components as client references, not as strings.
 
-export const SPLASH_SESSION_KEY = "ccm:splash-seen";
-
 /**
- * Marks <html data-splash="on"> on the first page view of a session, when reduced motion is off,
+ * Marks <html data-splash="on"> on every full page load (a refresh or a typed URL), when reduced
+ * motion is off; internal navigation never re-runs this script and gets the page intro instead,
  * so the server-rendered splash (splash.tsx) shows from the first paint without a flash of
  * content or a hydration mismatch.
  */
-export const SPLASH_BOOT_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("${SPLASH_SESSION_KEY}")){document.documentElement.dataset.splash="on"}}catch(e){}`;
+export const SPLASH_BOOT_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.splash="on"}}catch(e){}`;
 
 /**
  * Marks <html data-motion="on"> when motion is allowed. Reveal styles only hide content under

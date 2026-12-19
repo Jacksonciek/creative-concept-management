@@ -45,6 +45,11 @@ The owner reworked the site. Where the sections below still describe the admin, 
   - **Why brands come back**: swaying lines fill the letters row by row from the middle outwards, thicken into solid letters, and the real text takes over (`home/line-word.tsx`). No outline tracing any more.
   - **/booths** (studied on weflash.studio/projekte with Playwright): scrolling spins the ring on until the first two booths come round to the front below the title; the other photos and the title sink into the dark, and those two grow, straighten and land on the first two places of the two-column list; the rest of the list rises in as it scrolls in (`booths/booth-ring.tsx`; `cloud-reveal.tsx` and `depth-list.tsx` were removed).
   - **Splash** (studied on alche.studio with Playwright): hairline construction lines run in across the screen in pairs, the (CC) outline is traced over them (no tagline), the lines fade and the outline glows, a small light wakes in the middle of the mark, then the light bursts: the mark splits into blue and cyan copies and rushes at the camera, a flash floods the screen and the corridor opens out of it with a colour-split, bright-rimmed ripple (`motion/splash.tsx`, `intro-corridor.ts`).
+- Follow-up of 2026-12-19, later (owner's 3 points; replaces the matching lines above):
+  - **Splash plays on every full page load** (refresh or typed URL), not once per session; internal navigation gets only the page intro.
+  - **No blue light in the splash**: the orb, the blue/cyan split, the flash and the rings are gone; the outline simply fades out and the next screen opens (corridor ripple on home, round opening elsewhere). Blue light belongs to the corridor only.
+  - **Page intro** shortened to about 0.6 s, same frame sequence (`intro_every_pages/`).
+  - **Scroll reveals follow the scroll** (`[data-reveal]` up/blur/lines/photo): CSS scroll-driven animations (`animation-timeline`), complete about a third of a screen after the element comes in, reversed when scrolling back; `--reveal-i` staggers a row by scroll distance. Browsers without support keep the one-shot timed reveal (RevealObserver).
 - Visual direction: sections alternate between near-black navy and white (rhythm of tibdigital.com) in the expandmarketing.io palette: `#020c13 #1b4d7d #005cff #01a2ff #00b8ff #00e0ff #003fd1` and white. Liquid glass for the navbar, cards and buttons; page intro from `intro_every_pages/` and tibdigital.com in blue, about 0.9 s: the page blurs into the dark with a tagline, a glow rises to fill the screen, fades back to the dark, and the new page comes into focus from blurred (the route is requested while the glow rises; links prefetch on hover).
 - Package manager is **npm**; Docker, pnpm and the media worker were removed.
 - Brand: logos in `public/brand/`, favicon/icons in `src/app/`. CCM was established in 2022 (first event: CPEE 2023).
@@ -398,7 +403,7 @@ The references below are inspiration for mechanics and layout only. Never copy t
 - Follow the folder `intro_every_pages/` (project root, frames 001 to 011) for the entry intro of every page. Read it before implementing, and do not invent intros.
 - Mechanic seen in the frames: after a link click the current page dims and a one-line tagline appears centered; a colored glow rises from the bottom until a full-screen curtain covers the page; the curtain recedes and the new page appears with a soft glow at the top before its content shows.
 - Plays on every internal navigation (owner decision). The curtain and glow use our palette tokens (6.12.1), not the reference's green. Tagline text per page is pending (section 9 item 22).
-- The intro is skippable, short, and replaced by an instant (or plain fade) page change under reduced motion. The splash (6.1) still plays only once per session.
+- The intro is skippable, short, and replaced by an instant (or plain fade) page change under reduced motion. The splash (6.1) plays on full page loads only (refresh), never on internal navigation.
 
 ---
 
@@ -503,7 +508,7 @@ Enable RLS on every table.
     - Motion pass (6.12): the events showcase dial (6.12.6) is shown from the `md` breakpoint up and holds the 12 most recent events in chronological order; phones get the card lists with the photo reveal instead (the "simplify on mobile" rule).
     - The partners depth entrance (6.12.10) floats the partner logos themselves round the heading, since no other photos exist for that section; it is skipped while `partners` is empty.
     - The address pointer (6.12.9) is a stylised, seeded SVG street pattern with three generic access routes, not real geography; it appears only when the venue has coordinates.
-    - Scroll reveals (6.12.4) are a generic fade-up: the ad.boutique and freeagency.ai references were not studied in detail.
+    - Scroll reveals (6.12.4) are a generic fade-up tied to scroll progress: the ad.boutique and freeagency.ai references were not studied in detail.
 
 Until answered, use clearly marked placeholders and make values configurable rather than hard-coding guesses.
 

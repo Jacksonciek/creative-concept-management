@@ -34,7 +34,7 @@ export async function Numbers() {
       <SectionHeading title={n("title")} accent={n("accent")} />
       <dl className="grid grid-cols-2 gap-x-8 gap-y-10">
         {stats.map((s, i) => (
-          <div key={s.label} data-reveal="up" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="flex flex-col-reverse border-t border-border pt-5">
+          <div key={s.label} data-reveal="up" style={{ ["--reveal-i" as string]: i }} className="flex flex-col-reverse border-t border-border pt-5">
             <dt className="mt-2 text-sm text-muted">{s.label}</dt>
             <dd className="display text-[clamp(2.8rem,6vw,5rem)] tabular-nums text-text-strong">{s.value}</dd>
           </div>

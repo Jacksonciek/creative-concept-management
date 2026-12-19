@@ -24,7 +24,7 @@ export async function EventCard({ event, index = 0, sizes = "(min-width: 1024px)
   const phase = eventPhase(event, today);
 
   return (
-    <article data-reveal="up" style={{ ["--reveal-delay" as string]: `${(index % 3) * 80}ms` }} className="group relative">
+    <article data-reveal="up" style={{ ["--reveal-i" as string]: index % 3 }} className="group relative">
       <div data-reveal="photo" className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
         {cover ? (
           <Image src={cover.url} alt={event.title} fill sizes={sizes} className="reveal-photo-img object-cover transition-transform duration-700 group-hover:scale-105" />

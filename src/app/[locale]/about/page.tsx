@@ -23,7 +23,7 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-[90rem] px-6 py-16">
         <div className="grid gap-8 md:grid-cols-3">
           {STORY.map((k, i) => (
-            <p key={k} data-reveal="up" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="text-lg leading-relaxed text-text">
+            <p key={k} data-reveal="up" style={{ ["--reveal-i" as string]: i }} className="text-lg leading-relaxed text-text">
               {t(`story.${k}`)}
             </p>
           ))}
@@ -38,7 +38,7 @@ export default async function AboutPage() {
         </h2>
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {VALUES.map((k, i) => (
-            <li key={k} data-reveal="up" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }} className="glass rounded-[1.75rem] p-7">
+            <li key={k} data-reveal="up" style={{ ["--reveal-i" as string]: i }} className="glass rounded-[1.75rem] p-7">
               <p className="accent-serif text-gradient text-4xl">{t(`values.${k}.title`)}</p>
               <p className="mt-3 text-muted">{t(`values.${k}.body`)}</p>
             </li>

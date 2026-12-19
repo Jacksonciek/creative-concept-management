@@ -18,7 +18,7 @@ export async function Paths() {
       <SectionHeading id="paths-title" title={t("title")} accent={t("accent")} />
       <ul className="mt-14 grid gap-5 lg:grid-cols-3">
         {paths.map((p, i) => (
-          <li key={p.key} data-reveal="up" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
+          <li key={p.key} data-reveal="up" style={{ ["--reveal-i" as string]: i }}>
             <Link href={p.href} className={`group flex h-full min-h-72 flex-col justify-between rounded-[2rem] p-8 transition-transform duration-500 hover:-translate-y-1.5 ${p.style}`}>
               <h3 className="display text-4xl">{t(`${p.key}.title`)}</h3>
               <div>

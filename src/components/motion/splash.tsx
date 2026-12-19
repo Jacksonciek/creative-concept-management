@@ -2,15 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { SPLASH_SESSION_KEY } from "./boot";
 import { LOGO_H, LOGO_PATHS, LOGO_W } from "./logo-outline";
 import { splashBus } from "./splash-bus";
 
-const MIN_MS = 3100; // long enough for the whole drawing, the clean-up and the orb
+const MIN_MS = 2600; // long enough for the whole drawing and the clean-up
 const MAX_MS = 7000; // never hold the visitor longer than this
 const CLEAN_MS = 2250; // the construction lines fade, the clean outline stays
-const ORB_MS = 2550; // a small light wakes up in the middle of the mark
-const BURST_MS = 520; // the light bursts and floods the screen before the page opens
+const OUT_MS = 380; // the outline fades out before the page opens
 const OPEN_MS = 1300;
 
 // Construction geometry of the mark, in logo units: the circles its brackets lie on, the edges
@@ -34,12 +32,12 @@ const DIAGONALS = [0, 200].flatMap((dx) =>
  * 1. on a black screen hairline construction lines run in across the whole screen, in pairs,
  *    with faded ends, plus the circles the brackets lie on;
  * 2. the outline of the (CC) mark is traced over them (no tagline: owner, 2026-12-19);
- * 3. the construction lines fade away and only the clean, faintly glowing outline stays;
- * 4. a small light wakes up in the middle of the mark and pulses;
- * 5. when the page is ready the light bursts: the mark splits into blue and cyan copies and
- *    rushes towards the camera, a bright flash floods the screen, and the next screen opens out
- *    of it (on the home page the corridor's ripple, elsewhere a round opening).
- * A thin bar shows the real loading progress. Once per session; skippable.
+ * 3. the construction lines fade away and only the clean outline stays;
+ * 4. when the page is ready the outline fades out and the next screen opens (on the home page
+ *    the corridor's ripple, elsewhere a round opening). No blue light in the splash itself: the
+ *    owner wants it only in the corridor (2026-12-19).
+ * A thin bar shows the real loading progress. Plays on every full page load (refresh), never on
+ * internal navigation; skippable.
  */
 export function Splash() {
   const t = useTranslations("Splash");
@@ -70,17 +68,15 @@ export function Splash() {
       if (leaving) return;
       leaving = true;
       cancelAnimationFrame(frame);
-      sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
       el.style.setProperty("--load", "1");
-      el.dataset.phase = "burst";
-      timers.push(window.setTimeout(open, BURST_MS));
+      el.dataset.phase = "out";
+      timers.push(window.setTimeout(open, OUT_MS));
     };
     skip.current = leave;
 
     const tick = (now: number) => {
       const age = now - started;
-      if (age > ORB_MS) el.dataset.phase = "orb";
-      else if (age > CLEAN_MS) el.dataset.phase = "clean";
+      if (age > CLEAN_MS) el.dataset.phase = "clean";
       const real = home ? Math.min(loaded, splashBus.progress) : loaded;
       shown += (Math.min(real, age / MIN_MS) - shown) * 0.12;
       el.style.setProperty("--load", shown.toFixed(3));
@@ -139,20 +135,12 @@ export function Splash() {
               <circle key={`${c.cx}-${c.r}`} pathLength={1} {...c} stroke="#fff" style={{ ["--i" as string]: i + 6 }} />
             ))}
           </g>
-          <g className="splash-split" strokeWidth="2.4">
-            {mark("splash-split-a")}
-            {mark("splash-split-b")}
-          </g>
           {mark("splash-outline")}
         </svg>
-        <span aria-hidden className="splash-orb" />
         <div aria-hidden className="splash-bar mx-auto mt-12 h-px w-40 overflow-hidden bg-white/12">
           <div className="h-full w-full origin-left" />
         </div>
       </div>
-      <span aria-hidden className="splash-flash" />
-      <span aria-hidden className="splash-ring" />
-      <span aria-hidden className="splash-ring" />
       <span className="sr-only">{t("loading")}</span>
       <button
         type="button"

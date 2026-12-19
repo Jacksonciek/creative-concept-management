@@ -13,7 +13,7 @@ export async function Services({ heading = true }: { heading?: boolean }) {
           <li
             key={key}
             data-reveal="up"
-            style={{ ["--reveal-delay" as string]: `${(i % 3) * 80}ms` }}
+            style={{ ["--reveal-i" as string]: i % 3 }}
             className="glass group rounded-[1.75rem] p-7 transition-transform duration-500 hover:-translate-y-1"
           >
             <div className="flex items-center justify-between">

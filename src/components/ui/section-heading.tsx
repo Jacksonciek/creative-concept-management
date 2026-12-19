@@ -34,7 +34,7 @@ export function SectionHeading({
         </span>
         {accent && (
           <span className="line-mask">
-            <span className="accent-serif text-gradient" style={{ ["--reveal-delay" as string]: "90ms" }}>
+            <span className="accent-serif text-gradient" style={{ ["--reveal-i" as string]: 1 }}>
               {accent}
             </span>
           </span>

@@ -103,7 +103,7 @@ export default async function BoothsPage() {
             key={e.slug}
             data-reveal={i < 2 ? undefined : "up"}
             className={`sm:row-span-2 ${i % 2 ? "sm:col-start-2" : "sm:col-start-1"} ${i === 1 ? "sm:row-start-2" : ""}`}
-            style={{ ["--reveal-delay" as string]: i % 2 ? "120ms" : "0ms" }}
+            style={{ ["--reveal-i" as string]: i % 2 }}
           >
             <Link
               href={`/events/${e.slug}`}

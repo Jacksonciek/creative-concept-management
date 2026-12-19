@@ -20,7 +20,7 @@ export function PageHero({ eyebrow, title, accent, lead, children }: { eyebrow: 
     <PageTop>
       <SectionHeading as="h1" eyebrow={eyebrow} title={title} accent={accent} size="xl" />
       {lead && (
-        <p data-reveal="up" style={{ ["--reveal-delay" as string]: "200ms" }} className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
+        <p data-reveal="up" style={{ ["--reveal-i" as string]: 2 }} className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
           {lead}
         </p>
       )}

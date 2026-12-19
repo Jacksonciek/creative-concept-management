@@ -26,12 +26,12 @@ export async function MasonryGallery({ media, title }: { media: EventMedia[]; ti
       <ul className="mt-12 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
         {empty
           ? PLACEHOLDER_RATIOS.map((ratio, i) => (
-              <li key={i} data-reveal="photo" className="mb-3 break-inside-avoid sm:mb-4" style={{ ["--reveal-delay" as string]: `${(i % 4) * 70}ms` }}>
+              <li key={i} data-reveal="photo" className="mb-3 break-inside-avoid sm:mb-4" style={{ ["--reveal-i" as string]: i % 4 }}>
                 <div aria-hidden className="reveal-photo-img placeholder-tile rounded-[1.25rem]" style={{ aspectRatio: ratio }} />
               </li>
             ))
           : media.map((m, i) => (
-              <li key={m.name} data-reveal="photo" className="mb-3 break-inside-avoid overflow-hidden rounded-[1.25rem] sm:mb-4" style={{ ["--reveal-delay" as string]: `${(i % 4) * 70}ms` }}>
+              <li key={m.name} data-reveal="photo" className="mb-3 break-inside-avoid overflow-hidden rounded-[1.25rem] sm:mb-4" style={{ ["--reveal-i" as string]: i % 4 }}>
                 {m.kind === "video" ? (
                   <video src={m.url} controls preload="none" playsInline className="reveal-photo-img block w-full bg-surface-2" aria-label={`${t("video")} · ${title}`} />
                 ) : (

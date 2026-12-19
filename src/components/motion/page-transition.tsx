@@ -7,7 +7,7 @@ import { locales } from "@/i18n/routing";
 
 /**
  * Page intro (frames intro_every_pages/001-011, ref. tibdigital.com contact/projects), in our
- * blues and compressed to under a second (owner request of 2026-12-18):
+ * blues and compressed to about 0.6 s (owner requests of 2026-12-18 and 2026-12-19):
  *   rise    the page blurs and sinks into the dark, a one-line tagline appears, and a glow climbs
  *           from the bottom until colour fills the screen (the new route is requested meanwhile);
  *   fade    the colour fades back into the dark base (it does not slide away);
@@ -32,11 +32,11 @@ type TaglineKey = (typeof TAGLINE_KEYS)[number] | "home";
 type Stage = "rise" | "fade" | "reveal" | null;
 
 /** The route is requested this long after the click, while the glow is rising. */
-const PUSH_MS = 110;
+const PUSH_MS = 60;
 /** Time for the glow to cover the screen (globals.css, .intro-glow). */
-const COVER_MS = 300;
-const FADE_MS = 200;
-const REVEAL_MS = 320;
+const COVER_MS = 230;
+const FADE_MS = 130;
+const REVEAL_MS = 220;
 const MAX_WAIT_MS = 4000;
 
 function taglineKeyFor(pathname: string): TaglineKey {
